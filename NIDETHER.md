@@ -17,8 +17,8 @@ Secara matematis, jika `R0` adalah reward awal per interval dan `q = 0,95`, maka
 R0 + R0q + R0q² + ... = R0 / (1 - q) = 28.300.000 NID
 ```
 
-## Catatan genesis
+## Genesis Nidether
 
-Payload dan hash genesis adalah parameter consensus. Sebelum jaringan publik diluncurkan, genesis Nidether harus dibuat ulang dengan pesan/payload Nidether, lalu hash merkle root, UTXO commitment, dan hash genesis harus dihitung ulang dan diuji untuk setiap network profile.
+Nidether memakai genesis block baru untuk mainnet, testnet, simnet, dan devnet. Masing-masing profile memiliki timestamp dan nonce unik, payload bertanda Nidether, merkle root baru, serta hash header baru. Genesis baru ini tidak kompatibel dengan node Kaspa atau node fork lain yang memakai genesis dan jadwal reward berbeda.
 
-Perubahan ini tidak kompatibel dengan node Kaspa atau node fork lain yang memakai genesis dan jadwal reward berbeda.
+UTXO commitment tetap merepresentasikan initial UTXO policy profile masing-masing; profile yang tidak memiliki initial UTXO memakai `EMPTY_MUHASH`. Setiap perubahan pada payload, timestamp, nonce, atau initial UTXO harus diikuti penghitungan ulang merkle root, UTXO commitment, dan hash genesis.
