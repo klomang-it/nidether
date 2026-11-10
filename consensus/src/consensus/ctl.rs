@@ -1,6 +1,6 @@
 use super::{Consensus, factory::MultiConsensusManagementStore};
-use kaspa_consensusmanager::ConsensusCtl;
-use kaspa_database::prelude::DB;
+use nidether_consensusmanager::ConsensusCtl;
+use nidether_database::prelude::DB;
 use parking_lot::RwLock;
 use std::{
     path::PathBuf,

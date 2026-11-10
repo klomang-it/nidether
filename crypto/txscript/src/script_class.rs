@@ -1,7 +1,7 @@
 use crate::{MAX_SCRIPT_PUBLIC_KEY_VERSION, opcodes};
 use borsh::{BorshDeserialize, BorshSerialize};
-use kaspa_addresses::Version;
-use kaspa_consensus_core::tx::{ScriptPublicKey, ScriptPublicKeyVersion};
+use nidether_addresses::Version;
+use nidether_consensus_core::tx::{ScriptPublicKey, ScriptPublicKeyVersion};
 use serde::{Deserialize, Serialize};
 use std::{
     fmt::{Display, Formatter},
@@ -140,8 +140,8 @@ impl From<Version> for ScriptClass {
 
 #[cfg(test)]
 mod tests {
-    use kaspa_consensus_core::tx::ScriptVec;
-    use kaspa_utils::hex::FromHex;
+    use nidether_consensus_core::tx::ScriptVec;
+    use nidether_utils::hex::FromHex;
 
     use super::*;
 

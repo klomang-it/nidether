@@ -4,17 +4,17 @@
 //!
 
 use itertools::Itertools;
-use kaspa_consensus_core::{block::Block, trusted::TrustedHeader};
-use kaspa_p2p_lib::{
+use log::{debug, info, warn};
+use nidether_consensus_core::{block::Block, trusted::TrustedHeader};
+use nidether_p2p_lib::{
     IncomingRoute, Router,
     common::ProtocolError,
     dequeue, dequeue_with_request_id, make_response,
     pb::{
         BlockWithTrustedDataV4Message, DoneBlocksWithTrustedDataMessage, PruningPointsMessage, TrustedDataChunkMessage,
-        TrustedDataChunksEndMessage, TrustedDataMessage, kaspad_message::Payload,
+        TrustedDataChunksEndMessage, TrustedDataMessage, nidetherd_message::Payload,
     },
 };
-use log::{debug, info, warn};
 use std::{mem::size_of_val, sync::Arc};
 
 use super::request_headers::estimated_header_size;
@@ -185,9 +185,9 @@ fn trusted_data_chunks(
 mod tests {
     use super::*;
     use crate::ibd::trusted_data::receive_trusted_data;
-    use kaspa_consensus_core::{header::Header, trusted::ExternalGhostdagData};
-    use kaspa_hashes::Hash;
-    use kaspa_p2p_lib::{convert::model::trusted::TrustedDataEntry, make_message, pb};
+    use nidether_consensus_core::{header::Header, trusted::ExternalGhostdagData};
+    use nidether_hashes::Hash;
+    use nidether_p2p_lib::{convert::model::trusted::TrustedDataEntry, make_message, pb};
     use prost::Message;
     use tokio::sync::mpsc;
 

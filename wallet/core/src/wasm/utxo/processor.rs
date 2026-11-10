@@ -4,10 +4,10 @@ use crate::imports::*;
 use crate::result::Result;
 use crate::utxo as native;
 use crate::wasm::notify::{UtxoProcessorEventTarget, UtxoProcessorNotificationCallback, UtxoProcessorNotificationTypeOrCallback};
-use kaspa_consensus_core::network::NetworkIdT;
-use kaspa_wallet_macros::declare_typescript_wasm_interface as declare;
-use kaspa_wasm_core::events::{Sink, get_event_targets};
-use kaspa_wrpc_wasm::RpcClient;
+use nidether_consensus_core::network::NetworkIdT;
+use nidether_wallet_macros::declare_typescript_wasm_interface as declare;
+use nidether_wasm_core::events::{Sink, get_event_targets};
+use nidether_wrpc_wasm::RpcClient;
 use workflow_log::log_error;
 
 declare! {
@@ -15,7 +15,7 @@ declare! {
     r#"
     /**
      * UtxoProcessor constructor arguments.
-     * 
+     *
      * @see {@link UtxoProcessor}, {@link UtxoContext}, {@link RpcClient}, {@link NetworkId}
      * @category Wallet SDK
      */
@@ -79,7 +79,7 @@ cfg_if! {
 ///
 /// UtxoProcessor class is the main coordinator that manages UTXO processing
 /// between multiple UtxoContext instances. It acts as a bridge between the
-/// Kaspa node RPC connection, address subscriptions and UtxoContext instances.
+/// Nidether node RPC connection, address subscriptions and UtxoContext instances.
 ///
 /// @see {@link IUtxoProcessorArgs},
 /// {@link UtxoContext},

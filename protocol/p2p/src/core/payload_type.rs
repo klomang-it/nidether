@@ -1,8 +1,8 @@
-use crate::pb::kaspad_message::Payload as KaspadMessagePayload;
+use crate::pb::nidetherd_message::Payload as NidetherdMessagePayload;
 
 #[repr(u8)]
 #[derive(Debug, Copy, Clone, Eq, Hash, PartialEq)]
-pub enum KaspadMessagePayloadType {
+pub enum NidetherdMessagePayloadType {
     Addresses = 0,
     Block,
     Transaction,
@@ -58,68 +58,72 @@ pub enum KaspadMessagePayloadType {
     TrustedDataChunksEnd,
 }
 
-impl From<&KaspadMessagePayload> for KaspadMessagePayloadType {
-    fn from(payload: &KaspadMessagePayload) -> Self {
+impl From<&NidetherdMessagePayload> for NidetherdMessagePayloadType {
+    fn from(payload: &NidetherdMessagePayload) -> Self {
         match payload {
-            KaspadMessagePayload::Addresses(_) => KaspadMessagePayloadType::Addresses,
-            KaspadMessagePayload::Block(_) => KaspadMessagePayloadType::Block,
-            KaspadMessagePayload::Transaction(_) => KaspadMessagePayloadType::Transaction,
-            KaspadMessagePayload::BlockLocator(_) => KaspadMessagePayloadType::BlockLocator,
-            KaspadMessagePayload::RequestAddresses(_) => KaspadMessagePayloadType::RequestAddresses,
-            KaspadMessagePayload::RequestRelayBlocks(_) => KaspadMessagePayloadType::RequestRelayBlocks,
-            KaspadMessagePayload::RequestTransactions(_) => KaspadMessagePayloadType::RequestTransactions,
-            KaspadMessagePayload::IbdBlock(_) => KaspadMessagePayloadType::IbdBlock,
-            KaspadMessagePayload::InvRelayBlock(_) => KaspadMessagePayloadType::InvRelayBlock,
-            KaspadMessagePayload::InvTransactions(_) => KaspadMessagePayloadType::InvTransactions,
-            KaspadMessagePayload::Ping(_) => KaspadMessagePayloadType::Ping,
-            KaspadMessagePayload::Pong(_) => KaspadMessagePayloadType::Pong,
-            KaspadMessagePayload::Verack(_) => KaspadMessagePayloadType::Verack,
-            KaspadMessagePayload::Version(_) => KaspadMessagePayloadType::Version,
-            KaspadMessagePayload::TransactionNotFound(_) => KaspadMessagePayloadType::TransactionNotFound,
-            KaspadMessagePayload::Reject(_) => KaspadMessagePayloadType::Reject,
-            KaspadMessagePayload::PruningPointUtxoSetChunk(_) => KaspadMessagePayloadType::PruningPointUtxoSetChunk,
-            KaspadMessagePayload::RequestIbdBlocks(_) => KaspadMessagePayloadType::RequestIbdBlocks,
-            KaspadMessagePayload::UnexpectedPruningPoint(_) => KaspadMessagePayloadType::UnexpectedPruningPoint,
-            KaspadMessagePayload::IbdBlockLocator(_) => KaspadMessagePayloadType::IbdBlockLocator,
-            KaspadMessagePayload::IbdBlockLocatorHighestHash(_) => KaspadMessagePayloadType::IbdBlockLocatorHighestHash,
-            KaspadMessagePayload::RequestNextPruningPointUtxoSetChunk(_) => {
-                KaspadMessagePayloadType::RequestNextPruningPointUtxoSetChunk
+            NidetherdMessagePayload::Addresses(_) => NidetherdMessagePayloadType::Addresses,
+            NidetherdMessagePayload::Block(_) => NidetherdMessagePayloadType::Block,
+            NidetherdMessagePayload::Transaction(_) => NidetherdMessagePayloadType::Transaction,
+            NidetherdMessagePayload::BlockLocator(_) => NidetherdMessagePayloadType::BlockLocator,
+            NidetherdMessagePayload::RequestAddresses(_) => NidetherdMessagePayloadType::RequestAddresses,
+            NidetherdMessagePayload::RequestRelayBlocks(_) => NidetherdMessagePayloadType::RequestRelayBlocks,
+            NidetherdMessagePayload::RequestTransactions(_) => NidetherdMessagePayloadType::RequestTransactions,
+            NidetherdMessagePayload::IbdBlock(_) => NidetherdMessagePayloadType::IbdBlock,
+            NidetherdMessagePayload::InvRelayBlock(_) => NidetherdMessagePayloadType::InvRelayBlock,
+            NidetherdMessagePayload::InvTransactions(_) => NidetherdMessagePayloadType::InvTransactions,
+            NidetherdMessagePayload::Ping(_) => NidetherdMessagePayloadType::Ping,
+            NidetherdMessagePayload::Pong(_) => NidetherdMessagePayloadType::Pong,
+            NidetherdMessagePayload::Verack(_) => NidetherdMessagePayloadType::Verack,
+            NidetherdMessagePayload::Version(_) => NidetherdMessagePayloadType::Version,
+            NidetherdMessagePayload::TransactionNotFound(_) => NidetherdMessagePayloadType::TransactionNotFound,
+            NidetherdMessagePayload::Reject(_) => NidetherdMessagePayloadType::Reject,
+            NidetherdMessagePayload::PruningPointUtxoSetChunk(_) => NidetherdMessagePayloadType::PruningPointUtxoSetChunk,
+            NidetherdMessagePayload::RequestIbdBlocks(_) => NidetherdMessagePayloadType::RequestIbdBlocks,
+            NidetherdMessagePayload::UnexpectedPruningPoint(_) => NidetherdMessagePayloadType::UnexpectedPruningPoint,
+            NidetherdMessagePayload::IbdBlockLocator(_) => NidetherdMessagePayloadType::IbdBlockLocator,
+            NidetherdMessagePayload::IbdBlockLocatorHighestHash(_) => NidetherdMessagePayloadType::IbdBlockLocatorHighestHash,
+            NidetherdMessagePayload::RequestNextPruningPointUtxoSetChunk(_) => {
+                NidetherdMessagePayloadType::RequestNextPruningPointUtxoSetChunk
             }
-            KaspadMessagePayload::DonePruningPointUtxoSetChunks(_) => KaspadMessagePayloadType::DonePruningPointUtxoSetChunks,
-            KaspadMessagePayload::IbdBlockLocatorHighestHashNotFound(_) => {
-                KaspadMessagePayloadType::IbdBlockLocatorHighestHashNotFound
+            NidetherdMessagePayload::DonePruningPointUtxoSetChunks(_) => NidetherdMessagePayloadType::DonePruningPointUtxoSetChunks,
+            NidetherdMessagePayload::IbdBlockLocatorHighestHashNotFound(_) => {
+                NidetherdMessagePayloadType::IbdBlockLocatorHighestHashNotFound
             }
-            KaspadMessagePayload::BlockWithTrustedData(_) => KaspadMessagePayloadType::BlockWithTrustedData,
-            KaspadMessagePayload::DoneBlocksWithTrustedData(_) => KaspadMessagePayloadType::DoneBlocksWithTrustedData,
-            KaspadMessagePayload::RequestPruningPointAndItsAnticone(_) => KaspadMessagePayloadType::RequestPruningPointAndItsAnticone,
-            KaspadMessagePayload::BlockHeaders(_) => KaspadMessagePayloadType::BlockHeaders,
-            KaspadMessagePayload::RequestNextHeaders(_) => KaspadMessagePayloadType::RequestNextHeaders,
-            KaspadMessagePayload::DoneHeaders(_) => KaspadMessagePayloadType::DoneHeaders,
-            KaspadMessagePayload::RequestPruningPointUtxoSet(_) => KaspadMessagePayloadType::RequestPruningPointUtxoSet,
-            KaspadMessagePayload::RequestHeaders(_) => KaspadMessagePayloadType::RequestHeaders,
-            KaspadMessagePayload::RequestBlockLocator(_) => KaspadMessagePayloadType::RequestBlockLocator,
-            KaspadMessagePayload::PruningPoints(_) => KaspadMessagePayloadType::PruningPoints,
-            KaspadMessagePayload::RequestPruningPointProof(_) => KaspadMessagePayloadType::RequestPruningPointProof,
-            KaspadMessagePayload::PruningPointProof(_) => KaspadMessagePayloadType::PruningPointProof,
-            KaspadMessagePayload::Ready(_) => KaspadMessagePayloadType::Ready,
-            KaspadMessagePayload::BlockWithTrustedDataV4(_) => KaspadMessagePayloadType::BlockWithTrustedDataV4,
-            KaspadMessagePayload::TrustedData(_) => KaspadMessagePayloadType::TrustedData,
-            KaspadMessagePayload::RequestIbdChainBlockLocator(_) => KaspadMessagePayloadType::RequestIbdChainBlockLocator,
-            KaspadMessagePayload::IbdChainBlockLocator(_) => KaspadMessagePayloadType::IbdChainBlockLocator,
-            KaspadMessagePayload::RequestAntipast(_) => KaspadMessagePayloadType::RequestAntipast,
-            KaspadMessagePayload::RequestNextPruningPointAndItsAnticoneBlocks(_) => {
-                KaspadMessagePayloadType::RequestNextPruningPointAndItsAnticoneBlocks
+            NidetherdMessagePayload::BlockWithTrustedData(_) => NidetherdMessagePayloadType::BlockWithTrustedData,
+            NidetherdMessagePayload::DoneBlocksWithTrustedData(_) => NidetherdMessagePayloadType::DoneBlocksWithTrustedData,
+            NidetherdMessagePayload::RequestPruningPointAndItsAnticone(_) => {
+                NidetherdMessagePayloadType::RequestPruningPointAndItsAnticone
             }
-            KaspadMessagePayload::BlockBody(_) => KaspadMessagePayloadType::BlockBody,
-            KaspadMessagePayload::RequestBlockBodies(_) => KaspadMessagePayloadType::RequestBlockBodies,
-            KaspadMessagePayload::RequestPruningPointSmtState(_) => KaspadMessagePayloadType::RequestPruningPointSmtState,
-            KaspadMessagePayload::SmtMetadata(_) => KaspadMessagePayloadType::SmtMetadata,
-            KaspadMessagePayload::SmtLaneChunk(_) => KaspadMessagePayloadType::SmtLaneChunk,
-            KaspadMessagePayload::RequestNextPruningPointSmtChunk(_) => KaspadMessagePayloadType::RequestNextPruningPointSmtChunk,
-            KaspadMessagePayload::PruningPointProofChunk(_) => KaspadMessagePayloadType::PruningPointProofChunk,
-            KaspadMessagePayload::PruningPointProofChunksEnd(_) => KaspadMessagePayloadType::PruningPointProofChunksEnd,
-            KaspadMessagePayload::TrustedDataChunk(_) => KaspadMessagePayloadType::TrustedDataChunk,
-            KaspadMessagePayload::TrustedDataChunksEnd(_) => KaspadMessagePayloadType::TrustedDataChunksEnd,
+            NidetherdMessagePayload::BlockHeaders(_) => NidetherdMessagePayloadType::BlockHeaders,
+            NidetherdMessagePayload::RequestNextHeaders(_) => NidetherdMessagePayloadType::RequestNextHeaders,
+            NidetherdMessagePayload::DoneHeaders(_) => NidetherdMessagePayloadType::DoneHeaders,
+            NidetherdMessagePayload::RequestPruningPointUtxoSet(_) => NidetherdMessagePayloadType::RequestPruningPointUtxoSet,
+            NidetherdMessagePayload::RequestHeaders(_) => NidetherdMessagePayloadType::RequestHeaders,
+            NidetherdMessagePayload::RequestBlockLocator(_) => NidetherdMessagePayloadType::RequestBlockLocator,
+            NidetherdMessagePayload::PruningPoints(_) => NidetherdMessagePayloadType::PruningPoints,
+            NidetherdMessagePayload::RequestPruningPointProof(_) => NidetherdMessagePayloadType::RequestPruningPointProof,
+            NidetherdMessagePayload::PruningPointProof(_) => NidetherdMessagePayloadType::PruningPointProof,
+            NidetherdMessagePayload::Ready(_) => NidetherdMessagePayloadType::Ready,
+            NidetherdMessagePayload::BlockWithTrustedDataV4(_) => NidetherdMessagePayloadType::BlockWithTrustedDataV4,
+            NidetherdMessagePayload::TrustedData(_) => NidetherdMessagePayloadType::TrustedData,
+            NidetherdMessagePayload::RequestIbdChainBlockLocator(_) => NidetherdMessagePayloadType::RequestIbdChainBlockLocator,
+            NidetherdMessagePayload::IbdChainBlockLocator(_) => NidetherdMessagePayloadType::IbdChainBlockLocator,
+            NidetherdMessagePayload::RequestAntipast(_) => NidetherdMessagePayloadType::RequestAntipast,
+            NidetherdMessagePayload::RequestNextPruningPointAndItsAnticoneBlocks(_) => {
+                NidetherdMessagePayloadType::RequestNextPruningPointAndItsAnticoneBlocks
+            }
+            NidetherdMessagePayload::BlockBody(_) => NidetherdMessagePayloadType::BlockBody,
+            NidetherdMessagePayload::RequestBlockBodies(_) => NidetherdMessagePayloadType::RequestBlockBodies,
+            NidetherdMessagePayload::RequestPruningPointSmtState(_) => NidetherdMessagePayloadType::RequestPruningPointSmtState,
+            NidetherdMessagePayload::SmtMetadata(_) => NidetherdMessagePayloadType::SmtMetadata,
+            NidetherdMessagePayload::SmtLaneChunk(_) => NidetherdMessagePayloadType::SmtLaneChunk,
+            NidetherdMessagePayload::RequestNextPruningPointSmtChunk(_) => {
+                NidetherdMessagePayloadType::RequestNextPruningPointSmtChunk
+            }
+            NidetherdMessagePayload::PruningPointProofChunk(_) => NidetherdMessagePayloadType::PruningPointProofChunk,
+            NidetherdMessagePayload::PruningPointProofChunksEnd(_) => NidetherdMessagePayloadType::PruningPointProofChunksEnd,
+            NidetherdMessagePayload::TrustedDataChunk(_) => NidetherdMessagePayloadType::TrustedDataChunk,
+            NidetherdMessagePayload::TrustedDataChunksEnd(_) => NidetherdMessagePayloadType::TrustedDataChunksEnd,
         }
     }
 }

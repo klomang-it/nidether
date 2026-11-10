@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-rpc-core"
-description = "Kaspa RPC core"
+name = "nidether-rpc-core"
+description = "Nidether RPC core"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -11,24 +11,24 @@ repository.workspace = true
 
 [features]
 wasm32-sdk = [
-    "kaspa-consensus-client/wasm32-sdk",
-    "kaspa-consensus-wasm/wasm32-sdk"
+    "nidether-consensus-client/wasm32-sdk",
+    "nidether-consensus-wasm/wasm32-sdk"
 ]
 
 [dependencies]
-kaspa-addresses.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-consensus-client.workspace = true
-kaspa-consensus-notify.workspace = true
-kaspa-consensus-wasm.workspace = true
-kaspa-core.workspace = true
-kaspa-hashes.workspace = true
-kaspa-index-core.workspace = true
-kaspa-math = { workspace = true, features = ["std"] }
-kaspa-mining-errors.workspace = true
-kaspa-notify.workspace = true
-kaspa-txscript.workspace = true
-kaspa-rpc-macros.workspace = true
+nidether-addresses.workspace = true
+nidether-consensus-core.workspace = true
+nidether-consensus-client.workspace = true
+nidether-consensus-notify.workspace = true
+nidether-consensus-wasm.workspace = true
+nidether-core.workspace = true
+nidether-hashes.workspace = true
+nidether-index-core.workspace = true
+nidether-math = { workspace = true, features = ["std"] }
+nidether-mining-errors.workspace = true
+nidether-notify.workspace = true
+nidether-txscript.workspace = true
+nidether-rpc-macros.workspace = true
 
 async-channel.workspace = true
 async-trait.workspace = true
@@ -51,7 +51,7 @@ wasm-bindgen.workspace = true
 workflow-core.workspace = true
 workflow-serializer.workspace = true
 workflow-wasm.workspace = true
-kaspa-utils = { workspace = true, features = ["peer-id"] }
+nidether-utils = { workspace = true, features = ["peer-id"] }
 
 [dev-dependencies]
 serde_json.workspace = true

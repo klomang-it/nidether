@@ -2,7 +2,7 @@ use crate::imports::NetworkParams;
 use crate::result::Result;
 use crate::wasm::api::message::INetworkParams;
 use js_sys::BigInt;
-use kaspa_consensus_core::network::{NetworkIdT, NetworkType, NetworkTypeT};
+use nidether_consensus_core::network::{NetworkIdT, NetworkType, NetworkTypeT};
 use wasm_bindgen::prelude::*;
 use workflow_wasm::prelude::*;
 
@@ -10,41 +10,41 @@ use workflow_wasm::prelude::*;
 extern "C" {
     #[wasm_bindgen(typescript_type = "bigint | number | HexString")]
     #[derive(Clone, Debug)]
-    pub type ISompiToKaspa;
+    pub type ISentherToNidether;
 }
 
-/// Convert a Kaspa string to Sompi represented by bigint.
+/// Convert a Nidether string to Senther represented by bigint.
 /// This function provides correct precision handling and
 /// can be used to parse user input.
 /// @category Wallet SDK
-#[wasm_bindgen(js_name = "kaspaToSompi")]
-pub fn kaspa_to_sompi(kaspa: String) -> Option<BigInt> {
-    crate::utils::try_kaspa_str_to_sompi(kaspa).ok().flatten().map(Into::into)
+#[wasm_bindgen(js_name = "kaspaToSenther")]
+pub fn nidether_to_senther(kaspa: String) -> Option<BigInt> {
+    crate::utils::try_nidether_str_to_senther(kaspa).ok().flatten().map(Into::into)
 }
 
 ///
-/// Convert Sompi to a string representation of the amount in Kaspa.
+/// Convert Senther to a string representation of the amount in Nidether.
 ///
 /// @category Wallet SDK
 ///
-#[wasm_bindgen(js_name = "sompiToKaspaString")]
-pub fn sompi_to_kaspa_string(sompi: ISompiToKaspa) -> Result<String> {
-    let sompi = sompi.try_as_u64()?;
-    Ok(crate::utils::sompi_to_kaspa_string(sompi))
+#[wasm_bindgen(js_name = "sentherToNidetherString")]
+pub fn senther_to_nidether_string(senther: ISentherToNidether) -> Result<String> {
+    let senther = senther.try_as_u64()?;
+    Ok(crate::utils::senther_to_nidether_string(senther))
 }
 
 ///
-/// Format a Sompi amount to a string representation of the amount in Kaspa with a suffix
+/// Format a Senther amount to a string representation of the amount in Nidether with a suffix
 /// based on the network type (e.g. `KAS` for mainnet, `TKAS` for testnet,
 /// `SKAS` for simnet, `DKAS` for devnet).
 ///
 /// @category Wallet SDK
 ///
-#[wasm_bindgen(js_name = "sompiToKaspaStringWithSuffix")]
-pub fn sompi_to_kaspa_string_with_suffix(sompi: ISompiToKaspa, network: &NetworkTypeT) -> Result<String> {
-    let sompi = sompi.try_as_u64()?;
+#[wasm_bindgen(js_name = "sentherToNidetherStringWithSuffix")]
+pub fn senther_to_nidether_string_with_suffix(senther: ISentherToNidether, network: &NetworkTypeT) -> Result<String> {
+    let senther = senther.try_as_u64()?;
     let network_type = NetworkType::try_from(network)?;
-    Ok(crate::utils::sompi_to_kaspa_string_with_suffix(sompi, &network_type))
+    Ok(crate::utils::senther_to_nidether_string_with_suffix(senther, &network_type))
 }
 
 #[wasm_bindgen(js_name = "getNetworkParams")]

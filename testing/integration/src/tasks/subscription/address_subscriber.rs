@@ -1,10 +1,10 @@
 use crate::tasks::{Task, subscription::submitter::SubscribeCommand};
 use async_channel::Sender;
 use async_trait::async_trait;
-use kaspa_addresses::Address;
-use kaspa_core::warn;
-use kaspa_grpc_client::GrpcClient;
-use kaspa_utils::triggers::SingleTrigger;
+use nidether_addresses::Address;
+use nidether_core::warn;
+use nidether_grpc_client::GrpcClient;
+use nidether_utils::triggers::SingleTrigger;
 use std::{
     sync::Arc,
     time::{Duration, Instant},

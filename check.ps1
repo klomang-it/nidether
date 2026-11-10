@@ -2,12 +2,12 @@ cargo fmt --all
 cargo clippy
 
 $crates = @(
-  "kaspa-wrpc-wasm",
-  "kaspa-wallet-cli-wasm",
-  "kaspa-wasm",
-  "kaspa-cli",
-  "kaspa-os",
-  "kaspa-daemon"
+  "nidether-wrpc-wasm",
+  "nidether-wallet-cli-wasm",
+  "nidether-wasm",
+  "nidether-cli",
+  "nidether-os",
+  "nidether-daemon"
 )
 
 $env:AR="llvm-ar"

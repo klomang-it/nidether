@@ -44,7 +44,7 @@ jobs:
           sudo apt -y autoclean
           sudo apt clean
           rm --recursive --force "$AGENT_TOOLSDIRECTORY"
-          df -h          
+          df -h
 
           # remove large packages manually (all but llvm)
           sudo apt-get remove -y '^aspnetcore-.*' || echo "::warning::The command [sudo apt-get remove -y '^aspnetcore-.*'] failed to complete successfully. Proceeding..."
@@ -57,7 +57,7 @@ jobs:
           sudo apt-get remove -y google-cloud-cli --fix-missing || echo "::debug::The command [sudo apt-get remove -y google-cloud-cli --fix-missing] failed to complete successfully. Proceeding..."
           sudo apt-get autoremove -y || echo "::warning::The command [sudo apt-get autoremove -y] failed to complete successfully. Proceeding..."
           sudo apt-get clean || echo "::warning::The command [sudo apt-get clean] failed to complete successfully. Proceeding..."
-          df -h          
+          df -h
 
       # Free up disk space on Ubuntu
       - name: Free Disk Space (Ubuntu)
@@ -87,10 +87,10 @@ jobs:
 
       - name: Install stable toolchain
         uses: dtolnay/rust-toolchain@stable
-      
+
       - name: Set up cache
         uses: Swatinem/rust-cache@v2
-      
+
       - name: Install cargo-nextest
         uses: taiki-e/install-action@v2
         with:
@@ -105,11 +105,11 @@ jobs:
       - name: Run cargo doc tests
         run: cargo test --doc --workspace
 
-      - name: Run cargo test on kaspa-hashes without asm
-        run: cargo nextest run -p kaspa-hashes --features=no-asm --benches
+      - name: Run cargo test on nidether-hashes without asm
+        run: cargo nextest run -p nidether-hashes --features=no-asm --benches
 
-      - name: Run cargo doc tests with features=no-asm on kaspa-hashes
-        run: cargo test --doc -p kaspa-hashes --features=no-asm
+      - name: Run cargo doc tests with features=no-asm on nidether-hashes
+        run: cargo test --doc -p nidether-hashes --features=no-asm
 
       - name: Run cargo doc
         run: cargo doc --no-deps --workspace
@@ -214,16 +214,16 @@ jobs:
       - name: Run no_std cargo clippy
         run: >
           cargo clippy --target thumbv7em-none-eabi --no-default-features
-          -p kaspa-addresses
-          -p kaspa-hashes
-          -p kaspa-merkle
-          -p kaspa-smt
-          -p kaspa-seq-commit
-          -p kaspa-utils
-          -p kaspa-txscript-errors
-          -p kaspa-math
-          -p kaspa-muhash
-          -p kaspa-consensus-core
+          -p nidether-addresses
+          -p nidether-hashes
+          -p nidether-merkle
+          -p nidether-smt
+          -p nidether-seq-commit
+          -p nidether-utils
+          -p nidether-txscript-errors
+          -p nidether-math
+          -p nidether-muhash
+          -p nidether-consensus-core
           -- -D warnings
 
 
@@ -273,15 +273,15 @@ jobs:
 
       # append here any new wasm32 crate not already covered by the existing checks
 
-      - name: Run cargo check of kaspa-wrpc-wasm for wasm32 target
-        run: cargo clippy -p kaspa-wrpc-wasm --target wasm32-unknown-unknown
+      - name: Run cargo check of nidether-wrpc-wasm for wasm32 target
+        run: cargo clippy -p nidether-wrpc-wasm --target wasm32-unknown-unknown
 
-      - name: Run cargo check of kaspa-wallet-cli-wasm for wasm32 target
-        run: cargo clippy -p kaspa-wallet-cli-wasm --target wasm32-unknown-unknown
+      - name: Run cargo check of nidether-wallet-cli-wasm for wasm32 target
+        run: cargo clippy -p nidether-wallet-cli-wasm --target wasm32-unknown-unknown
 
-      - name: Run cargo check of kaspa-wasm for wasm32 target
-        run: cargo clippy -p kaspa-wasm --target wasm32-unknown-unknown
-  
+      - name: Run cargo check of nidether-wasm for wasm32 target
+        run: cargo clippy -p nidether-wasm --target wasm32-unknown-unknown
+
   test-wasm32:
     name: Test WASM32
     runs-on: ubuntu-latest
@@ -327,7 +327,7 @@ jobs:
 
       - name: Add wasm32 target
         run: rustup target add wasm32-unknown-unknown
-        
+
       - name: Set up cache
         uses: Swatinem/rust-cache@v2
 
@@ -345,7 +345,7 @@ jobs:
 
       - name: Run wasm tests for crypto/addresses
         run: wasm-pack test --node crypto/addresses
-        
+
       - name: Run wasm tests for crypto/txscript
         run: wasm-pack test --node crypto/txscript --features wasm32-sdk
 
@@ -357,7 +357,7 @@ jobs:
 
       - name: Run wasm tests for rpc/core
         run: wasm-pack test --node rpc/core --features wasm32-sdk
-        
+
       - name: Run wasm tests for wallet/core
         run: wasm-pack test --node wallet/core --features wasm32-sdk
 
@@ -429,10 +429,10 @@ jobs:
           bash build-release
           popd
 
-      - name: Upload WASM build to GitHub 
+      - name: Upload WASM build to GitHub
         uses: actions/upload-artifact@v4
-        with: 
-          name: kaspa-wasm32-sdk-${{ env.SHORT_SHA }}
+        with:
+          name: nidether-wasm32-sdk-${{ env.SHORT_SHA }}
           path: wasm/release/
   build-release:
     name: Build Linux Release
@@ -458,9 +458,9 @@ jobs:
           # Run build script for musl toolchain
           source musl-toolchain/build.sh
           # Build bridge with allow-multiple-definition flag to handle mimalloc conflicts with libstdc++ in musl builds
-          # This flag is only needed for kaspa-stratum-bridge due to its dual mimalloc dependency structure
+          # This flag is only needed for nidether-stratum-bridge due to its dual mimalloc dependency structure
           export RUSTFLAGS="$RUSTFLAGS -C link-arg=-Wl,--allow-multiple-definition"
-          
+
           # Build other binaries first (without the allow-multiple-definition flag)
-          cargo build --bin kaspad --bin rothschild --bin kaspa-wallet --bin stratum-bridge --release --target x86_64-unknown-linux-musl
-          
+          cargo build --bin nidetherd --bin rothschild --bin nidether-wallet --bin stratum-bridge --release --target x86_64-unknown-linux-musl
+

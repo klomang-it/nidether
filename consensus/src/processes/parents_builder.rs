@@ -1,11 +1,11 @@
 use indexmap::{IndexMap, IndexSet};
 use itertools::Itertools;
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHasher, BlockLevel,
     blockhash::ORIGIN,
     header::{CompressedParents, Header},
 };
-use kaspa_hashes::Hash;
+use nidether_hashes::Hash;
 use smallvec::{SmallVec, smallvec};
 use std::sync::Arc;
 
@@ -77,7 +77,7 @@ impl<T: HeaderStoreReader, U: ReachabilityStoreReader, V: RelationsStoreReader> 
                 let mut grandparents = self.parents_at_level(&direct_parent_headers[0].header, block_level)
                     .iter()
                     .copied()
-                    // We use IndexSet in order to preserve iteration order and make sure the 
+                    // We use IndexSet in order to preserve iteration order and make sure the
                     // processing loop visits the parents of the first parent first
                     .collect::<IndexSet<Hash, BlockHasher>>();
                 // Mark the end index of first parent's parents
@@ -213,13 +213,13 @@ mod tests {
 
     use super::ParentsManager;
     use itertools::Itertools;
-    use kaspa_consensus_core::{
+    use nidether_consensus_core::{
         BlockHashMap, BlockHashSet, HashMapCustomHasher,
         blockhash::{BlockHashes, ORIGIN},
         header::Header,
     };
-    use kaspa_database::prelude::{ReadLock, StoreError, StoreResult};
-    use kaspa_hashes::Hash;
+    use nidether_database::prelude::{ReadLock, StoreError, StoreResult};
+    use nidether_hashes::Hash;
     use parking_lot::RwLock;
 
     struct HeaderStoreMock {
@@ -234,34 +234,34 @@ mod tests {
 
     #[allow(unused_variables)]
     impl HeaderStoreReader for HeaderStoreMock {
-        fn get_daa_score(&self, hash: kaspa_hashes::Hash) -> Result<u64, StoreError> {
+        fn get_daa_score(&self, hash: nidether_hashes::Hash) -> Result<u64, StoreError> {
             unimplemented!()
         }
 
-        fn get_timestamp(&self, hash: kaspa_hashes::Hash) -> Result<u64, StoreError> {
+        fn get_timestamp(&self, hash: nidether_hashes::Hash) -> Result<u64, StoreError> {
             unimplemented!()
         }
 
-        fn get_bits(&self, hash: kaspa_hashes::Hash) -> Result<u32, StoreError> {
+        fn get_bits(&self, hash: nidether_hashes::Hash) -> Result<u32, StoreError> {
             unimplemented!()
         }
 
-        fn get_header(&self, hash: kaspa_hashes::Hash) -> Result<Arc<Header>, StoreError> {
+        fn get_header(&self, hash: nidether_hashes::Hash) -> Result<Arc<Header>, StoreError> {
             Ok(self.map.read().get(&hash).unwrap().header.clone())
         }
 
         fn get_compact_header_data(
             &self,
-            hash: kaspa_hashes::Hash,
+            hash: nidether_hashes::Hash,
         ) -> Result<crate::model::stores::headers::CompactHeaderData, StoreError> {
             unimplemented!()
         }
 
-        fn get_blue_score(&self, hash: kaspa_hashes::Hash) -> Result<u64, StoreError> {
+        fn get_blue_score(&self, hash: nidether_hashes::Hash) -> Result<u64, StoreError> {
             unimplemented!()
         }
 
-        fn get_header_with_block_level(&self, hash: kaspa_hashes::Hash) -> Result<HeaderWithBlockLevel, StoreError> {
+        fn get_header_with_block_level(&self, hash: nidether_hashes::Hash) -> Result<HeaderWithBlockLevel, StoreError> {
             Ok(self.map.read().get(&hash).unwrap().clone())
         }
     }
@@ -272,7 +272,7 @@ mod tests {
 
     #[allow(unused_variables)]
     impl RelationsStoreReader for RelationsStoreMock {
-        fn get_parents(&self, hash: Hash) -> Result<kaspa_consensus_core::blockhash::BlockHashes, StoreError> {
+        fn get_parents(&self, hash: Hash) -> Result<nidether_consensus_core::blockhash::BlockHashes, StoreError> {
             unimplemented!()
         }
 

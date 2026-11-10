@@ -20,17 +20,17 @@ nodes = ["noah", "ryan", "jack", "luke"]
 
 # [[group]]
 # enable = true
-# template = "https://*.kaspa-ng.org"
+# template = "https://*.nidether-ng.org"
 # nodes = ["cole", "ivan", "oscar", "zane"]
 
 # [[group]]
 # enable = true
-# template = "https://*.kaspa-ng.io"
+# template = "https://*.nidether-ng.io"
 # nodes = ["gary", "hugo", "finn", "evan"]
 
 # [[group]]
 # enable = true
-# template = "https://*.kaspa-ng.net"
+# template = "https://*.nidether-ng.net"
 # nodes = ["neil", "dave", "kyle", "toby"]
 
 # ---

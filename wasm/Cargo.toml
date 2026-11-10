@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-wasm"
-description = "KASPA WASM bindings"
+name = "nidether-wasm"
+description = "NIDETHER WASM bindings"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -17,22 +17,22 @@ crate-type = ["cdylib"]
 [dependencies]
 cfg-if.workspace = true
 js-sys.workspace = true
-kaspa-addresses.workspace = true
-kaspa-bip32.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-consensus-wasm.workspace = true
-kaspa-core.workspace = true
-kaspa-math = { workspace = true, features = ["std"] }
-kaspa-pow.workspace = true
-kaspa-txscript.workspace = true
-kaspa-txscript-zk-sdk.workspace = true
-kaspa-rpc-core.workspace = true
-kaspa-utils.workspace = true
-kaspa-wasm-core.workspace = true
-kaspa-wallet-core.workspace = true
-kaspa-wallet-keys.workspace = true
-kaspa-wrpc-client.workspace = true
-kaspa-wrpc-wasm.workspace = true
+nidether-addresses.workspace = true
+nidether-bip32.workspace = true
+nidether-consensus-core.workspace = true
+nidether-consensus-wasm.workspace = true
+nidether-core.workspace = true
+nidether-math = { workspace = true, features = ["std"] }
+nidether-pow.workspace = true
+nidether-txscript.workspace = true
+nidether-txscript-zk-sdk.workspace = true
+nidether-rpc-core.workspace = true
+nidether-utils.workspace = true
+nidether-wasm-core.workspace = true
+nidether-wallet-core.workspace = true
+nidether-wallet-keys.workspace = true
+nidether-wrpc-client.workspace = true
+nidether-wrpc-wasm.workspace = true
 num.workspace = true
 wasm-bindgen.workspace = true
 workflow-log.workspace = true
@@ -41,22 +41,22 @@ workflow-wasm.workspace = true
 
 [features]
 wasm32-sdk = [
-    "kaspa-wallet-core/wasm32-sdk",
-    "kaspa-pow/wasm32-sdk",
-    "kaspa-txscript/wasm32-sdk",
-    "kaspa-txscript-zk-sdk/wasm32-sdk",
+    "nidether-wallet-core/wasm32-sdk",
+    "nidether-pow/wasm32-sdk",
+    "nidether-txscript/wasm32-sdk",
+    "nidether-txscript-zk-sdk/wasm32-sdk",
 ]
 wasm32-core = [
-    "kaspa-wallet-core/wasm32-core",
-    "kaspa-pow/wasm32-sdk",
-    "kaspa-txscript/wasm32-sdk",
-    "kaspa-txscript-zk-sdk/wasm32-core",
+    "nidether-wallet-core/wasm32-core",
+    "nidether-pow/wasm32-sdk",
+    "nidether-txscript/wasm32-sdk",
+    "nidether-txscript-zk-sdk/wasm32-core",
 ]
 wasm32-rpc = [
-    "kaspa-consensus-core/wasm32-sdk",
-    "kaspa-consensus-wasm/wasm32-sdk",
-    "kaspa-wrpc-client/wasm32-sdk",
-    "kaspa-wrpc-wasm/wasm32-sdk",
+    "nidether-consensus-core/wasm32-sdk",
+    "nidether-consensus-wasm/wasm32-sdk",
+    "nidether-wrpc-client/wasm32-sdk",
+    "nidether-wrpc-wasm/wasm32-sdk",
 ]
 wasm32-keygen = []
 default = []

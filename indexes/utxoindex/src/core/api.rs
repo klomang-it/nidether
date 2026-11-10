@@ -1,12 +1,12 @@
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashSet,
     tx::{ScriptPublicKey, ScriptPublicKeys, TransactionOutpoint},
     utxo::utxo_diff::UtxoDiff,
 };
-use kaspa_consensusmanager::spawn_blocking;
-use kaspa_database::prelude::StoreResult;
-use kaspa_hashes::Hash;
-use kaspa_index_core::indexed_utxos::{
+use nidether_consensusmanager::spawn_blocking;
+use nidether_database::prelude::StoreResult;
+use nidether_hashes::Hash;
+use nidether_index_core::indexed_utxos::{
     BalanceByScriptPublicKey, CovenantUtxoPageCursor, OrderedCovenantUtxoEntriesPage, OrderedUtxoEntriesPage, UtxoPageCursor,
 };
 use parking_lot::RwLock;

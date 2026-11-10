@@ -1,6 +1,6 @@
 use crate::errors::BlockProcessResult;
-use kaspa_consensus_core::{block::Block, blockstatus::BlockStatus};
-use kaspa_hashes::Hash;
+use nidether_consensus_core::{block::Block, blockstatus::BlockStatus};
+use nidether_hashes::Hash;
 use parking_lot::{Condvar, Mutex};
 use std::collections::{
     HashMap, VecDeque,

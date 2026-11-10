@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-txscript-errors"
-description = "Kaspa txscript errors"
+name = "nidether-txscript-errors"
+description = "Nidether txscript errors"
 categories = ["no-std"]
 rust-version.workspace = true
 version.workspace = true
@@ -14,12 +14,12 @@ repository.workspace = true
 
 [features]
 default = ["std"]
-std = ["borsh/std", "thiserror/std", "kaspa-hashes/std"]
+std = ["borsh/std", "thiserror/std", "nidether-hashes/std"]
 
 [dependencies]
 thiserror.workspace = true
 borsh.workspace = true
-kaspa-hashes.workspace = true
+nidether-hashes.workspace = true
 
 [lints]
 workspace = true

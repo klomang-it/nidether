@@ -1,14 +1,14 @@
 use std::time::Duration;
 
 use super::IbdFlow;
-use kaspa_consensus_core::blockstatus::BlockStatus;
-use kaspa_consensusmanager::ConsensusProxy;
-use kaspa_core::{debug, warn};
-use kaspa_hashes::Hash;
-use kaspa_p2p_lib::{
+use nidether_consensus_core::blockstatus::BlockStatus;
+use nidether_consensusmanager::ConsensusProxy;
+use nidether_core::{debug, warn};
+use nidether_hashes::Hash;
+use nidether_p2p_lib::{
     common::{DEFAULT_TIMEOUT, ProtocolError},
     dequeue_with_timeout, make_message,
-    pb::{RequestIbdChainBlockLocatorMessage, kaspad_message::Payload},
+    pb::{RequestIbdChainBlockLocatorMessage, nidetherd_message::Payload},
 };
 
 pub struct ChainNegotiationOutput {

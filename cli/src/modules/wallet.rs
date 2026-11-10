@@ -7,7 +7,7 @@ pub struct Wallet;
 
 impl Wallet {
     async fn main(self: Arc<Self>, ctx: &Arc<dyn Context>, mut argv: Vec<String>, cmd: &str) -> Result<()> {
-        let ctx = ctx.clone().downcast_arc::<KaspaCli>()?;
+        let ctx = ctx.clone().downcast_arc::<NidetherCli>()?;
 
         let guard = ctx.wallet().guard();
         let guard = guard.lock().await;
@@ -101,7 +101,7 @@ impl Wallet {
         Ok(())
     }
 
-    async fn display_help(self: Arc<Self>, ctx: Arc<KaspaCli>, _argv: Vec<String>) -> Result<()> {
+    async fn display_help(self: Arc<Self>, ctx: Arc<NidetherCli>, _argv: Vec<String>) -> Result<()> {
         ctx.term().help(
             &[
                 ("list", "List available local wallet files"),

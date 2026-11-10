@@ -1,10 +1,10 @@
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     constants::{STORAGE_MASS_PARAMETER, TRANSIENT_BYTE_TO_MASS_FACTOR},
     mass::MassCalculator,
     tx::Transaction,
 };
 
-// Minimum standard relay fee is 100 sompi/gram; use 101 for fixture slack.
+// Minimum standard relay fee is 100 senther/gram; use 101 for fixture slack.
 pub(crate) const FEE_RATE: u64 = 101;
 
 // Mempool minimum relay fee uses post-Toccata cofactors immediately, so we normalize accordingly (factor / ratio between limits).

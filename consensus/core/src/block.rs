@@ -7,9 +7,9 @@ use crate::{
 use alloc::sync::Arc;
 use alloc::vec;
 use alloc::vec::Vec;
-use kaspa_hashes::Hash;
+use nidether_hashes::Hash;
 #[cfg(feature = "mem_size")]
-use kaspa_utils::mem_size::MemSizeEstimator;
+use nidether_utils::mem_size::MemSizeEstimator;
 
 /// A mutable block structure where header and transactions within can still be mutated.
 #[derive(Debug, Clone)]
@@ -94,7 +94,7 @@ impl MemSizeEstimator for Block {
 pub trait TemplateTransactionSelector {
     /// Expected to return a batch of transactions which were not previously selected.
     /// The batch will typically contain sufficient transactions to fill the block
-    /// mass (along with the previously unrejected txs), or will drain the selector    
+    /// mass (along with the previously unrejected txs), or will drain the selector
     fn select_transactions(&mut self) -> Vec<Transaction>;
 
     /// Should be used to report invalid transactions obtained from the *most recent*

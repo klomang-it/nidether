@@ -1,0 +1,75 @@
+[package]
+name = "nidetherd"
+description = "Nidether full node daemon"
+keywords = ["kaspa", "blockdag"]
+rust-version.workspace = true
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+include.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "nidetherd_lib"
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+nidether-alloc.workspace = true # This changes the global allocator for all of the next dependencies so should be kept first
+
+nidether-addresses.workspace = true
+nidether-addressmanager.workspace = true
+nidether-build-info.workspace = true
+nidether-consensus-core.workspace = true
+nidether-consensus-notify.workspace = true
+nidether-consensus.workspace = true
+nidether-consensusmanager.workspace = true
+nidether-core.workspace = true
+nidether-database.workspace = true
+nidether-grpc-server.workspace = true
+nidether-hashes.workspace = true
+nidether-index-processor.workspace = true
+nidether-mining.workspace = true
+nidether-notify.workspace = true
+nidether-p2p-flows.workspace = true
+nidether-p2p-lib.workspace = true
+nidether-p2p-mining.workspace = true
+nidether-perf-monitor.workspace = true
+nidether-rpc-core.workspace = true
+nidether-rpc-service.workspace = true
+nidether-system-info.workspace = true
+nidether-txscript.workspace = true
+nidether-utils.workspace = true
+nidether-utils-tower.workspace = true
+nidether-utxoindex.workspace = true
+nidether-wrpc-server.workspace = true
+
+async-channel.workspace = true
+cfg-if.workspace = true
+clap = { workspace = true, features = ["env"]}
+dhat = { workspace = true, optional = true }
+dirs.workspace = true
+futures-util.workspace = true
+itertools.workspace = true
+log.workspace = true
+num_cpus.workspace = true
+rand.workspace = true
+rayon.workspace = true
+rocksdb.workspace = true
+serde.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "rt-multi-thread"] }
+workflow-log.workspace = true
+serde_json.workspace = true
+serde_with.workspace = true
+
+toml = "0.8.10"
+
+[features]
+heap = ["dhat", "nidether-alloc/heap"]
+devnet-prealloc = ["nidether-consensus/devnet-prealloc"]
+semaphore-trace = ["nidether-utils/semaphore-trace"]
+
+[lints]
+workspace = true

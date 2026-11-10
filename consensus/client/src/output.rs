@@ -11,7 +11,7 @@ use crate::imports::*;
 const TS_TRANSACTION_OUTPUT: &'static str = r#"
 /**
  * Interface defining the structure of a transaction output.
- * 
+ *
  * @category Consensus
  */
 export interface ITransactionOutput {
@@ -24,7 +24,7 @@ export interface ITransactionOutput {
 
 /**
  * TransactionOutput verbose data.
- * 
+ *
  * @category Node RPC
  */
 export interface ITransactionOutputVerboseData {
@@ -58,7 +58,7 @@ pub struct TransactionOutputInner {
     pub covenant: Option<CovenantBinding>,
 }
 
-/// Represents a Kaspad transaction output
+/// Represents a Nidetherd transaction output
 /// @category Consensus
 #[derive(Clone, Debug, Serialize, Deserialize, CastFromJs)]
 #[serde(rename_all = "camelCase")]

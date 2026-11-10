@@ -1,7 +1,7 @@
 // W3C WebSocket module shim
 globalThis.WebSocket = require('websocket').w3cwebsocket;
 
-let {RpcClient,Encoding,initConsolePanicHook,defer} = require('./kaspa-rpc');
+let {RpcClient,Encoding,initConsolePanicHook,defer} = require('./nidether-rpc');
 initConsolePanicHook();
 
 const MAX_NOTIFICATION = 10;
@@ -18,7 +18,7 @@ let rpc = new RpcClient({
 
     let info = await rpc.getInfo();
     console.log(info);
-    
+
     let finish = defer();
     let seq = 0;
     // register notification handler

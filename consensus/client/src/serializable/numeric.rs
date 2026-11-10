@@ -16,9 +16,9 @@ use crate::{
 };
 use ahash::AHashMap;
 use cctx::VerifiableTransaction;
-use kaspa_addresses::Address;
-use kaspa_consensus_core::subnets::SubnetworkId;
-use kaspa_hashes::Hash;
+use nidether_addresses::Address;
+use nidether_consensus_core::subnets::SubnetworkId;
+use nidether_hashes::Hash;
 use workflow_wasm::serde::{from_value, to_value};
 
 pub type SignedTransactionIndexType = u32;

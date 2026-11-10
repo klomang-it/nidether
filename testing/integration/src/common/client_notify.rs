@@ -1,6 +1,6 @@
 use async_channel::Sender;
-use kaspa_notify::notifier::Notify;
-use kaspa_rpc_core::Notification;
+use nidether_notify::notifier::Notify;
+use nidether_rpc_core::Notification;
 
 #[derive(Debug)]
 pub struct ChannelNotify {
@@ -14,7 +14,7 @@ impl ChannelNotify {
 }
 
 impl Notify<Notification> for ChannelNotify {
-    fn notify(&self, notification: Notification) -> kaspa_notify::error::Result<()> {
+    fn notify(&self, notification: Notification) -> nidether_notify::error::Result<()> {
         self.sender.try_send(notification)?;
         Ok(())
     }

@@ -9,7 +9,7 @@ use crate::wasm::api::keydata::PrvKeyDataVariantKind;
 use crate::wasm::tx::GeneratorSummary;
 use crate::wasm::tx::fees::IFees;
 use js_sys::Array;
-use kaspa_wallet_macros::declare_typescript_wasm_interface as declare;
+use nidether_wallet_macros::declare_typescript_wasm_interface as declare;
 use serde_wasm_bindgen::from_value;
 use workflow_wasm::serde::to_value;
 
@@ -28,7 +28,7 @@ macro_rules! try_from {
 const TS_CATEGORY_WALLET: &'static str = r#"
 /**
  * @categoryDescription Wallet API
- * Wallet API for interfacing with Rusty Kaspa Wallet implementation.
+ * Wallet API for interfacing with Rusty Nidether Wallet implementation.
  */
 "#;
 
@@ -78,7 +78,7 @@ declare! {
     r#"
     /**
      * Suspend storage operations until invocation of flush().
-     * 
+     *
      * @category Wallet API
      */
     export interface IBatchRequest { }
@@ -93,8 +93,8 @@ declare! {
     IBatchResponse,
     r#"
     /**
-     * 
-     * 
+     *
+     *
      * @category Wallet API
      */
     export interface IBatchResponse { }
@@ -111,8 +111,8 @@ declare! {
     IFlushRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IFlushRequest {
@@ -130,8 +130,8 @@ declare! {
     IFlushResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IFlushResponse { }
@@ -148,8 +148,8 @@ declare! {
     IConnectRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IConnectRequest {
@@ -180,8 +180,8 @@ declare! {
     IConnectResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IConnectResponse { }
@@ -198,8 +198,8 @@ declare! {
     IDisconnectRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IDisconnectRequest { }
@@ -214,8 +214,8 @@ declare! {
     IDisconnectResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IDisconnectResponse { }
@@ -232,8 +232,8 @@ declare! {
     IGetStatusRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IGetStatusRequest {
@@ -255,8 +255,8 @@ declare! {
     IGetStatusResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IGetStatusResponse {
@@ -291,8 +291,8 @@ declare! {
     IRetainContextRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IRetainContextRequest {
@@ -319,8 +319,8 @@ declare! {
     IRetainContextResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IRetainContextResponse {
@@ -338,8 +338,8 @@ declare! {
     IWalletEnumerateRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletEnumerateRequest { }
@@ -354,8 +354,8 @@ declare! {
     IWalletEnumerateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletEnumerateResponse {
@@ -377,11 +377,11 @@ declare! {
     IWalletCreateRequest,
     r#"
     /**
-     * 
+     *
      * If filename is not supplied, the filename will be derived from the wallet title.
      * If both wallet title and filename are not supplied, the wallet will be create
      * with the default filename `kaspa`.
-     * 
+     *
      * @category Wallet API
      */
     export interface IWalletCreateRequest {
@@ -393,7 +393,7 @@ declare! {
         filename?: string;
         /** Optional user hint */
         userHint?: string;
-        /** 
+        /**
          * Overwrite wallet data if the wallet with the same filename already exists.
          * (Use with caution!)
          */
@@ -427,8 +427,8 @@ declare! {
     IWalletCreateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletCreateResponse {
@@ -450,7 +450,7 @@ declare! {
     IWalletOpenRequest,
     r#"
     /**
-     * 
+     *
      * @category Wallet API
      */
     export interface IWalletOpenRequest {
@@ -473,14 +473,14 @@ declare! {
     IWalletOpenResponse,
     r#"
     /**
-     * 
-     * 
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletOpenResponse {
         accountDescriptors: IAccountDescriptor[];
     }
-    "#  
+    "#
 }
 
 try_from!(args: WalletOpenResponse, IWalletOpenResponse, {
@@ -498,8 +498,8 @@ declare! {
     IWalletCloseRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletCloseRequest { }
@@ -514,8 +514,8 @@ declare! {
     IWalletCloseResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletCloseResponse { }
@@ -532,8 +532,8 @@ declare! {
     IWalletReloadRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletReloadRequest {
@@ -554,8 +554,8 @@ declare! {
     IWalletReloadResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletReloadResponse { }
@@ -572,8 +572,8 @@ declare! {
     IWalletChangeSecretRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletChangeSecretRequest {
@@ -593,8 +593,8 @@ declare! {
     IWalletChangeSecretResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletChangeSecretResponse { }
@@ -611,8 +611,8 @@ declare! {
     IWalletExportRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletExportRequest {
@@ -632,8 +632,8 @@ declare! {
     IWalletExportResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletExportResponse {
@@ -655,8 +655,8 @@ declare! {
     IWalletImportRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletImportRequest {
@@ -676,8 +676,8 @@ declare! {
     IWalletImportResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IWalletImportResponse { }
@@ -694,8 +694,8 @@ declare! {
     IPrvKeyDataEnumerateRequest,
     r#"
     /**
-     * 
-     * 
+     *
+     *
      * @category Wallet API
      */
     export interface IPrvKeyDataEnumerateRequest { }
@@ -710,9 +710,9 @@ declare! {
     IPrvKeyDataEnumerateResponse,
     r#"
     /**
-     * 
+     *
      * Response returning a list of private key ids, their optional names and properties.
-     * 
+     *
      * @see {@link IPrvKeyDataInfo}
      * @category Wallet API
      */
@@ -732,8 +732,8 @@ declare! {
     IPrvKeyDataCreateRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IPrvKeyDataCreateRequest {
@@ -741,11 +741,11 @@ declare! {
         walletSecret: string;
         /** Optional name of the private key */
         name? : string;
-        /** 
+        /**
          * Optional key secret (BIP39 passphrase).
-         * 
-         * If supplied, all operations requiring access 
-         * to the key will require the `paymentSecret` 
+         *
+         * If supplied, all operations requiring access
+         * to the key will require the `paymentSecret`
          * to be provided.
          */
         paymentSecret? : string;
@@ -794,8 +794,8 @@ declare! {
     IPrvKeyDataCreateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IPrvKeyDataCreateResponse {
@@ -814,8 +814,8 @@ declare! {
     IPrvKeyDataRemoveRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IPrvKeyDataRemoveRequest {
@@ -835,8 +835,8 @@ declare! {
     IPrvKeyDataRemoveResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IPrvKeyDataRemoveResponse { }
@@ -854,8 +854,8 @@ declare! {
     IPrvKeyDataGetRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IPrvKeyDataGetRequest {
@@ -875,8 +875,8 @@ declare! {
     IPrvKeyDataGetResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IPrvKeyDataGetResponse {
@@ -898,8 +898,8 @@ declare! {
     IAccountsEnumerateRequest,
     r#"
     /**
-     * 
-     * 
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsEnumerateRequest { }
@@ -914,8 +914,8 @@ declare! {
     IAccountsEnumerateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsEnumerateResponse {
@@ -938,8 +938,8 @@ declare! {
     IAccountsRenameRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsRenameRequest {
@@ -961,8 +961,8 @@ declare! {
     IAccountsRenameResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsRenameResponse { }
@@ -980,8 +980,8 @@ declare! {
     IAccountsDiscoveryRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsDiscoveryRequest {
@@ -1021,8 +1021,8 @@ declare! {
     IAccountsDiscoveryResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsDiscoveryResponse {
@@ -1041,8 +1041,8 @@ declare! {
     IAccountsCreateRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export type IAccountsCreateRequest = {
@@ -1054,7 +1054,7 @@ declare! {
         paymentSecret?:string;
     } | {
         walletSecret: string;
-        type: "kaspa-keypair-standard";
+        type: "nidether-keypair-standard";
         accountName:string;
         prvKeyDataId:string;
         paymentSecret?:string;
@@ -1100,7 +1100,7 @@ try_from! (args: IAccountsCreateRequest, AccountsCreateRequest, {
             }
         }
         _ => {
-            return Err(Error::custom("only BIP32/kaspa-keypair-standard accounts are currently supported"));
+            return Err(Error::custom("only BIP32/nidether-keypair-standard accounts are currently supported"));
         }
     };
 
@@ -1111,8 +1111,8 @@ declare! {
     IAccountsCreateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsCreateResponse {
@@ -1133,8 +1133,8 @@ declare! {
     IAccountsEnsureDefaultRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsEnsureDefaultRequest {
@@ -1159,8 +1159,8 @@ declare! {
     IAccountsEnsureDefaultResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsEnsureDefaultResponse {
@@ -1181,8 +1181,8 @@ declare! {
     IAccountsImportRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsImportRequest {
@@ -1201,8 +1201,8 @@ declare! {
     IAccountsImportResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsImportResponse {
@@ -1224,8 +1224,8 @@ declare! {
     "IAccountsActivateRequest",
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsActivateRequest {
@@ -1242,8 +1242,8 @@ declare! {
     IAccountsActivateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsActivateResponse { }
@@ -1261,8 +1261,8 @@ declare! {
     "IAccountsDeactivateRequest",
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsDeactivateRequest {
@@ -1279,8 +1279,8 @@ declare! {
     IAccountsDeactivateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsDeactivateResponse { }
@@ -1297,8 +1297,8 @@ declare! {
     IAccountsGetRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsGetRequest {
@@ -1315,8 +1315,8 @@ declare! {
     IAccountsGetResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsGetResponse {
@@ -1335,8 +1335,8 @@ declare! {
     IAccountsCreateNewAddressRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsCreateNewAddressRequest {
@@ -1363,8 +1363,8 @@ declare! {
     IAccountsCreateNewAddressResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsCreateNewAddressResponse {
@@ -1383,8 +1383,8 @@ declare! {
     IAccountsSendRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsSendRequest {
@@ -1401,15 +1401,15 @@ declare! {
          */
         paymentSecret? : string;
         /**
-         * Fee rate in sompi per 1 gram of mass.
+         * Fee rate in senther per 1 gram of mass.
          */
         feeRate? : number;
         /**
          * Priority fee.
          */
-        priorityFeeSompi? : IFees | bigint;
+        priorityFeeSenther? : IFees | bigint;
         /**
-         * 
+         *
          */
         payload? : Uint8Array | HexString;
         /**
@@ -1425,22 +1425,22 @@ try_from! ( args: IAccountsSendRequest, AccountsSendRequest, {
     let wallet_secret = args.get_secret("walletSecret")?;
     let payment_secret = args.try_get_secret("paymentSecret")?;
     let fee_rate = args.get_f64("feeRate").ok();
-    let priority_fee_sompi = args.get::<IFees>("priorityFeeSompi")?.try_into()?;
+    let priority_fee_senther = args.get::<IFees>("priorityFeeSenther")?.try_into()?;
     let payload = args.try_get_value("payload")?.map(|v| v.try_as_vec_u8()).transpose()?;
 
     let outputs = args.get_value("destination")?;
     let destination: PaymentDestination =
         if outputs.is_undefined() { PaymentDestination::Change } else { PaymentOutputs::try_owned_from(outputs)?.into() };
 
-    Ok(AccountsSendRequest { account_id, wallet_secret, payment_secret, fee_rate, priority_fee_sompi, destination, payload })
+    Ok(AccountsSendRequest { account_id, wallet_secret, payment_secret, fee_rate, priority_fee_senther, destination, payload })
 });
 
 declare! {
     IAccountsSendResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsSendResponse {
@@ -1470,8 +1470,8 @@ declare! {
     IAccountsPskbSignRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsPskbSignRequest {
@@ -1517,8 +1517,8 @@ declare! {
     IAccountsPskbSignResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsPskbSignResponse {
@@ -1543,8 +1543,8 @@ declare! {
     IAccountsPskbBroadcastRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsPskbBroadcastRequest {
@@ -1564,8 +1564,8 @@ declare! {
     IAccountsPskbBroadcastResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsPskbBroadcastResponse {
@@ -1582,8 +1582,8 @@ declare! {
     IAccountsPskbSendRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsPskbSendRequest {
@@ -1631,8 +1631,8 @@ declare! {
     IAccountsPskbSendResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsPskbSendResponse {
@@ -1651,14 +1651,14 @@ declare! {
     IAccountsGetUtxosRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsGetUtxosRequest {
         accountId : HexString;
         addresses : Address[] | string[];
-        minAmountSompi? : bigint;
+        minAmountSenther? : bigint;
     }
     "#,
 }
@@ -1666,16 +1666,16 @@ declare! {
 try_from! ( args: IAccountsGetUtxosRequest, AccountsGetUtxosRequest, {
     let account_id = args.get_account_id("accountId")?;
     let addresses = args.try_get_addresses("addresses")?;
-    let min_amount_sompi = args.get_u64("minAmountSompi").ok();
-    Ok(AccountsGetUtxosRequest { account_id, addresses, min_amount_sompi })
+    let min_amount_senther = args.get_u64("minAmountSenther").ok();
+    Ok(AccountsGetUtxosRequest { account_id, addresses, min_amount_senther })
 });
 
 declare! {
     IAccountsGetUtxosResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsGetUtxosResponse {
@@ -1700,8 +1700,8 @@ declare! {
     IAccountsTransferRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsTransferRequest {
@@ -1710,8 +1710,8 @@ declare! {
         walletSecret : string;
         paymentSecret? : string;
         feeRate? : number;
-        priorityFeeSompi? : IFees | bigint;
-        transferAmountSompi : bigint;
+        priorityFeeSenther? : IFees | bigint;
+        transferAmountSenther : bigint;
     }
     "#,
 }
@@ -1722,8 +1722,8 @@ try_from! ( args: IAccountsTransferRequest, AccountsTransferRequest, {
     let wallet_secret = args.get_secret("walletSecret")?;
     let payment_secret = args.try_get_secret("paymentSecret")?;
     let fee_rate = args.get_f64("feeRate").ok();
-    let priority_fee_sompi = args.try_get::<IFees>("priorityFeeSompi")?.map(Fees::try_from).transpose()?;
-    let transfer_amount_sompi = args.get_u64("transferAmountSompi")?;
+    let priority_fee_senther = args.try_get::<IFees>("priorityFeeSenther")?.map(Fees::try_from).transpose()?;
+    let transfer_amount_senther = args.get_u64("transferAmountSenther")?;
 
     Ok(AccountsTransferRequest {
         source_account_id,
@@ -1731,8 +1731,8 @@ try_from! ( args: IAccountsTransferRequest, AccountsTransferRequest, {
         wallet_secret,
         payment_secret,
         fee_rate,
-        priority_fee_sompi,
-        transfer_amount_sompi,
+        priority_fee_senther,
+        transfer_amount_senther,
     })
 });
 
@@ -1740,8 +1740,8 @@ declare! {
     IAccountsTransferResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsTransferResponse {
@@ -1764,15 +1764,15 @@ declare! {
     IAccountsEstimateRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsEstimateRequest {
         accountId : HexString;
         destination : IPaymentOutput[];
         feeRate? : number;
-        priorityFeeSompi : IFees | bigint;
+        priorityFeeSenther : IFees | bigint;
         payload? : Uint8Array | string;
     }
     "#,
@@ -1781,22 +1781,22 @@ declare! {
 try_from! ( args: IAccountsEstimateRequest, AccountsEstimateRequest, {
     let account_id = args.get_account_id("accountId")?;
     let fee_rate = args.get_f64("feeRate").ok();
-    let priority_fee_sompi = args.get::<IFees>("priorityFeeSompi")?.try_into()?;
+    let priority_fee_senther = args.get::<IFees>("priorityFeeSenther")?.try_into()?;
     let payload = args.try_get_value("payload")?.map(|v| v.try_as_vec_u8()).transpose()?;
 
     let outputs = args.get_value("destination")?;
     let destination: PaymentDestination =
         if outputs.is_undefined() { PaymentDestination::Change } else { PaymentOutputs::try_owned_from(outputs)?.into() };
 
-    Ok(AccountsEstimateRequest { account_id, fee_rate, priority_fee_sompi, destination, payload })
+    Ok(AccountsEstimateRequest { account_id, fee_rate, priority_fee_senther, destination, payload })
 });
 
 declare! {
     IAccountsEstimateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsEstimateResponse {
@@ -1902,8 +1902,8 @@ declare! {
     ITransactionsDataGetRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface ITransactionsDataGetRequest {
@@ -1939,8 +1939,8 @@ declare! {
     ITransactionsDataGetResponse,
     r#"
     /**
-     * 
-     * 
+     *
+     *
      * @category Wallet API
      */
     export interface ITransactionsDataGetResponse {
@@ -1962,8 +1962,8 @@ declare! {
     INetworkParams,
     r#"
     /**
-     * 
-     * 
+     *
+     *
      * @category Wallet API
      */
     export interface INetworkParams {
@@ -1990,8 +1990,8 @@ declare! {
     ITransactionsReplaceNoteRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface ITransactionsReplaceNoteRequest {
@@ -2035,8 +2035,8 @@ declare! {
     ITransactionsReplaceNoteResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface ITransactionsReplaceNoteResponse { }
@@ -2059,10 +2059,10 @@ declare! {
      * data stored by the wallet.  When interacting with metadata, the wallet should
      * always deserialize the JSON string and then serialize it again after making
      * changes, preserving any foreign keys that it might encounter.
-     *  
+     *
      * To preserve foreign metadata, the pattern of access should be:
      * `Get -> Modify -> Replace`
-     * 
+     *
      * @category Wallet API
      */
     export interface ITransactionsReplaceMetadataRequest {
@@ -2082,7 +2082,7 @@ declare! {
          * Optional metadata string to replace the existing metadata.
          * If not supplied, the metadata will be removed.
          */
-        metadata?: string,    
+        metadata?: string,
     }
     "#,
 }
@@ -2105,8 +2105,8 @@ declare! {
     ITransactionsReplaceMetadataResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface ITransactionsReplaceMetadataResponse { }
@@ -2123,8 +2123,8 @@ declare! {
     IAddressBookEnumerateRequest,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAddressBookEnumerateRequest { }
@@ -2139,8 +2139,8 @@ declare! {
     IAddressBookEnumerateResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAddressBookEnumerateResponse {
@@ -2160,20 +2160,20 @@ declare! {
     IAccountsCommitRevealRequest,
     r#"
     /**
-     * 
+     *
      * Atomic commit reveal operation using parameterized account address to
      * dynamically generate the commit P2SH address.
-     * 
+     *
      * The account address is selected through addressType and addressIndex
      * and will be used to complete the script signature.
-     * 
+     *
      * A placeholder of format {{pubkey}} is to be provided inside ScriptSig
      * in order to be superseded by the selected address' payload.
-     * 
+     *
      * The selected address will also be used to spend reveal transaction to.
-     * 
-     * The default revealFeeSompi is 100_000 sompi.
-     *  
+     *
+     * The default revealFeeSenther is 100_000 senther.
+     *
      * @category Wallet API
      */
     export interface IAccountsCommitRevealRequest {
@@ -2182,10 +2182,10 @@ declare! {
         addressIndex : number;
         scriptSig : Uint8Array | HexString;
         walletSecret : string;
-        commitAmountSompi : bigint;
+        commitAmountSenther : bigint;
         paymentSecret? : string;
         feeRate? : number;
-        revealFeeSompi : bigint;
+        revealFeeSenther : bigint;
         payload? : Uint8Array | HexString;
     }
     "#,
@@ -2205,10 +2205,10 @@ try_from! ( args: IAccountsCommitRevealRequest, AccountsCommitRevealRequest, {
     let script_sig = args.get_vec_u8("scriptSig")?;
     let wallet_secret = args.get_secret("walletSecret")?;
     let payment_secret = args.try_get_secret("paymentSecret")?;
-    let commit_amount_sompi = args.get_u64("commitAmountSompi")?;
+    let commit_amount_senther = args.get_u64("commitAmountSenther")?;
     let fee_rate = args.get_f64("feeRate").ok();
 
-    let reveal_fee_sompi = args.get_u64("revealFeeSompi")?;
+    let reveal_fee_senther = args.get_u64("revealFeeSenther")?;
 
     let payload = args.try_get_value("payload")?.map(|v| v.try_as_vec_u8()).transpose()?;
 
@@ -2219,9 +2219,9 @@ try_from! ( args: IAccountsCommitRevealRequest, AccountsCommitRevealRequest, {
         script_sig,
         wallet_secret,
         payment_secret,
-        commit_amount_sompi,
+        commit_amount_senther,
         fee_rate,
-        reveal_fee_sompi,
+        reveal_fee_senther,
         payload,
     })
 });
@@ -2230,8 +2230,8 @@ declare! {
     IAccountsCommitRevealResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsCommitRevealResponse {
@@ -2252,20 +2252,20 @@ declare! {
     IAccountsCommitRevealManualRequest,
     r#"
     /**
-     * 
+     *
      * Atomic commit reveal operation using given payment outputs.
-     * 
+     *
      * The startDestination stands for the commit transaction and the endDestination
      * for the reveal transaction.
-     * 
+     *
      * The scriptSig will be used to spend the UTXO of the first transaction and
      * must therefore match the startDestination output P2SH.
-     * 
-     * Set revealFeeSompi or reflect the reveal fee transaction on endDestination
-     * output amount. 
-     * 
-     * The default revealFeeSompi is 100_000 sompi.
-     * 
+     *
+     * Set revealFeeSenther or reflect the reveal fee transaction on endDestination
+     * output amount.
+     *
+     * The default revealFeeSenther is 100_000 senther.
+     *
      * @category Wallet API
      */
     export interface IAccountsCommitRevealManualRequest {
@@ -2276,7 +2276,7 @@ declare! {
         walletSecret : string;
         paymentSecret? : string;
         feeRate? : number;
-        revealFeeSompi : bigint;
+        revealFeeSenther : bigint;
         payload? : Uint8Array | HexString;
     }
     "#,
@@ -2297,7 +2297,7 @@ try_from! ( args: IAccountsCommitRevealManualRequest, AccountsCommitRevealManual
     if reveal_output.is_undefined() { PaymentDestination::Change } else { PaymentOutputs::try_owned_from(reveal_output)?.into() };
 
     let fee_rate = args.get_f64("feeRate").ok();
-    let reveal_fee_sompi = args.get_u64("revealFeeSompi")?;
+    let reveal_fee_senther = args.get_u64("revealFeeSenther")?;
 
     let payload = args.try_get_value("payload")?.map(|v| v.try_as_vec_u8()).transpose()?;
 
@@ -2309,7 +2309,7 @@ try_from! ( args: IAccountsCommitRevealManualRequest, AccountsCommitRevealManual
         start_destination,
         end_destination,
         fee_rate,
-        reveal_fee_sompi,
+        reveal_fee_senther,
         payload,
     })
 });
@@ -2318,8 +2318,8 @@ declare! {
     IAccountsCommitRevealManualResponse,
     r#"
     /**
-     * 
-     *  
+     *
+     *
      * @category Wallet API
      */
     export interface IAccountsCommitRevealManualResponse {

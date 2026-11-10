@@ -27,7 +27,7 @@ use crate::{
 use crossbeam_channel::Receiver as CrossbeamReceiver;
 use hashbrown::hash_map::Entry::Vacant;
 use itertools::Itertools;
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashMap, BlockHashSet, BlockLevel,
     blockhash::ORIGIN,
     blockstatus::BlockStatus::StatusHeaderOnly,
@@ -36,12 +36,12 @@ use kaspa_consensus_core::{
     pruning::{PruningPointProof, PruningPointTrustedData},
     trusted::ExternalGhostdagData,
 };
-use kaspa_consensusmanager::SessionLock;
-use kaspa_core::{debug, info, trace, warn};
-use kaspa_database::prelude::{BatchDbWriter, DB, MemoryWriter, StoreResultExt};
-use kaspa_hashes::{Hash, ZERO_HASH};
-use kaspa_muhash::MuHash;
-use kaspa_utils::iter::IterExtensions;
+use nidether_consensusmanager::SessionLock;
+use nidether_core::{debug, info, trace, warn};
+use nidether_database::prelude::{BatchDbWriter, DB, MemoryWriter, StoreResultExt};
+use nidether_hashes::{Hash, ZERO_HASH};
+use nidether_muhash::MuHash;
+use nidether_utils::iter::IterExtensions;
 use parking_lot::RwLockUpgradableReadGuard;
 use rocksdb::WriteBatch;
 use std::{
@@ -722,7 +722,8 @@ impl PruningProcessor {
 
     fn assert_smt_rebuilding(&self, new_pruning_point: Hash, pruning_point_blue_score: u64) {
         info!("Rebuilding pruning point SMT root after pruning data (sanity test)");
-        let bounds = kaspa_smt_store::processor::SmtReadBounds::for_pov(pruning_point_blue_score, self.config.params.finality_depth());
+        let bounds =
+            nidether_smt_store::processor::SmtReadBounds::for_pov(pruning_point_blue_score, self.config.params.finality_depth());
         let expected_root = self.smt_stores.get_lanes_root(bounds, |bh| self.is_smt_canonical(bh, new_pruning_point));
         let expected_count = self.smt_metadata_store.get(new_pruning_point).unwrap().active_lanes_count();
         let (root, count) = self

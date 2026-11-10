@@ -1,6 +1,6 @@
 [package]
 name = "rothschild"
-description = "Kaspa Transaction Generator"
+description = "Nidether Transaction Generator"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -10,14 +10,14 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-kaspa-addresses.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-core.workspace = true
-kaspa-grpc-client.workspace = true
-kaspa-notify.workspace = true
-kaspa-rpc-core.workspace = true
-kaspa-txscript.workspace = true
-kaspa-utils.workspace = true
+nidether-addresses.workspace = true
+nidether-consensus-core.workspace = true
+nidether-core.workspace = true
+nidether-grpc-client.workspace = true
+nidether-notify.workspace = true
+nidether-rpc-core.workspace = true
+nidether-txscript.workspace = true
+nidether-utils.workspace = true
 
 async-channel.workspace = true
 clap.workspace = true

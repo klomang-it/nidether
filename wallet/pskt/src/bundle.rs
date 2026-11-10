@@ -3,14 +3,14 @@ use crate::prelude::*;
 use crate::pskt::{Inner as PSKTInner, PSKT};
 // use crate::wasm::result;
 
-use kaspa_addresses::{Address, Prefix};
-// use kaspa_bip32::Prefix;
-use kaspa_consensus_core::network::{NetworkId, NetworkType};
-use kaspa_consensus_core::tx::{ScriptPublicKey, TransactionOutpoint, UtxoEntry};
+use nidether_addresses::{Address, Prefix};
+// use nidether_bip32::Prefix;
+use nidether_consensus_core::network::{NetworkId, NetworkType};
+use nidether_consensus_core::tx::{ScriptPublicKey, TransactionOutpoint, UtxoEntry};
 
 use hex;
-use kaspa_consensus_core::constants::UNACCEPTED_DAA_SCORE;
-use kaspa_txscript::{extract_script_pub_key_address, pay_to_address_script, pay_to_script_hash_script};
+use nidether_consensus_core::constants::UNACCEPTED_DAA_SCORE;
+use nidether_txscript::{extract_script_pub_key_address, pay_to_address_script, pay_to_script_hash_script};
 use serde::{Deserialize, Serialize};
 use std::ops::Deref;
 
@@ -75,7 +75,7 @@ impl Bundle {
         }
     }
 
-    pub fn display_format<F>(&self, network_id: NetworkId, sompi_formatter: F) -> String
+    pub fn display_format<F>(&self, network_id: NetworkId, senther_formatter: F) -> String
     where
         F: Fn(u64, &NetworkType) -> String,
     {
@@ -91,7 +91,8 @@ impl Bundle {
                 result.push_str(&format!("  sighash type: {}\r\n", input.sighash_type));
 
                 if let Some(utxo_entry) = &input.utxo_entry {
-                    result.push_str(&format!("  amount: {}\r\n", sompi_formatter(utxo_entry.amount, &NetworkType::from(network_id))));
+                    result
+                        .push_str(&format!("  amount: {}\r\n", senther_formatter(utxo_entry.amount, &NetworkType::from(network_id))));
                     result.push_str(&format!(
                         "  address: {}\r\n",
                         extract_script_pub_key_address(&utxo_entry.script_public_key, Prefix::from(network_id))
@@ -104,7 +105,7 @@ impl Bundle {
 
             for (key_inner, output) in pskt.clone().outputs.iter().enumerate() {
                 result.push_str(&format!("Output #{:02}\r\n", key_inner + 1));
-                result.push_str(&format!("  amount: {}\r\n", sompi_formatter(output.amount, &NetworkType::from(network_id))));
+                result.push_str(&format!("  amount: {}\r\n", senther_formatter(output.amount, &NetworkType::from(network_id))));
                 result.push_str(&format!(
                     "  address: {}\r\n",
                     extract_script_pub_key_address(&output.script_public_key, Prefix::from(network_id)).expect("Input address")
@@ -170,7 +171,7 @@ pub fn lock_script_sig_templating_bytes(payload: Vec<u8>, pubkey_bytes: Option<&
     Ok(payload_bytes)
 }
 
-pub fn script_sig_to_address(script_sig: &[u8], prefix: kaspa_addresses::Prefix) -> Result<Address, Error> {
+pub fn script_sig_to_address(script_sig: &[u8], prefix: nidether_addresses::Prefix) -> Result<Address, Error> {
     extract_script_pub_key_address(&pay_to_script_hash_script(script_sig), prefix).map_err(Error::P2SHExtractError)
 }
 
@@ -178,14 +179,14 @@ pub fn unlock_utxos_as_pskb(
     utxo_references: Vec<(UtxoEntry, TransactionOutpoint)>,
     recipient: &Address,
     script_sig: Vec<u8>,
-    priority_fee_sompi_per_transaction: u64,
+    priority_fee_senther_per_transaction: u64,
 ) -> Result<Bundle, Error> {
     // Fee per transaction.
     // Check if each UTXO's amounts can cover priority fee.
     utxo_references
         .iter()
         .map(|(entry, _)| {
-            if entry.amount <= priority_fee_sompi_per_transaction {
+            if entry.amount <= priority_fee_senther_per_transaction {
                 return Err(Error::ExcessUnlockFeeError);
             }
             Ok(())
@@ -196,7 +197,7 @@ pub fn unlock_utxos_as_pskb(
     let (successes, errors): (Vec<_>, Vec<_>) = utxo_references
         .into_iter()
         .map(|(utxo_entry, outpoint)| {
-            unlock_utxo(&utxo_entry, &outpoint, &recipient_spk, &script_sig, priority_fee_sompi_per_transaction)
+            unlock_utxo(&utxo_entry, &outpoint, &recipient_spk, &script_sig, priority_fee_senther_per_transaction)
         })
         .partition(Result::is_ok);
 
@@ -226,7 +227,7 @@ pub fn unlock_utxo(
     outpoint: &TransactionOutpoint,
     script_public_key: &ScriptPublicKey,
     script_sig: &[u8],
-    priority_fee_sompi: u64,
+    priority_fee_senther: u64,
 ) -> Result<Bundle, Error> {
     let input = InputBuilder::default()
         .utxo_entry(utxo_entry.to_owned())
@@ -236,7 +237,7 @@ pub fn unlock_utxo(
         .build()?;
 
     let output = OutputBuilder::default()
-        .amount(utxo_entry.amount - priority_fee_sompi)
+        .amount(utxo_entry.amount - priority_fee_senther)
         .script_public_key(script_public_key.clone())
         .build()?;
 
@@ -283,12 +284,12 @@ mod tests {
     use crate::prelude::*;
     use crate::role::Creator;
     use crate::role::*;
-    use kaspa_consensus_core::{
+    use nidether_consensus_core::{
         hashing::sighash_type::SIG_HASH_NONE,
         network::{NetworkId, NetworkType},
         tx::{TransactionId, TransactionOutpoint, UtxoEntry},
     };
-    use kaspa_txscript::{multisig_redeem_script, pay_to_script_hash_script};
+    use nidether_txscript::{multisig_redeem_script, pay_to_script_hash_script};
     use secp256k1::Secp256k1;
     use secp256k1::{Keypair, rand::thread_rng};
     use std::str::FromStr;

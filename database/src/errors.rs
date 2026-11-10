@@ -1,5 +1,5 @@
 use crate::prelude::DbKey;
-use kaspa_hashes::Hash;
+use nidether_hashes::Hash;
 use thiserror::Error;
 
 #[derive(Error, Debug)]

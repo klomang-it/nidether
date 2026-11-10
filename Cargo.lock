@@ -3078,1471 +3078,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "kaspa-addresses"
-version = "2.1.0"
-dependencies = [
- "borsh",
- "criterion",
- "js-sys",
- "serde",
- "smallvec",
- "thiserror 2.0.18",
- "wasm-bindgen",
- "wasm-bindgen-test",
- "web-sys",
- "workflow-log",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-addressmanager"
-version = "2.1.0"
-dependencies = [
- "borsh",
- "igd-next",
- "itertools 0.13.0",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-database",
- "kaspa-utils",
- "local-ip-address",
- "log",
- "parking_lot",
- "rand 0.8.6",
- "rocksdb",
- "rv",
- "serde",
- "thiserror 2.0.18",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-alloc"
-version = "2.1.0"
-dependencies = [
- "mimalloc",
-]
-
-[[package]]
-name = "kaspa-bip32"
-version = "2.1.0"
-dependencies = [
- "borsh",
- "bs58",
- "faster-hex 0.9.0",
- "getrandom 0.2.15",
- "hmac",
- "js-sys",
- "kaspa-consensus-core",
- "kaspa-utils",
- "once_cell",
- "pbkdf2",
- "rand 0.8.6",
- "rand_core 0.6.4",
- "ripemd",
- "secp256k1",
- "serde",
- "sha2",
- "subtle",
- "thiserror 2.0.18",
- "wasm-bindgen",
- "workflow-wasm",
- "zeroize",
-]
-
-[[package]]
-name = "kaspa-build-info"
-version = "2.1.0"
-dependencies = [
- "duct",
- "faster-hex 0.9.0",
-]
-
-[[package]]
-name = "kaspa-cli"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "borsh",
- "cfg-if",
- "convert_case 0.6.0",
- "dashmap",
- "downcast",
- "faster-hex 0.9.0",
- "futures",
- "hex",
- "js-sys",
- "kaspa-addresses",
- "kaspa-bip32",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-daemon",
- "kaspa-metrics-core",
- "kaspa-rpc-core",
- "kaspa-utils",
- "kaspa-wallet-core",
- "kaspa-wallet-keys",
- "kaspa-wallet-pskt",
- "kaspa-wrpc-client",
- "nw-sys",
- "pad",
- "regex",
- "separator",
- "serde",
- "serde_json",
- "textwrap",
- "thiserror 2.0.18",
- "tokio",
- "wasm-bindgen",
- "web-sys",
- "workflow-core",
- "workflow-dom",
- "workflow-log",
- "workflow-node",
- "workflow-nw",
- "workflow-store",
- "workflow-terminal",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-connectionmanager"
-version = "2.1.0"
-dependencies = [
- "duration-string",
- "futures-util",
- "itertools 0.13.0",
- "kaspa-addressmanager",
- "kaspa-core",
- "kaspa-p2p-lib",
- "kaspa-utils",
- "log",
- "parking_lot",
- "rand 0.8.6",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-consensus"
-version = "2.1.0"
-dependencies = [
- "arc-swap",
- "async-channel",
- "bincode",
- "criterion",
- "crossbeam-channel",
- "faster-hex 0.9.0",
- "flate2",
- "futures-util",
- "hashbrown 0.15.5",
- "indexmap 2.14.0",
- "itertools 0.13.0",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-database",
- "kaspa-hashes",
- "kaspa-math",
- "kaspa-merkle",
- "kaspa-muhash",
- "kaspa-notify",
- "kaspa-pow",
- "kaspa-seq-commit",
- "kaspa-smt",
- "kaspa-smt-store",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "kaspa-utils",
- "log",
- "once_cell",
- "parking_lot",
- "rand 0.8.6",
- "rand_distr 0.4.3",
- "rayon",
- "rocksdb",
- "secp256k1",
- "serde",
- "serde_json",
- "smallvec",
- "thiserror 2.0.18",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-consensus-client"
-version = "2.1.0"
-dependencies = [
- "ahash",
- "borsh",
- "cfg-if",
- "faster-hex 0.9.0",
- "getrandom 0.3.4",
- "hex",
- "itertools 0.13.0",
- "js-sys",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-hashes",
- "kaspa-math",
- "kaspa-txscript",
- "kaspa-utils",
- "kaspa-wasm-core",
- "rand 0.8.6",
- "secp256k1",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "thiserror 2.0.18",
- "wasm-bindgen",
- "wasm-bindgen-test",
- "workflow-log",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-consensus-core"
-version = "2.1.0"
-dependencies = [
- "arc-swap",
- "async-trait",
- "bincode",
- "bitflags 2.13.2",
- "borsh",
- "cfg-if",
- "criterion",
- "faster-hex 0.9.0",
- "futures-util",
- "getrandom 0.2.15",
- "getrandom 0.3.4",
- "hashbrown 0.15.5",
- "itertools 0.13.0",
- "js-sys",
- "kaspa-addresses",
- "kaspa-hashes",
- "kaspa-math",
- "kaspa-merkle",
- "kaspa-muhash",
- "kaspa-smt",
- "kaspa-txscript-errors",
- "kaspa-utils",
- "secp256k1",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "serde_yaml",
- "smallvec",
- "thiserror 2.0.18",
- "toml",
- "wasm-bindgen",
- "wasm-bindgen-test",
- "web-sys",
- "workflow-core",
- "workflow-log",
- "workflow-serializer",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-consensus-notify"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "cfg-if",
- "derive_more 0.99.18",
- "futures",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-notify",
- "kaspa-utils",
- "log",
- "paste",
- "thiserror 2.0.18",
- "triggered",
-]
-
-[[package]]
-name = "kaspa-consensus-wasm"
-version = "2.1.0"
-dependencies = [
- "cfg-if",
- "faster-hex 0.9.0",
- "js-sys",
- "kaspa-addresses",
- "kaspa-consensus-client",
- "kaspa-consensus-core",
- "kaspa-hashes",
- "kaspa-txscript",
- "kaspa-utils",
- "rand 0.8.6",
- "secp256k1",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "thiserror 2.0.18",
- "wasm-bindgen",
- "workflow-log",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-consensusmanager"
-version = "2.1.0"
-dependencies = [
- "duration-string",
- "futures",
- "futures-util",
- "itertools 0.13.0",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-core",
- "kaspa-utils",
- "log",
- "parking_lot",
- "rand 0.8.6",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-core"
-version = "2.1.0"
-dependencies = [
- "anyhow",
- "cfg-if",
- "ctrlc",
- "downcast",
- "futures-util",
- "log",
- "log4rs",
- "num_cpus",
- "thiserror 2.0.18",
- "tokio",
- "triggered",
- "wasm-bindgen",
- "workflow-log",
-]
-
-[[package]]
-name = "kaspa-daemon"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "borsh",
- "cfg-if",
- "downcast-rs",
- "futures",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-wallet-core",
- "nw-sys",
- "serde",
- "thiserror 2.0.18",
- "workflow-core",
- "workflow-log",
- "workflow-node",
- "workflow-nw",
- "workflow-store",
-]
-
-[[package]]
-name = "kaspa-database"
-version = "2.1.0"
-dependencies = [
- "bincode",
- "enum-primitive-derive",
- "faster-hex 0.9.0",
- "hashbrown 0.15.5",
- "indexmap 2.14.0",
- "itertools 0.13.0",
- "kaspa-hashes",
- "kaspa-utils",
- "num-traits",
- "num_cpus",
- "parking_lot",
- "rand 0.8.6",
- "rocksdb",
- "serde",
- "smallvec",
- "tempfile",
- "thiserror 2.0.18",
-]
-
-[[package]]
-name = "kaspa-grpc-client"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "async-stream",
- "async-trait",
- "faster-hex 0.9.0",
- "futures",
- "futures-util",
- "h2",
- "itertools 0.13.0",
- "kaspa-core",
- "kaspa-grpc-core",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-utils",
- "kaspa-utils-tower",
- "log",
- "parking_lot",
- "paste",
- "prost",
- "rand 0.8.6",
- "regex",
- "rustls",
- "thiserror 2.0.18",
- "tokio",
- "tokio-stream",
- "tonic",
- "triggered",
-]
-
-[[package]]
-name = "kaspa-grpc-core"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "async-stream",
- "async-trait",
- "faster-hex 0.9.0",
- "futures",
- "h2",
- "itertools 0.13.0",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-utils",
- "log",
- "paste",
- "prost",
- "rand 0.8.6",
- "regex",
- "thiserror 2.0.18",
- "tokio",
- "tokio-stream",
- "tonic",
- "tonic-prost",
- "tonic-prost-build",
- "triggered",
- "workflow-core",
-]
-
-[[package]]
-name = "kaspa-grpc-server"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "async-stream",
- "async-trait",
- "faster-hex 0.9.0",
- "futures",
- "h2",
- "itertools 0.13.0",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-grpc-client",
- "kaspa-grpc-core",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-rpc-macros",
- "kaspa-rpc-service",
- "kaspa-utils",
- "kaspa-utils-tower",
- "log",
- "once_cell",
- "parking_lot",
- "paste",
- "prost",
- "rand 0.8.6",
- "rustls",
- "thiserror 2.0.18",
- "tokio",
- "tokio-stream",
- "tonic",
- "triggered",
- "uuid",
-]
-
-[[package]]
-name = "kaspa-grpc-simple-client-example"
-version = "2.1.0"
-dependencies = [
- "futures",
- "kaspa-grpc-client",
- "kaspa-rpc-core",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-hashes"
-version = "2.1.0"
-dependencies = [
- "blake2b_simd",
- "blake3",
- "borsh",
- "cc",
- "criterion",
- "faster-hex 0.9.0",
- "js-sys",
- "kaspa-utils",
- "keccak",
- "rand 0.8.6",
- "serde",
- "sha2",
- "sha2-const-stable",
- "sha3",
- "wasm-bindgen",
- "workflow-wasm",
- "zerocopy 0.8.42",
-]
-
-[[package]]
-name = "kaspa-index-core"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "async-trait",
- "bincode",
- "derive_more 0.99.18",
- "faster-hex 0.9.0",
- "futures",
- "kaspa-consensus-core",
- "kaspa-hashes",
- "kaspa-notify",
- "kaspa-utils",
- "log",
- "paste",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "triggered",
-]
-
-[[package]]
-name = "kaspa-index-processor"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "async-trait",
- "derive_more 0.99.18",
- "futures",
- "kaspa-consensus",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-database",
- "kaspa-hashes",
- "kaspa-index-core",
- "kaspa-notify",
- "kaspa-utils",
- "kaspa-utxoindex",
- "log",
- "parking_lot",
- "paste",
- "rand 0.8.6",
- "thiserror 2.0.18",
- "tokio",
- "triggered",
-]
-
-[[package]]
-name = "kaspa-math"
-version = "2.1.0"
-dependencies = [
- "borsh",
- "criterion",
- "faster-hex 0.9.0",
- "js-sys",
- "kaspa-utils",
- "malachite-base",
- "malachite-nz",
- "rand_chacha 0.3.1",
- "serde",
- "serde-wasm-bindgen",
- "thiserror 2.0.18",
- "wasm-bindgen",
- "workflow-core",
- "workflow-log",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-merkle"
-version = "2.1.0"
-dependencies = [
- "kaspa-hashes",
-]
-
-[[package]]
-name = "kaspa-metrics-core"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "borsh",
- "futures",
- "kaspa-core",
- "kaspa-rpc-core",
- "separator",
- "serde",
- "thiserror 2.0.18",
- "workflow-core",
- "workflow-log",
-]
-
-[[package]]
-name = "kaspa-mining"
-version = "2.1.0"
-dependencies = [
- "criterion",
- "futures-util",
- "itertools 0.13.0",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-mining-errors",
- "kaspa-muhash",
- "kaspa-txscript",
- "kaspa-utils",
- "log",
- "parking_lot",
- "rand 0.8.6",
- "secp256k1",
- "serde",
- "smallvec",
- "sweep-bptree",
- "thiserror 2.0.18",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-mining-errors"
-version = "2.1.0"
-dependencies = [
- "kaspa-consensus-core",
- "thiserror 2.0.18",
-]
-
-[[package]]
-name = "kaspa-muhash"
-version = "2.1.0"
-dependencies = [
- "criterion",
- "kaspa-hashes",
- "kaspa-math",
- "rand 0.8.6",
- "rand_chacha 0.3.1",
- "rayon",
- "serde",
-]
-
-[[package]]
-name = "kaspa-notify"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "async-trait",
- "borsh",
- "criterion",
- "derive_more 0.99.18",
- "futures",
- "futures-util",
- "indexmap 2.14.0",
- "itertools 0.13.0",
- "kaspa-addresses",
- "kaspa-alloc",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-math",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "kaspa-utils",
- "kaspa-workflow-perf-monitor",
- "log",
- "parking_lot",
- "paste",
- "rand 0.8.6",
- "serde",
- "thiserror 2.0.18",
- "tokio",
- "triggered",
- "workflow-core",
- "workflow-log",
- "workflow-serializer",
-]
-
-[[package]]
-name = "kaspa-p2p-flows"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "chrono",
- "futures",
- "indexmap 2.14.0",
- "itertools 0.13.0",
- "kaspa-addressmanager",
- "kaspa-connectionmanager",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-mining",
- "kaspa-muhash",
- "kaspa-notify",
- "kaspa-p2p-lib",
- "kaspa-p2p-mining",
- "kaspa-seq-commit",
- "kaspa-smt",
- "kaspa-utils",
- "kaspa-utils-tower",
- "log",
- "parking_lot",
- "prost",
- "rand 0.8.6",
- "regex",
- "semver",
- "thiserror 2.0.18",
- "tokio",
- "tokio-stream",
- "uuid",
-]
-
-[[package]]
-name = "kaspa-p2p-lib"
-version = "2.1.0"
-dependencies = [
- "borsh",
- "ctrlc",
- "futures",
- "h2",
- "hex",
- "itertools 0.13.0",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-math",
- "kaspa-mining-errors",
- "kaspa-utils",
- "kaspa-utils-tower",
- "log",
- "parking_lot",
- "prost",
- "rand 0.8.6",
- "seqlock",
- "serde",
- "thiserror 2.0.18",
- "tokio",
- "tokio-stream",
- "tonic",
- "tonic-prost",
- "tonic-prost-build",
- "uuid",
-]
-
-[[package]]
-name = "kaspa-p2p-mining"
-version = "2.1.0"
-dependencies = [
- "kaspa-consensus-core",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-math",
- "kaspa-mining-errors",
- "kaspa-p2p-lib",
- "kaspa-utils",
- "kaspa-utils-tower",
- "log",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-perf-monitor"
-version = "2.1.0"
-dependencies = [
- "kaspa-core",
- "kaspa-workflow-perf-monitor",
- "log",
- "portable-atomic",
- "thiserror 2.0.18",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-pow"
-version = "2.1.0"
-dependencies = [
- "criterion",
- "js-sys",
- "kaspa-consensus-client",
- "kaspa-consensus-core",
- "kaspa-hashes",
- "kaspa-math",
- "kaspa-utils",
- "num",
- "wasm-bindgen",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-rocknroll"
-version = "2.1.0"
-dependencies = [
- "clap",
- "kaspa-consensus",
- "kaspa-consensus-core",
- "kaspa-database",
- "kaspa-hashes",
- "kaspa-smt-store",
- "kaspad",
- "thiserror 2.0.18",
-]
-
-[[package]]
-name = "kaspa-rpc-core"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "async-trait",
- "borsh",
- "cfg-if",
- "derive_more 0.99.18",
- "downcast",
- "faster-hex 0.9.0",
- "hex",
- "js-sys",
- "kaspa-addresses",
- "kaspa-consensus-client",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-consensus-wasm",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-index-core",
- "kaspa-math",
- "kaspa-mining-errors",
- "kaspa-notify",
- "kaspa-rpc-macros",
- "kaspa-txscript",
- "kaspa-utils",
- "log",
- "paste",
- "rand 0.8.6",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "smallvec",
- "thiserror 2.0.18",
- "uuid",
- "wasm-bindgen",
- "wasm-bindgen-test",
- "workflow-core",
- "workflow-serializer",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-rpc-macros"
-version = "2.1.0"
-dependencies = [
- "convert_case 0.6.0",
- "proc-macro-error",
- "proc-macro2",
- "quote",
- "regex",
- "syn 1.0.109",
-]
-
-[[package]]
-name = "kaspa-rpc-service"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-index-core",
- "kaspa-math",
- "kaspa-mining",
- "kaspa-notify",
- "kaspa-p2p-flows",
- "kaspa-p2p-lib",
- "kaspa-p2p-mining",
- "kaspa-perf-monitor",
- "kaspa-rpc-core",
- "kaspa-system-info",
- "kaspa-txscript",
- "kaspa-utils",
- "kaspa-utils-tower",
- "kaspa-utxoindex",
- "log",
- "tokio",
- "triggered",
- "workflow-rpc",
-]
-
-[[package]]
-name = "kaspa-seq-commit"
-version = "2.1.0"
-dependencies = [
- "kaspa-consensus-core",
- "kaspa-hashes",
- "kaspa-merkle",
- "kaspa-smt",
- "thiserror 2.0.18",
-]
-
-[[package]]
-name = "kaspa-smt"
-version = "2.1.0"
-dependencies = [
- "blake3",
- "kaspa-hashes",
- "rand 0.8.6",
- "thiserror 2.0.18",
- "zerocopy 0.8.42",
-]
-
-[[package]]
-name = "kaspa-smt-store"
-version = "2.1.0"
-dependencies = [
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-database",
- "kaspa-hashes",
- "kaspa-seq-commit",
- "kaspa-smt",
- "kaspa-utils",
- "log",
- "parking_lot",
- "rand 0.8.6",
- "rayon",
- "rocksdb",
- "self_cell",
- "zerocopy 0.8.42",
-]
-
-[[package]]
-name = "kaspa-stratum-bridge"
-version = "2.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "blake2",
- "chrono",
- "clap",
- "dirs 5.0.1",
- "faster-hex 0.1.1",
- "futures-util",
- "hex",
- "include_dir",
- "kaspa-addresses",
- "kaspa-alloc",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-grpc-client",
- "kaspa-hashes",
- "kaspa-notify",
- "kaspa-pow",
- "kaspa-rpc-core",
- "kaspa-rpc-service",
- "kaspa-utils",
- "kaspad",
- "mimalloc",
- "num-bigint",
- "num-traits",
- "once_cell",
- "parking_lot",
- "prometheus",
- "rand 0.8.6",
- "regex",
- "serde",
- "serde_json",
- "serde_yaml",
- "thiserror 2.0.18",
- "tokio",
- "tokio-test",
- "tracing",
- "tracing-appender",
- "tracing-log",
- "tracing-subscriber 0.3.22",
- "uuid",
- "windows-sys 0.52.0",
-]
-
-[[package]]
-name = "kaspa-system-info"
-version = "2.1.0"
-dependencies = [
- "kaspa-utils",
- "mac_address",
- "num_cpus",
- "sha2",
- "sysinfo",
-]
-
-[[package]]
-name = "kaspa-testing-integration"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "async-trait",
- "bincode",
- "chrono",
- "clap",
- "criterion",
- "crossbeam-channel",
- "dhat",
- "faster-hex 0.9.0",
- "flate2",
- "futures-util",
- "indexmap 2.14.0",
- "itertools 0.13.0",
- "kaspa-addresses",
- "kaspa-alloc",
- "kaspa-bip32",
- "kaspa-consensus",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-database",
- "kaspa-grpc-client",
- "kaspa-grpc-core",
- "kaspa-grpc-server",
- "kaspa-hashes",
- "kaspa-index-processor",
- "kaspa-math",
- "kaspa-merkle",
- "kaspa-muhash",
- "kaspa-notify",
- "kaspa-p2p-flows",
- "kaspa-pow",
- "kaspa-rpc-core",
- "kaspa-rpc-service",
- "kaspa-seq-commit",
- "kaspa-smt",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "kaspa-utils",
- "kaspa-utxoindex",
- "kaspa-workflow-perf-monitor",
- "kaspa-wrpc-client",
- "kaspa-wrpc-server",
- "kaspad",
- "log",
- "parking_lot",
- "rand 0.8.6",
- "rand_distr 0.4.3",
- "rayon",
- "rocksdb",
- "secp256k1",
- "serde",
- "serde_json",
- "smallvec",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-txscript"
-version = "2.1.0"
-dependencies = [
- "ark-bn254 0.6.0",
- "ark-ec 0.6.0",
- "ark-groth16 0.6.0",
- "ark-relations 0.6.0",
- "ark-serialize 0.6.0",
- "ark-snark 0.6.0",
- "blake2b_simd",
- "blake3",
- "borsh",
- "bytemuck",
- "cfg-if",
- "criterion",
- "faster-hex 0.9.0",
- "getrandom 0.3.4",
- "hexplay",
- "indexmap 2.14.0",
- "itertools 0.13.0",
- "js-sys",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-txscript-errors",
- "kaspa-utils",
- "kaspa-wasm-core",
- "log",
- "parking_lot",
- "rand 0.8.6",
- "rayon",
- "risc0-binfmt",
- "risc0-circuit-recursion",
- "risc0-core",
- "risc0-zkp",
- "risc0-zkvm-platform",
- "secp256k1",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "sha2",
- "smallvec",
- "thiserror 2.0.18",
- "wasm-bindgen",
- "wasm-bindgen-test",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-txscript-errors"
-version = "2.1.0"
-dependencies = [
- "borsh",
- "kaspa-hashes",
- "thiserror 2.0.18",
-]
-
-[[package]]
-name = "kaspa-txscript-zk-sdk"
-version = "2.1.0"
-dependencies = [
- "ark-bn254 0.6.0",
- "ark-ec 0.6.0",
- "ark-groth16 0.6.0",
- "ark-serialize 0.6.0",
- "bincode",
- "borsh",
- "getrandom 0.3.4",
- "js-sys",
- "kaspa-consensus-core",
- "kaspa-hashes",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "kaspa-wasm-core",
- "risc0-binfmt",
- "risc0-groth16",
- "risc0-zkvm",
- "sha2",
- "thiserror 2.0.18",
- "wasm-bindgen",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-utils"
-version = "2.1.0"
-dependencies = [
- "arc-swap",
- "async-channel",
- "async-trait",
- "bincode",
- "borsh",
- "cfg-if",
- "criterion",
- "event-listener 2.5.3",
- "faster-hex 0.9.0",
- "futures-util",
- "hashbrown 0.15.5",
- "ipnet",
- "itertools 0.13.0",
- "log",
- "once_cell",
- "parking_lot",
- "rand 0.8.6",
- "rlimit",
- "serde",
- "serde_json",
- "sha2",
- "smallvec",
- "thiserror 2.0.18",
- "tokio",
- "triggered",
- "uuid",
- "wasm-bindgen",
-]
-
-[[package]]
-name = "kaspa-utils-tower"
-version = "2.1.0"
-dependencies = [
- "bytes",
- "cfg-if",
- "futures",
- "http-body",
- "http-body-util",
- "log",
- "pin-project-lite",
- "tokio",
- "tower",
- "tower-http 0.5.2",
-]
-
-[[package]]
-name = "kaspa-utxoindex"
-version = "2.1.0"
-dependencies = [
- "futures",
- "itertools 0.13.0",
- "kaspa-consensus",
- "kaspa-consensus-core",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-database",
- "kaspa-hashes",
- "kaspa-index-core",
- "kaspa-utils",
- "log",
- "parking_lot",
- "rand 0.8.6",
- "rocksdb",
- "serde",
- "thiserror 2.0.18",
- "zerocopy 0.8.42",
-]
-
-[[package]]
-name = "kaspa-wallet"
-version = "2.1.0"
-dependencies = [
- "async-lock",
- "async-trait",
- "kaspa-cli",
- "tokio",
- "workflow-log",
- "workflow-terminal",
-]
-
-[[package]]
-name = "kaspa-wallet-cli-wasm"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "js-sys",
- "kaspa-cli",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "workflow-log",
- "workflow-terminal",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-wallet-core"
-version = "2.1.0"
-dependencies = [
- "aes",
- "ahash",
- "argon2",
- "async-channel",
- "async-lock",
- "async-trait",
- "base64 0.22.1",
- "borsh",
- "cfb-mode",
- "cfg-if",
- "chacha20poly1305",
- "convert_case 0.6.0",
- "crypto_box",
- "dashmap",
- "downcast",
- "evpkdf",
- "faster-hex 0.9.0",
- "fixedstr",
- "futures",
- "getrandom 0.3.4",
- "heapless",
- "hex-literal",
- "hmac",
- "home",
- "indexed_db_futures",
- "itertools 0.13.0",
- "js-sys",
- "kaspa-addresses",
- "kaspa-bip32",
- "kaspa-build-info",
- "kaspa-consensus-client",
- "kaspa-consensus-core",
- "kaspa-consensus-wasm",
- "kaspa-core",
- "kaspa-hashes",
- "kaspa-metrics-core",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "kaspa-utils",
- "kaspa-wallet-keys",
- "kaspa-wallet-macros",
- "kaspa-wallet-pskt",
- "kaspa-wasm-core",
- "kaspa-wrpc-client",
- "kaspa-wrpc-wasm",
- "md-5",
- "pad",
- "pbkdf2",
- "rand 0.8.6",
- "regex",
- "ripemd",
- "secp256k1",
- "separator",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "serde_repr",
- "sha1",
- "sha2",
- "slugify-rs",
- "sorted-insert",
- "thiserror 2.0.18",
- "tokio",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "wasm-bindgen-test",
- "web-sys",
- "workflow-core",
- "workflow-log",
- "workflow-node",
- "workflow-rpc",
- "workflow-store",
- "workflow-wasm",
- "xxhash-rust",
- "zeroize",
-]
-
-[[package]]
-name = "kaspa-wallet-keys"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "borsh",
- "downcast",
- "faster-hex 0.9.0",
- "hmac",
- "js-sys",
- "kaspa-addresses",
- "kaspa-bip32",
- "kaspa-consensus-core",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "kaspa-utils",
- "kaspa-wasm-core",
- "rand 0.8.6",
- "ripemd",
- "secp256k1",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "sha2",
- "thiserror 2.0.18",
- "tokio",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "workflow-core",
- "workflow-wasm",
- "zeroize",
-]
-
-[[package]]
-name = "kaspa-wallet-macros"
-version = "2.1.0"
-dependencies = [
- "convert_case 0.5.0",
- "proc-macro-error",
- "proc-macro2",
- "quote",
- "regex",
- "syn 1.0.109",
- "xxhash-rust",
-]
-
-[[package]]
-name = "kaspa-wallet-pskt"
-version = "2.1.0"
-dependencies = [
- "bincode",
- "derive_builder",
- "futures",
- "hex",
- "js-sys",
- "kaspa-addresses",
- "kaspa-bip32",
- "kaspa-consensus-client",
- "kaspa-consensus-core",
- "kaspa-txscript",
- "kaspa-txscript-errors",
- "kaspa-utils",
- "secp256k1",
- "separator",
- "serde",
- "serde-value",
- "serde-wasm-bindgen",
- "serde_json",
- "serde_repr",
- "thiserror 2.0.18",
- "wasm-bindgen",
- "wasm-bindgen-test",
- "web-sys",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-wasm"
-version = "2.1.0"
-dependencies = [
- "cfg-if",
- "js-sys",
- "kaspa-addresses",
- "kaspa-bip32",
- "kaspa-consensus-core",
- "kaspa-consensus-wasm",
- "kaspa-core",
- "kaspa-math",
- "kaspa-pow",
- "kaspa-rpc-core",
- "kaspa-txscript",
- "kaspa-txscript-zk-sdk",
- "kaspa-utils",
- "kaspa-wallet-core",
- "kaspa-wallet-keys",
- "kaspa-wasm-core",
- "kaspa-wrpc-client",
- "kaspa-wrpc-wasm",
- "num",
- "wasm-bindgen",
- "workflow-core",
- "workflow-log",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-wasm-core"
-version = "2.1.0"
-dependencies = [
- "faster-hex 0.9.0",
- "hexplay",
- "js-sys",
- "wasm-bindgen",
- "workflow-wasm",
-]
-
-[[package]]
 name = "kaspa-workflow-perf-monitor"
 version = "0.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4554,210 +3089,6 @@ dependencies = [
  "mach",
  "thiserror 1.0.64",
  "windows-sys 0.48.0",
-]
-
-[[package]]
-name = "kaspa-wrpc-client"
-version = "2.1.0"
-dependencies = [
- "async-lock",
- "async-trait",
- "borsh",
- "cfg-if",
- "futures",
- "js-sys",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-consensus-wasm",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-rpc-macros",
- "paste",
- "rand 0.8.6",
- "regex",
- "rustls",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "thiserror 2.0.18",
- "toml",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "workflow-core",
- "workflow-dom",
- "workflow-http",
- "workflow-log",
- "workflow-rpc",
- "workflow-serializer",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspa-wrpc-example-subscriber"
-version = "2.1.0"
-dependencies = [
- "ctrlc",
- "futures",
- "kaspa-consensus-core",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-wrpc-client",
- "tokio",
- "workflow-core",
- "workflow-log",
-]
-
-[[package]]
-name = "kaspa-wrpc-proxy"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "clap",
- "kaspa-consensus-core",
- "kaspa-grpc-client",
- "kaspa-rpc-core",
- "kaspa-rpc-macros",
- "kaspa-wrpc-server",
- "num_cpus",
- "thiserror 2.0.18",
- "tokio",
- "workflow-core",
- "workflow-log",
- "workflow-rpc",
-]
-
-[[package]]
-name = "kaspa-wrpc-server"
-version = "2.1.0"
-dependencies = [
- "async-trait",
- "borsh",
- "futures",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-grpc-client",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-rpc-macros",
- "kaspa-rpc-service",
- "kaspa-utils",
- "log",
- "num_cpus",
- "paste",
- "rustls",
- "serde",
- "thiserror 2.0.18",
- "tokio",
- "workflow-core",
- "workflow-log",
- "workflow-rpc",
- "workflow-serializer",
-]
-
-[[package]]
-name = "kaspa-wrpc-simple-client-example"
-version = "2.1.0"
-dependencies = [
- "futures",
- "kaspa-rpc-core",
- "kaspa-wrpc-client",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-wrpc-vcc-v2"
-version = "2.1.0"
-dependencies = [
- "futures",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-rpc-core",
- "kaspa-wrpc-client",
- "tokio",
-]
-
-[[package]]
-name = "kaspa-wrpc-wasm"
-version = "2.1.0"
-dependencies = [
- "ahash",
- "async-lock",
- "cfg-if",
- "futures",
- "getrandom 0.3.4",
- "js-sys",
- "kaspa-addresses",
- "kaspa-consensus-client",
- "kaspa-consensus-core",
- "kaspa-consensus-wasm",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-rpc-macros",
- "kaspa-wasm-core",
- "kaspa-wrpc-client",
- "ring",
- "serde",
- "serde-wasm-bindgen",
- "serde_json",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "workflow-core",
- "workflow-log",
- "workflow-rpc",
- "workflow-wasm",
-]
-
-[[package]]
-name = "kaspad"
-version = "2.1.0"
-dependencies = [
- "async-channel",
- "cfg-if",
- "clap",
- "dhat",
- "dirs 5.0.1",
- "futures-util",
- "itertools 0.13.0",
- "kaspa-addresses",
- "kaspa-addressmanager",
- "kaspa-alloc",
- "kaspa-build-info",
- "kaspa-consensus",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-consensusmanager",
- "kaspa-core",
- "kaspa-database",
- "kaspa-grpc-server",
- "kaspa-hashes",
- "kaspa-index-processor",
- "kaspa-mining",
- "kaspa-notify",
- "kaspa-p2p-flows",
- "kaspa-p2p-lib",
- "kaspa-p2p-mining",
- "kaspa-perf-monitor",
- "kaspa-rpc-core",
- "kaspa-rpc-service",
- "kaspa-system-info",
- "kaspa-txscript",
- "kaspa-utils",
- "kaspa-utils-tower",
- "kaspa-utxoindex",
- "kaspa-wrpc-server",
- "log",
- "num_cpus",
- "rand 0.8.6",
- "rayon",
- "rocksdb",
- "serde",
- "serde_json",
- "serde_with",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "toml",
- "workflow-log",
 ]
 
 [[package]]
@@ -5263,6 +3594,1675 @@ dependencies = [
  "quote",
  "serde",
  "syn 1.0.109",
+]
+
+[[package]]
+name = "nidether-addresses"
+version = "2.1.0"
+dependencies = [
+ "borsh",
+ "criterion",
+ "js-sys",
+ "serde",
+ "smallvec",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "wasm-bindgen-test",
+ "web-sys",
+ "workflow-log",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-addressmanager"
+version = "2.1.0"
+dependencies = [
+ "borsh",
+ "igd-next",
+ "itertools 0.13.0",
+ "local-ip-address",
+ "log",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-database",
+ "nidether-utils",
+ "parking_lot",
+ "rand 0.8.6",
+ "rocksdb",
+ "rv",
+ "serde",
+ "thiserror 2.0.18",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-alloc"
+version = "2.1.0"
+dependencies = [
+ "mimalloc",
+]
+
+[[package]]
+name = "nidether-bip32"
+version = "2.1.0"
+dependencies = [
+ "borsh",
+ "bs58",
+ "faster-hex 0.9.0",
+ "getrandom 0.2.15",
+ "hmac",
+ "js-sys",
+ "nidether-consensus-core",
+ "nidether-utils",
+ "once_cell",
+ "pbkdf2",
+ "rand 0.8.6",
+ "rand_core 0.6.4",
+ "ripemd",
+ "secp256k1",
+ "serde",
+ "sha2",
+ "subtle",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "workflow-wasm",
+ "zeroize",
+]
+
+[[package]]
+name = "nidether-build-info"
+version = "2.1.0"
+dependencies = [
+ "duct",
+ "faster-hex 0.9.0",
+]
+
+[[package]]
+name = "nidether-cli"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "borsh",
+ "cfg-if",
+ "convert_case 0.6.0",
+ "dashmap",
+ "downcast",
+ "faster-hex 0.9.0",
+ "futures",
+ "hex",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-bip32",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-daemon",
+ "nidether-metrics-core",
+ "nidether-rpc-core",
+ "nidether-utils",
+ "nidether-wallet-core",
+ "nidether-wallet-keys",
+ "nidether-wallet-pskt",
+ "nidether-wrpc-client",
+ "nw-sys",
+ "pad",
+ "regex",
+ "separator",
+ "serde",
+ "serde_json",
+ "textwrap",
+ "thiserror 2.0.18",
+ "tokio",
+ "wasm-bindgen",
+ "web-sys",
+ "workflow-core",
+ "workflow-dom",
+ "workflow-log",
+ "workflow-node",
+ "workflow-nw",
+ "workflow-store",
+ "workflow-terminal",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-connectionmanager"
+version = "2.1.0"
+dependencies = [
+ "duration-string",
+ "futures-util",
+ "itertools 0.13.0",
+ "log",
+ "nidether-addressmanager",
+ "nidether-core",
+ "nidether-p2p-lib",
+ "nidether-utils",
+ "parking_lot",
+ "rand 0.8.6",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-consensus"
+version = "2.1.0"
+dependencies = [
+ "arc-swap",
+ "async-channel",
+ "bincode",
+ "criterion",
+ "crossbeam-channel",
+ "faster-hex 0.9.0",
+ "flate2",
+ "futures-util",
+ "hashbrown 0.15.5",
+ "indexmap 2.14.0",
+ "itertools 0.13.0",
+ "log",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-database",
+ "nidether-hashes",
+ "nidether-math",
+ "nidether-merkle",
+ "nidether-muhash",
+ "nidether-notify",
+ "nidether-pow",
+ "nidether-seq-commit",
+ "nidether-smt",
+ "nidether-smt-store",
+ "nidether-txscript",
+ "nidether-txscript-errors",
+ "nidether-utils",
+ "once_cell",
+ "parking_lot",
+ "rand 0.8.6",
+ "rand_distr 0.4.3",
+ "rayon",
+ "rocksdb",
+ "secp256k1",
+ "serde",
+ "serde_json",
+ "smallvec",
+ "thiserror 2.0.18",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-consensus-client"
+version = "2.1.0"
+dependencies = [
+ "ahash",
+ "borsh",
+ "cfg-if",
+ "faster-hex 0.9.0",
+ "getrandom 0.3.4",
+ "hex",
+ "itertools 0.13.0",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-hashes",
+ "nidether-math",
+ "nidether-txscript",
+ "nidether-utils",
+ "nidether-wasm-core",
+ "rand 0.8.6",
+ "secp256k1",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "wasm-bindgen-test",
+ "workflow-log",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-consensus-core"
+version = "2.1.0"
+dependencies = [
+ "arc-swap",
+ "async-trait",
+ "bincode",
+ "bitflags 2.13.2",
+ "borsh",
+ "cfg-if",
+ "criterion",
+ "faster-hex 0.9.0",
+ "futures-util",
+ "getrandom 0.2.15",
+ "getrandom 0.3.4",
+ "hashbrown 0.15.5",
+ "itertools 0.13.0",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-hashes",
+ "nidether-math",
+ "nidether-merkle",
+ "nidether-muhash",
+ "nidether-smt",
+ "nidether-txscript-errors",
+ "nidether-utils",
+ "secp256k1",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "serde_yaml",
+ "smallvec",
+ "thiserror 2.0.18",
+ "toml",
+ "wasm-bindgen",
+ "wasm-bindgen-test",
+ "web-sys",
+ "workflow-core",
+ "workflow-log",
+ "workflow-serializer",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-consensus-notify"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "cfg-if",
+ "derive_more 0.99.18",
+ "futures",
+ "log",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-notify",
+ "nidether-utils",
+ "paste",
+ "thiserror 2.0.18",
+ "triggered",
+]
+
+[[package]]
+name = "nidether-consensus-wasm"
+version = "2.1.0"
+dependencies = [
+ "cfg-if",
+ "faster-hex 0.9.0",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-consensus-client",
+ "nidether-consensus-core",
+ "nidether-hashes",
+ "nidether-txscript",
+ "nidether-utils",
+ "rand 0.8.6",
+ "secp256k1",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "workflow-log",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-consensusmanager"
+version = "2.1.0"
+dependencies = [
+ "duration-string",
+ "futures",
+ "futures-util",
+ "itertools 0.13.0",
+ "log",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-core",
+ "nidether-utils",
+ "parking_lot",
+ "rand 0.8.6",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-core"
+version = "2.1.0"
+dependencies = [
+ "anyhow",
+ "cfg-if",
+ "ctrlc",
+ "downcast",
+ "futures-util",
+ "log",
+ "log4rs",
+ "num_cpus",
+ "thiserror 2.0.18",
+ "tokio",
+ "triggered",
+ "wasm-bindgen",
+ "workflow-log",
+]
+
+[[package]]
+name = "nidether-daemon"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "borsh",
+ "cfg-if",
+ "downcast-rs",
+ "futures",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-wallet-core",
+ "nw-sys",
+ "serde",
+ "thiserror 2.0.18",
+ "workflow-core",
+ "workflow-log",
+ "workflow-node",
+ "workflow-nw",
+ "workflow-store",
+]
+
+[[package]]
+name = "nidether-database"
+version = "2.1.0"
+dependencies = [
+ "bincode",
+ "enum-primitive-derive",
+ "faster-hex 0.9.0",
+ "hashbrown 0.15.5",
+ "indexmap 2.14.0",
+ "itertools 0.13.0",
+ "nidether-hashes",
+ "nidether-utils",
+ "num-traits",
+ "num_cpus",
+ "parking_lot",
+ "rand 0.8.6",
+ "rocksdb",
+ "serde",
+ "smallvec",
+ "tempfile",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "nidether-grpc-client"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "async-stream",
+ "async-trait",
+ "faster-hex 0.9.0",
+ "futures",
+ "futures-util",
+ "h2",
+ "itertools 0.13.0",
+ "log",
+ "nidether-core",
+ "nidether-grpc-core",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-utils",
+ "nidether-utils-tower",
+ "parking_lot",
+ "paste",
+ "prost",
+ "rand 0.8.6",
+ "regex",
+ "rustls",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-stream",
+ "tonic",
+ "triggered",
+]
+
+[[package]]
+name = "nidether-grpc-core"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "async-stream",
+ "async-trait",
+ "faster-hex 0.9.0",
+ "futures",
+ "h2",
+ "itertools 0.13.0",
+ "log",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-utils",
+ "paste",
+ "prost",
+ "rand 0.8.6",
+ "regex",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-stream",
+ "tonic",
+ "tonic-prost",
+ "tonic-prost-build",
+ "triggered",
+ "workflow-core",
+]
+
+[[package]]
+name = "nidether-grpc-server"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "async-stream",
+ "async-trait",
+ "faster-hex 0.9.0",
+ "futures",
+ "h2",
+ "itertools 0.13.0",
+ "log",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-grpc-client",
+ "nidether-grpc-core",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-rpc-macros",
+ "nidether-rpc-service",
+ "nidether-utils",
+ "nidether-utils-tower",
+ "once_cell",
+ "parking_lot",
+ "paste",
+ "prost",
+ "rand 0.8.6",
+ "rustls",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-stream",
+ "tonic",
+ "triggered",
+ "uuid",
+]
+
+[[package]]
+name = "nidether-grpc-simple-client-example"
+version = "2.1.0"
+dependencies = [
+ "futures",
+ "nidether-grpc-client",
+ "nidether-rpc-core",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-hashes"
+version = "2.1.0"
+dependencies = [
+ "blake2b_simd",
+ "blake3",
+ "borsh",
+ "cc",
+ "criterion",
+ "faster-hex 0.9.0",
+ "js-sys",
+ "keccak",
+ "nidether-utils",
+ "rand 0.8.6",
+ "serde",
+ "sha2",
+ "sha2-const-stable",
+ "sha3",
+ "wasm-bindgen",
+ "workflow-wasm",
+ "zerocopy 0.8.42",
+]
+
+[[package]]
+name = "nidether-index-core"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "async-trait",
+ "bincode",
+ "derive_more 0.99.18",
+ "faster-hex 0.9.0",
+ "futures",
+ "log",
+ "nidether-consensus-core",
+ "nidether-hashes",
+ "nidether-notify",
+ "nidether-utils",
+ "paste",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "triggered",
+]
+
+[[package]]
+name = "nidether-index-processor"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "async-trait",
+ "derive_more 0.99.18",
+ "futures",
+ "log",
+ "nidether-consensus",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-database",
+ "nidether-hashes",
+ "nidether-index-core",
+ "nidether-notify",
+ "nidether-utils",
+ "nidether-utxoindex",
+ "parking_lot",
+ "paste",
+ "rand 0.8.6",
+ "thiserror 2.0.18",
+ "tokio",
+ "triggered",
+]
+
+[[package]]
+name = "nidether-math"
+version = "2.1.0"
+dependencies = [
+ "borsh",
+ "criterion",
+ "faster-hex 0.9.0",
+ "js-sys",
+ "malachite-base",
+ "malachite-nz",
+ "nidether-utils",
+ "rand_chacha 0.3.1",
+ "serde",
+ "serde-wasm-bindgen",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "workflow-core",
+ "workflow-log",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-merkle"
+version = "2.1.0"
+dependencies = [
+ "nidether-hashes",
+]
+
+[[package]]
+name = "nidether-metrics-core"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "borsh",
+ "futures",
+ "nidether-core",
+ "nidether-rpc-core",
+ "separator",
+ "serde",
+ "thiserror 2.0.18",
+ "workflow-core",
+ "workflow-log",
+]
+
+[[package]]
+name = "nidether-mining"
+version = "2.1.0"
+dependencies = [
+ "criterion",
+ "futures-util",
+ "itertools 0.13.0",
+ "log",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-mining-errors",
+ "nidether-muhash",
+ "nidether-txscript",
+ "nidether-utils",
+ "parking_lot",
+ "rand 0.8.6",
+ "secp256k1",
+ "serde",
+ "smallvec",
+ "sweep-bptree",
+ "thiserror 2.0.18",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-mining-errors"
+version = "2.1.0"
+dependencies = [
+ "nidether-consensus-core",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "nidether-muhash"
+version = "2.1.0"
+dependencies = [
+ "criterion",
+ "nidether-hashes",
+ "nidether-math",
+ "rand 0.8.6",
+ "rand_chacha 0.3.1",
+ "rayon",
+ "serde",
+]
+
+[[package]]
+name = "nidether-notify"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "async-trait",
+ "borsh",
+ "criterion",
+ "derive_more 0.99.18",
+ "futures",
+ "futures-util",
+ "indexmap 2.14.0",
+ "itertools 0.13.0",
+ "kaspa-workflow-perf-monitor",
+ "log",
+ "nidether-addresses",
+ "nidether-alloc",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-math",
+ "nidether-txscript",
+ "nidether-txscript-errors",
+ "nidether-utils",
+ "parking_lot",
+ "paste",
+ "rand 0.8.6",
+ "serde",
+ "thiserror 2.0.18",
+ "tokio",
+ "triggered",
+ "workflow-core",
+ "workflow-log",
+ "workflow-serializer",
+]
+
+[[package]]
+name = "nidether-p2p-flows"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "futures",
+ "indexmap 2.14.0",
+ "itertools 0.13.0",
+ "log",
+ "nidether-addressmanager",
+ "nidether-connectionmanager",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-mining",
+ "nidether-muhash",
+ "nidether-notify",
+ "nidether-p2p-lib",
+ "nidether-p2p-mining",
+ "nidether-seq-commit",
+ "nidether-smt",
+ "nidether-utils",
+ "nidether-utils-tower",
+ "parking_lot",
+ "prost",
+ "rand 0.8.6",
+ "regex",
+ "semver",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-stream",
+ "uuid",
+]
+
+[[package]]
+name = "nidether-p2p-lib"
+version = "2.1.0"
+dependencies = [
+ "borsh",
+ "ctrlc",
+ "futures",
+ "h2",
+ "hex",
+ "itertools 0.13.0",
+ "log",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-math",
+ "nidether-mining-errors",
+ "nidether-utils",
+ "nidether-utils-tower",
+ "parking_lot",
+ "prost",
+ "rand 0.8.6",
+ "seqlock",
+ "serde",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-stream",
+ "tonic",
+ "tonic-prost",
+ "tonic-prost-build",
+ "uuid",
+]
+
+[[package]]
+name = "nidether-p2p-mining"
+version = "2.1.0"
+dependencies = [
+ "log",
+ "nidether-consensus-core",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-math",
+ "nidether-mining-errors",
+ "nidether-p2p-lib",
+ "nidether-utils",
+ "nidether-utils-tower",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-perf-monitor"
+version = "2.1.0"
+dependencies = [
+ "kaspa-workflow-perf-monitor",
+ "log",
+ "nidether-core",
+ "portable-atomic",
+ "thiserror 2.0.18",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-pow"
+version = "2.1.0"
+dependencies = [
+ "criterion",
+ "js-sys",
+ "nidether-consensus-client",
+ "nidether-consensus-core",
+ "nidether-hashes",
+ "nidether-math",
+ "nidether-utils",
+ "num",
+ "wasm-bindgen",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-rocknroll"
+version = "2.1.0"
+dependencies = [
+ "clap",
+ "nidether-consensus",
+ "nidether-consensus-core",
+ "nidether-database",
+ "nidether-hashes",
+ "nidether-smt-store",
+ "nidetherd",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "nidether-rpc-core"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "async-trait",
+ "borsh",
+ "cfg-if",
+ "derive_more 0.99.18",
+ "downcast",
+ "faster-hex 0.9.0",
+ "hex",
+ "js-sys",
+ "log",
+ "nidether-addresses",
+ "nidether-consensus-client",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-consensus-wasm",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-index-core",
+ "nidether-math",
+ "nidether-mining-errors",
+ "nidether-notify",
+ "nidether-rpc-macros",
+ "nidether-txscript",
+ "nidether-utils",
+ "paste",
+ "rand 0.8.6",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "smallvec",
+ "thiserror 2.0.18",
+ "uuid",
+ "wasm-bindgen",
+ "wasm-bindgen-test",
+ "workflow-core",
+ "workflow-serializer",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-rpc-macros"
+version = "2.1.0"
+dependencies = [
+ "convert_case 0.6.0",
+ "proc-macro-error",
+ "proc-macro2",
+ "quote",
+ "regex",
+ "syn 1.0.109",
+]
+
+[[package]]
+name = "nidether-rpc-service"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "log",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-index-core",
+ "nidether-math",
+ "nidether-mining",
+ "nidether-notify",
+ "nidether-p2p-flows",
+ "nidether-p2p-lib",
+ "nidether-p2p-mining",
+ "nidether-perf-monitor",
+ "nidether-rpc-core",
+ "nidether-system-info",
+ "nidether-txscript",
+ "nidether-utils",
+ "nidether-utils-tower",
+ "nidether-utxoindex",
+ "tokio",
+ "triggered",
+ "workflow-rpc",
+]
+
+[[package]]
+name = "nidether-seq-commit"
+version = "2.1.0"
+dependencies = [
+ "nidether-consensus-core",
+ "nidether-hashes",
+ "nidether-merkle",
+ "nidether-smt",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "nidether-smt"
+version = "2.1.0"
+dependencies = [
+ "blake3",
+ "nidether-hashes",
+ "rand 0.8.6",
+ "thiserror 2.0.18",
+ "zerocopy 0.8.42",
+]
+
+[[package]]
+name = "nidether-smt-store"
+version = "2.1.0"
+dependencies = [
+ "log",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-database",
+ "nidether-hashes",
+ "nidether-seq-commit",
+ "nidether-smt",
+ "nidether-utils",
+ "parking_lot",
+ "rand 0.8.6",
+ "rayon",
+ "rocksdb",
+ "self_cell",
+ "zerocopy 0.8.42",
+]
+
+[[package]]
+name = "nidether-stratum-bridge"
+version = "2.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "blake2",
+ "chrono",
+ "clap",
+ "dirs 5.0.1",
+ "faster-hex 0.1.1",
+ "futures-util",
+ "hex",
+ "include_dir",
+ "mimalloc",
+ "nidether-addresses",
+ "nidether-alloc",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-grpc-client",
+ "nidether-hashes",
+ "nidether-notify",
+ "nidether-pow",
+ "nidether-rpc-core",
+ "nidether-rpc-service",
+ "nidether-utils",
+ "nidetherd",
+ "num-bigint",
+ "num-traits",
+ "once_cell",
+ "parking_lot",
+ "prometheus",
+ "rand 0.8.6",
+ "regex",
+ "serde",
+ "serde_json",
+ "serde_yaml",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-test",
+ "tracing",
+ "tracing-appender",
+ "tracing-log",
+ "tracing-subscriber 0.3.22",
+ "uuid",
+ "windows-sys 0.52.0",
+]
+
+[[package]]
+name = "nidether-system-info"
+version = "2.1.0"
+dependencies = [
+ "mac_address",
+ "nidether-utils",
+ "num_cpus",
+ "sha2",
+ "sysinfo",
+]
+
+[[package]]
+name = "nidether-testing-integration"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "async-trait",
+ "bincode",
+ "chrono",
+ "clap",
+ "criterion",
+ "crossbeam-channel",
+ "dhat",
+ "faster-hex 0.9.0",
+ "flate2",
+ "futures-util",
+ "indexmap 2.14.0",
+ "itertools 0.13.0",
+ "kaspa-workflow-perf-monitor",
+ "log",
+ "nidether-addresses",
+ "nidether-alloc",
+ "nidether-bip32",
+ "nidether-consensus",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-database",
+ "nidether-grpc-client",
+ "nidether-grpc-core",
+ "nidether-grpc-server",
+ "nidether-hashes",
+ "nidether-index-processor",
+ "nidether-math",
+ "nidether-merkle",
+ "nidether-muhash",
+ "nidether-notify",
+ "nidether-p2p-flows",
+ "nidether-pow",
+ "nidether-rpc-core",
+ "nidether-rpc-service",
+ "nidether-seq-commit",
+ "nidether-smt",
+ "nidether-txscript",
+ "nidether-txscript-errors",
+ "nidether-utils",
+ "nidether-utxoindex",
+ "nidether-wrpc-client",
+ "nidether-wrpc-server",
+ "nidetherd",
+ "parking_lot",
+ "rand 0.8.6",
+ "rand_distr 0.4.3",
+ "rayon",
+ "rocksdb",
+ "secp256k1",
+ "serde",
+ "serde_json",
+ "smallvec",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-txscript"
+version = "2.1.0"
+dependencies = [
+ "ark-bn254 0.6.0",
+ "ark-ec 0.6.0",
+ "ark-groth16 0.6.0",
+ "ark-relations 0.6.0",
+ "ark-serialize 0.6.0",
+ "ark-snark 0.6.0",
+ "blake2b_simd",
+ "blake3",
+ "borsh",
+ "bytemuck",
+ "cfg-if",
+ "criterion",
+ "faster-hex 0.9.0",
+ "getrandom 0.3.4",
+ "hexplay",
+ "indexmap 2.14.0",
+ "itertools 0.13.0",
+ "js-sys",
+ "log",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-txscript-errors",
+ "nidether-utils",
+ "nidether-wasm-core",
+ "parking_lot",
+ "rand 0.8.6",
+ "rayon",
+ "risc0-binfmt",
+ "risc0-circuit-recursion",
+ "risc0-core",
+ "risc0-zkp",
+ "risc0-zkvm-platform",
+ "secp256k1",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "sha2",
+ "smallvec",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "wasm-bindgen-test",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-txscript-errors"
+version = "2.1.0"
+dependencies = [
+ "borsh",
+ "nidether-hashes",
+ "thiserror 2.0.18",
+]
+
+[[package]]
+name = "nidether-txscript-zk-sdk"
+version = "2.1.0"
+dependencies = [
+ "ark-bn254 0.6.0",
+ "ark-ec 0.6.0",
+ "ark-groth16 0.6.0",
+ "ark-serialize 0.6.0",
+ "bincode",
+ "borsh",
+ "getrandom 0.3.4",
+ "js-sys",
+ "nidether-consensus-core",
+ "nidether-hashes",
+ "nidether-txscript",
+ "nidether-txscript-errors",
+ "nidether-wasm-core",
+ "risc0-binfmt",
+ "risc0-groth16",
+ "risc0-zkvm",
+ "sha2",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-utils"
+version = "2.1.0"
+dependencies = [
+ "arc-swap",
+ "async-channel",
+ "async-trait",
+ "bincode",
+ "borsh",
+ "cfg-if",
+ "criterion",
+ "event-listener 2.5.3",
+ "faster-hex 0.9.0",
+ "futures-util",
+ "hashbrown 0.15.5",
+ "ipnet",
+ "itertools 0.13.0",
+ "log",
+ "once_cell",
+ "parking_lot",
+ "rand 0.8.6",
+ "rlimit",
+ "serde",
+ "serde_json",
+ "sha2",
+ "smallvec",
+ "thiserror 2.0.18",
+ "tokio",
+ "triggered",
+ "uuid",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "nidether-utils-tower"
+version = "2.1.0"
+dependencies = [
+ "bytes",
+ "cfg-if",
+ "futures",
+ "http-body",
+ "http-body-util",
+ "log",
+ "pin-project-lite",
+ "tokio",
+ "tower",
+ "tower-http 0.5.2",
+]
+
+[[package]]
+name = "nidether-utxoindex"
+version = "2.1.0"
+dependencies = [
+ "futures",
+ "itertools 0.13.0",
+ "log",
+ "nidether-consensus",
+ "nidether-consensus-core",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-database",
+ "nidether-hashes",
+ "nidether-index-core",
+ "nidether-utils",
+ "parking_lot",
+ "rand 0.8.6",
+ "rocksdb",
+ "serde",
+ "thiserror 2.0.18",
+ "zerocopy 0.8.42",
+]
+
+[[package]]
+name = "nidether-wallet"
+version = "2.1.0"
+dependencies = [
+ "async-lock",
+ "async-trait",
+ "nidether-cli",
+ "tokio",
+ "workflow-log",
+ "workflow-terminal",
+]
+
+[[package]]
+name = "nidether-wallet-cli-wasm"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "js-sys",
+ "nidether-cli",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "workflow-log",
+ "workflow-terminal",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-wallet-core"
+version = "2.1.0"
+dependencies = [
+ "aes",
+ "ahash",
+ "argon2",
+ "async-channel",
+ "async-lock",
+ "async-trait",
+ "base64 0.22.1",
+ "borsh",
+ "cfb-mode",
+ "cfg-if",
+ "chacha20poly1305",
+ "convert_case 0.6.0",
+ "crypto_box",
+ "dashmap",
+ "downcast",
+ "evpkdf",
+ "faster-hex 0.9.0",
+ "fixedstr",
+ "futures",
+ "getrandom 0.3.4",
+ "heapless",
+ "hex-literal",
+ "hmac",
+ "home",
+ "indexed_db_futures",
+ "itertools 0.13.0",
+ "js-sys",
+ "md-5",
+ "nidether-addresses",
+ "nidether-bip32",
+ "nidether-build-info",
+ "nidether-consensus-client",
+ "nidether-consensus-core",
+ "nidether-consensus-wasm",
+ "nidether-core",
+ "nidether-hashes",
+ "nidether-metrics-core",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-txscript",
+ "nidether-txscript-errors",
+ "nidether-utils",
+ "nidether-wallet-keys",
+ "nidether-wallet-macros",
+ "nidether-wallet-pskt",
+ "nidether-wasm-core",
+ "nidether-wrpc-client",
+ "nidether-wrpc-wasm",
+ "pad",
+ "pbkdf2",
+ "rand 0.8.6",
+ "regex",
+ "ripemd",
+ "secp256k1",
+ "separator",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "serde_repr",
+ "sha1",
+ "sha2",
+ "slugify-rs",
+ "sorted-insert",
+ "thiserror 2.0.18",
+ "tokio",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "wasm-bindgen-test",
+ "web-sys",
+ "workflow-core",
+ "workflow-log",
+ "workflow-node",
+ "workflow-rpc",
+ "workflow-store",
+ "workflow-wasm",
+ "xxhash-rust",
+ "zeroize",
+]
+
+[[package]]
+name = "nidether-wallet-keys"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "borsh",
+ "downcast",
+ "faster-hex 0.9.0",
+ "hmac",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-bip32",
+ "nidether-consensus-core",
+ "nidether-txscript",
+ "nidether-txscript-errors",
+ "nidether-utils",
+ "nidether-wasm-core",
+ "rand 0.8.6",
+ "ripemd",
+ "secp256k1",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.18",
+ "tokio",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "workflow-core",
+ "workflow-wasm",
+ "zeroize",
+]
+
+[[package]]
+name = "nidether-wallet-macros"
+version = "2.1.0"
+dependencies = [
+ "convert_case 0.5.0",
+ "proc-macro-error",
+ "proc-macro2",
+ "quote",
+ "regex",
+ "syn 1.0.109",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "nidether-wallet-pskt"
+version = "2.1.0"
+dependencies = [
+ "bincode",
+ "derive_builder",
+ "futures",
+ "hex",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-bip32",
+ "nidether-consensus-client",
+ "nidether-consensus-core",
+ "nidether-txscript",
+ "nidether-txscript-errors",
+ "nidether-utils",
+ "secp256k1",
+ "separator",
+ "serde",
+ "serde-value",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "serde_repr",
+ "thiserror 2.0.18",
+ "wasm-bindgen",
+ "wasm-bindgen-test",
+ "web-sys",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-wasm"
+version = "2.1.0"
+dependencies = [
+ "cfg-if",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-bip32",
+ "nidether-consensus-core",
+ "nidether-consensus-wasm",
+ "nidether-core",
+ "nidether-math",
+ "nidether-pow",
+ "nidether-rpc-core",
+ "nidether-txscript",
+ "nidether-txscript-zk-sdk",
+ "nidether-utils",
+ "nidether-wallet-core",
+ "nidether-wallet-keys",
+ "nidether-wasm-core",
+ "nidether-wrpc-client",
+ "nidether-wrpc-wasm",
+ "num",
+ "wasm-bindgen",
+ "workflow-core",
+ "workflow-log",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-wasm-core"
+version = "2.1.0"
+dependencies = [
+ "faster-hex 0.9.0",
+ "hexplay",
+ "js-sys",
+ "wasm-bindgen",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-wrpc-client"
+version = "2.1.0"
+dependencies = [
+ "async-lock",
+ "async-trait",
+ "borsh",
+ "cfg-if",
+ "futures",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-consensus-wasm",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-rpc-macros",
+ "paste",
+ "rand 0.8.6",
+ "regex",
+ "rustls",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "thiserror 2.0.18",
+ "toml",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "workflow-core",
+ "workflow-dom",
+ "workflow-http",
+ "workflow-log",
+ "workflow-rpc",
+ "workflow-serializer",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidether-wrpc-example-subscriber"
+version = "2.1.0"
+dependencies = [
+ "ctrlc",
+ "futures",
+ "nidether-consensus-core",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-wrpc-client",
+ "tokio",
+ "workflow-core",
+ "workflow-log",
+]
+
+[[package]]
+name = "nidether-wrpc-proxy"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "clap",
+ "nidether-consensus-core",
+ "nidether-grpc-client",
+ "nidether-rpc-core",
+ "nidether-rpc-macros",
+ "nidether-wrpc-server",
+ "num_cpus",
+ "thiserror 2.0.18",
+ "tokio",
+ "workflow-core",
+ "workflow-log",
+ "workflow-rpc",
+]
+
+[[package]]
+name = "nidether-wrpc-server"
+version = "2.1.0"
+dependencies = [
+ "async-trait",
+ "borsh",
+ "futures",
+ "log",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-grpc-client",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-rpc-macros",
+ "nidether-rpc-service",
+ "nidether-utils",
+ "num_cpus",
+ "paste",
+ "rustls",
+ "serde",
+ "thiserror 2.0.18",
+ "tokio",
+ "workflow-core",
+ "workflow-log",
+ "workflow-rpc",
+ "workflow-serializer",
+]
+
+[[package]]
+name = "nidether-wrpc-simple-client-example"
+version = "2.1.0"
+dependencies = [
+ "futures",
+ "nidether-rpc-core",
+ "nidether-wrpc-client",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-wrpc-vcc-v2"
+version = "2.1.0"
+dependencies = [
+ "futures",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-rpc-core",
+ "nidether-wrpc-client",
+ "tokio",
+]
+
+[[package]]
+name = "nidether-wrpc-wasm"
+version = "2.1.0"
+dependencies = [
+ "ahash",
+ "async-lock",
+ "cfg-if",
+ "futures",
+ "getrandom 0.3.4",
+ "js-sys",
+ "nidether-addresses",
+ "nidether-consensus-client",
+ "nidether-consensus-core",
+ "nidether-consensus-wasm",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-rpc-macros",
+ "nidether-wasm-core",
+ "nidether-wrpc-client",
+ "ring",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "workflow-core",
+ "workflow-log",
+ "workflow-rpc",
+ "workflow-wasm",
+]
+
+[[package]]
+name = "nidetherd"
+version = "2.1.0"
+dependencies = [
+ "async-channel",
+ "cfg-if",
+ "clap",
+ "dhat",
+ "dirs 5.0.1",
+ "futures-util",
+ "itertools 0.13.0",
+ "log",
+ "nidether-addresses",
+ "nidether-addressmanager",
+ "nidether-alloc",
+ "nidether-build-info",
+ "nidether-consensus",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-consensusmanager",
+ "nidether-core",
+ "nidether-database",
+ "nidether-grpc-server",
+ "nidether-hashes",
+ "nidether-index-processor",
+ "nidether-mining",
+ "nidether-notify",
+ "nidether-p2p-flows",
+ "nidether-p2p-lib",
+ "nidether-p2p-mining",
+ "nidether-perf-monitor",
+ "nidether-rpc-core",
+ "nidether-rpc-service",
+ "nidether-system-info",
+ "nidether-txscript",
+ "nidether-utils",
+ "nidether-utils-tower",
+ "nidether-utxoindex",
+ "nidether-wrpc-server",
+ "num_cpus",
+ "rand 0.8.6",
+ "rayon",
+ "rocksdb",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tokio",
+ "toml",
+ "workflow-log",
 ]
 
 [[package]]
@@ -6477,15 +6477,15 @@ dependencies = [
  "criterion",
  "faster-hex 0.9.0",
  "itertools 0.13.0",
- "kaspa-addresses",
- "kaspa-consensus-core",
- "kaspa-core",
- "kaspa-grpc-client",
- "kaspa-notify",
- "kaspa-rpc-core",
- "kaspa-txscript",
- "kaspa-utils",
  "log",
+ "nidether-addresses",
+ "nidether-consensus-core",
+ "nidether-core",
+ "nidether-grpc-client",
+ "nidether-notify",
+ "nidether-rpc-core",
+ "nidether-txscript",
+ "nidether-utils",
  "parking_lot",
  "rand 0.8.6",
  "rand_distr 0.4.3",
@@ -7072,18 +7072,18 @@ dependencies = [
  "futures-util",
  "indexmap 2.14.0",
  "itertools 0.13.0",
- "kaspa-alloc",
- "kaspa-consensus",
- "kaspa-consensus-core",
- "kaspa-consensus-notify",
- "kaspa-core",
- "kaspa-database",
- "kaspa-hashes",
- "kaspa-perf-monitor",
- "kaspa-smt-store",
- "kaspa-testing-integration",
- "kaspa-utils",
  "log",
+ "nidether-alloc",
+ "nidether-consensus",
+ "nidether-consensus-core",
+ "nidether-consensus-notify",
+ "nidether-core",
+ "nidether-database",
+ "nidether-hashes",
+ "nidether-perf-monitor",
+ "nidether-smt-store",
+ "nidether-testing-integration",
+ "nidether-utils",
  "num_cpus",
  "rand 0.8.6",
  "rand_distr 0.4.3",

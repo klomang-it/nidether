@@ -1,9 +1,9 @@
 use crate::mempool::tx::{Priority, RbfPolicy};
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     mass::MassCofactors,
     tx::{MutableTransaction, Transaction, TransactionId, TransactionOutpoint},
 };
-use kaspa_mining_errors::mempool::RuleError;
+use nidether_mining_errors::mempool::RuleError;
 use std::{
     fmt::{Display, Formatter},
     sync::Arc,

@@ -5,13 +5,13 @@ use crate::model::{
     stores::{ghostdag::GhostdagStoreReader, reachability::ReachabilityStoreReader, relations::RelationsStoreReader},
 };
 use itertools::Itertools;
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashSet, ChainPath,
     blockhash::BlockHashExtensions,
     errors::traversal::{TraversalError, TraversalResult},
 };
-use kaspa_core::trace;
-use kaspa_hashes::Hash;
+use nidether_core::trace;
+use nidether_hashes::Hash;
 
 #[derive(Clone)]
 pub struct DagTraversalManager<T: GhostdagStoreReader, U: ReachabilityStoreReader, V: RelationsStoreReader> {
@@ -54,7 +54,7 @@ impl<T: GhostdagStoreReader, U: ReachabilityStoreReader, V: RelationsStoreReader
             .reachability_service
             .forward_chain_iterator(common_ancestor, to, true)
             .skip(1)
-            .take(chain_path_added_limit.unwrap()) // we handle is_none so we may unwrap. 
+            .take(chain_path_added_limit.unwrap()) // we handle is_none so we may unwrap.
             .collect_vec();
         ChainPath { added, removed }
     }

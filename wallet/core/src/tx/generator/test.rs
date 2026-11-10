@@ -3,14 +3,14 @@
 use crate::error::Error;
 use crate::result::Result;
 use crate::tx::{Fees, MassCalculator, PaymentDestination, PaymentOutput, PaymentOutputs};
-use crate::utils::kaspa_to_sompi;
+use crate::utils::nidether_to_senther;
 use crate::utxo::UtxoEntryReference;
-use kaspa_addresses::Address;
-use kaspa_consensus_core::config::params::Params;
-use kaspa_consensus_core::mass::UtxoCell;
-use kaspa_consensus_core::network::{NetworkId, NetworkType};
-use kaspa_consensus_core::tx::{ComputeCommit, CovenantBinding, Transaction};
-use kaspa_hashes::Hash;
+use nidether_addresses::Address;
+use nidether_consensus_core::config::params::Params;
+use nidether_consensus_core::mass::UtxoCell;
+use nidether_consensus_core::network::{NetworkId, NetworkType};
+use nidether_consensus_core::tx::{ComputeCommit, CovenantBinding, Transaction};
+use nidether_hashes::Hash;
 use rand::prelude::*;
 use std::cell::RefCell;
 use std::fmt::Debug;
@@ -23,27 +23,27 @@ const DISPLAY_LOGS: bool = true;
 const DISPLAY_EXPECTED: bool = true;
 
 #[derive(Clone, Copy, Debug)]
-pub(crate) struct Sompi(u64);
+pub(crate) struct Senther(u64);
 
 #[derive(Clone, Copy)]
-struct Kaspa(f64);
+struct Nidether(f64);
 
-impl Debug for Kaspa {
+impl Debug for Nidether {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let sompi: Sompi = self.into();
-        write!(f, "{}", sompi.0)
+        let senther: Senther = self.into();
+        write!(f, "{}", senther.0)
     }
 }
 
-impl From<Kaspa> for Sompi {
-    fn from(kaspa: Kaspa) -> Self {
-        Sompi(kaspa_to_sompi(kaspa.0))
+impl From<Nidether> for Senther {
+    fn from(kaspa: Nidether) -> Self {
+        Senther(nidether_to_senther(kaspa.0))
     }
 }
 
-impl From<&Kaspa> for Sompi {
-    fn from(kaspa: &Kaspa) -> Self {
-        Sompi(kaspa_to_sompi(kaspa.0))
+impl From<&Nidether> for Senther {
+    fn from(kaspa: &Nidether) -> Self {
+        Senther(nidether_to_senther(kaspa.0))
     }
 }
 
@@ -55,22 +55,22 @@ enum FeesExpected {
 }
 
 impl FeesExpected {
-    fn sender<T: Into<Sompi>>(v: T) -> Self {
-        let sompi: Sompi = v.into();
-        FeesExpected::Sender(sompi.0)
+    fn sender<T: Into<Senther>>(v: T) -> Self {
+        let senther: Senther = v.into();
+        FeesExpected::Sender(senther.0)
     }
-    fn receiver<T: Into<Sompi>>(v: T) -> Self {
-        let sompi: Sompi = v.into();
-        FeesExpected::Receiver(sompi.0)
+    fn receiver<T: Into<Senther>>(v: T) -> Self {
+        let senther: Senther = v.into();
+        FeesExpected::Receiver(senther.0)
     }
 }
 
 trait PendingTransactionExtension {
     #[allow(dead_code)]
     fn tuple(self) -> (PendingTransaction, Transaction);
-    fn expect<SOMPI>(self, expected: &Expected<SOMPI>) -> Self
+    fn expect<SENTHER>(self, expected: &Expected<SENTHER>) -> Self
     where
-        SOMPI: Into<Sompi> + Debug + Copy;
+        SENTHER: Into<Senther> + Debug + Copy;
     fn validate(self) -> Self;
     fn accumulate(self, accumulator: &mut Accumulator) -> Self;
 }
@@ -80,9 +80,9 @@ impl PendingTransactionExtension for PendingTransaction {
         let tx = self.transaction();
         (self, tx)
     }
-    fn expect<SOMPI>(self, expected: &Expected<SOMPI>) -> Self
+    fn expect<SENTHER>(self, expected: &Expected<SENTHER>) -> Self
     where
-        SOMPI: Into<Sompi> + Debug + Copy,
+        SENTHER: Into<Senther> + Debug + Copy,
     {
         expect(&self, expected);
         self
@@ -116,18 +116,18 @@ impl GeneratorSummaryExtension for GeneratorSummary {
 }
 
 trait FeesExtension {
-    fn sender<T: Into<Sompi>>(v: T) -> Self;
-    fn receiver<T: Into<Sompi>>(v: T) -> Self;
+    fn sender<T: Into<Senther>>(v: T) -> Self;
+    fn receiver<T: Into<Senther>>(v: T) -> Self;
 }
 
 impl FeesExtension for Fees {
-    fn sender<T: Into<Sompi>>(v: T) -> Self {
-        let sompi: Sompi = v.into();
-        Fees::SenderPays(sompi.0)
+    fn sender<T: Into<Senther>>(v: T) -> Self {
+        let senther: Senther = v.into();
+        Fees::SenderPays(senther.0)
     }
-    fn receiver<T: Into<Sompi>>(v: T) -> Self {
-        let sompi: Sompi = v.into();
-        Fees::ReceiverPays(sompi.0)
+    fn receiver<T: Into<Senther>>(v: T) -> Self {
+        let senther: Senther = v.into();
+        Fees::ReceiverPays(senther.0)
     }
 }
 
@@ -152,10 +152,10 @@ struct Accumulator {
 }
 
 #[derive(Debug)]
-pub(crate) struct Expected<SOMPI: Into<Sompi>> {
+pub(crate) struct Expected<SENTHER: Into<Senther>> {
     is_final: bool,
     input_count: usize,
-    aggregate_input_value: SOMPI,
+    aggregate_input_value: SENTHER,
     output_count: usize,
     priority_fees: FeesExpected,
 }
@@ -182,9 +182,9 @@ fn validate(pt: &PendingTransaction) {
     assert_eq!(tx.storage_mass(), storage_mass, "transaction storage mass commitment does not match calculated storage mass");
 }
 
-fn expect<SOMPI>(pt: &PendingTransaction, expected: &Expected<SOMPI>)
+fn expect<SENTHER>(pt: &PendingTransaction, expected: &Expected<SENTHER>)
 where
-    SOMPI: Into<Sompi> + Debug + Copy,
+    SENTHER: Into<Senther> + Debug + Copy,
 {
     let network_params = pt.generator().network_params();
     let tx = pt.transaction();
@@ -194,7 +194,7 @@ where
     assert_ne!(aggregate_input_value, aggregate_output_value, "aggregate input and output values can not be the same due to fees");
     assert_eq!(pt.is_final(), expected.is_final, "expected final transaction");
 
-    let expected_aggregate_input_value: Sompi = expected.aggregate_input_value.into();
+    let expected_aggregate_input_value: Senther = expected.aggregate_input_value.into();
     assert_eq!(tx.inputs.len(), expected.input_count, "expected input count");
     assert_eq!(aggregate_input_value, expected_aggregate_input_value.0, "expected aggregate input value");
     assert_eq!(tx.outputs.len(), expected.output_count, "expected output count");
@@ -305,9 +305,9 @@ impl Harness {
         Rc::new(Harness { generator, accumulator: RefCell::new(Accumulator::default()) })
     }
 
-    pub fn fetch<SOMPI>(self: &Rc<Self>, expected: &Expected<SOMPI>) -> Rc<Self>
+    pub fn fetch<SENTHER>(self: &Rc<Self>, expected: &Expected<SENTHER>) -> Rc<Self>
     where
-        SOMPI: Into<Sompi> + Debug + Copy,
+        SENTHER: Into<Senther> + Debug + Copy,
     {
         if DISPLAY_LOGS {
             println!("{}", style(format!("fetch - checking transaction: {}", self.accumulator.borrow().list.len())).magenta());
@@ -320,9 +320,9 @@ impl Harness {
         self.clone()
     }
 
-    pub fn drain<SOMPI>(self: &Rc<Self>, count: usize, expected: &Expected<SOMPI>) -> Rc<Self>
+    pub fn drain<SENTHER>(self: &Rc<Self>, count: usize, expected: &Expected<SENTHER>) -> Rc<Self>
     where
-        SOMPI: Into<Sompi> + Debug + Copy,
+        SENTHER: Into<Senther> + Debug + Copy,
     {
         for _n in 0..count {
             if DISPLAY_LOGS {
@@ -398,14 +398,14 @@ pub(crate) fn generator<T, F>(
     outputs: &[(F, T)],
 ) -> Result<Generator>
 where
-    T: Into<Sompi> + Clone,
+    T: Into<Senther> + Clone,
     F: FnOnce(NetworkType) -> Address + Clone,
 {
     let outputs = outputs
         .iter()
         .map(|(address, amount)| {
-            let sompi: Sompi = (*amount).clone().into();
-            (address.clone()(network_id.into()), sompi.0)
+            let senther: Senther = (*amount).clone().into();
+            (address.clone()(network_id.into()), senther.0)
         })
         .collect::<Vec<_>>();
     make_generator(network_id, head, tail, fee_rate, fees, change_address, PaymentOutputs::from(outputs.as_slice()).into())
@@ -442,7 +442,8 @@ where
     let mut values = head.to_vec();
     values.extend(tail);
 
-    let utxo_entries: Vec<UtxoEntryReference> = values.into_iter().map(kaspa_to_sompi).map(UtxoEntryReference::simulated).collect();
+    let utxo_entries: Vec<UtxoEntryReference> =
+        values.into_iter().map(nidether_to_senther).map(UtxoEntryReference::simulated).collect();
     let multiplexer = None;
     let minimum_signatures = 1;
     let utxo_iterator: Box<dyn Iterator<Item = UtxoEntryReference> + Send + Sync + 'static> = Box::new(utxo_entries.into_iter());
@@ -513,7 +514,7 @@ fn test_generator_sweep_two_utxos() -> Result<()> {
         .fetch(&Expected {
             is_final: true,
             input_count: 2,
-            aggregate_input_value: Kaspa(20.0),
+            aggregate_input_value: Nidether(20.0),
             output_count: 1,
             priority_fees: FeesExpected::None,
         })
@@ -528,7 +529,7 @@ fn test_generator_sweep_two_utxos_with_priority_fees_rejection() -> Result<()> {
         &[10.0, 10.0],
         &[],
         None,
-        Fees::sender(Kaspa(5.0)),
+        Fees::sender(Nidether(5.0)),
         change_address,
         PaymentDestination::Change,
     );
@@ -547,9 +548,9 @@ fn test_generator_large_payload_min_relay_fee() -> Result<()> {
         &[1.0; 19],
         &[],
         None,
-        Fees::sender(Kaspa(0.0)),
+        Fees::sender(Nidether(0.0)),
         change_address,
-        PaymentOutputs::from([(output_address(network_id.into()), kaspa_to_sompi(18.0))].as_slice()).into(),
+        PaymentOutputs::from([(output_address(network_id.into()), nidether_to_senther(18.0))].as_slice()).into(),
         Some(vec![0; 20_000]),
     )
     .unwrap()
@@ -557,9 +558,9 @@ fn test_generator_large_payload_min_relay_fee() -> Result<()> {
     .fetch(&Expected {
         is_final: true,
         input_count: 19,
-        aggregate_input_value: Kaspa(19.0),
+        aggregate_input_value: Nidether(19.0),
         output_count: 2,
-        priority_fees: FeesExpected::sender(Kaspa(0.0)),
+        priority_fees: FeesExpected::sender(Nidether(0.0)),
     });
 
     let pt = harness.accumulator.borrow().list[0].clone();
@@ -582,8 +583,14 @@ fn test_generator_storage_mass_does_not_increase_base_fee() -> Result<()> {
     let mut generated = Vec::new();
 
     for output_value in [5.0, 1.0] {
-        let generator =
-            generator(network_id, &[10.0], &[], None, Fees::sender(Kaspa(0.0)), [(output_address, Kaspa(output_value))].as_slice())?;
+        let generator = generator(
+            network_id,
+            &[10.0],
+            &[],
+            None,
+            Fees::sender(Nidether(0.0)),
+            [(output_address, Nidether(output_value))].as_slice(),
+        )?;
         let pt = generator.generate_transaction()?.expect("one final transaction");
         assert!(pt.is_final());
         assert_eq!(pt.transaction().outputs.len(), 2, "both cases should retain a change output");
@@ -612,8 +619,8 @@ fn test_generator_compound_200k_10kas_transactions() -> Result<()> {
         &[10.0; 200_000],
         &[],
         None,
-        Fees::sender(Kaspa(5.0)),
-        [(output_address, Kaspa(190_000.0))].as_slice(),
+        Fees::sender(Nidether(5.0)),
+        [(output_address, Nidether(190_000.0))].as_slice(),
     )
     .unwrap()
     .harness()
@@ -630,8 +637,8 @@ fn test_generator_fee_rate_compound_200k_10kas_transactions() -> Result<()> {
         &[10.0; 200_000],
         &[],
         Some(100.0),
-        Fees::sender(Sompi(0)),
-        [(output_address, Kaspa(190_000.0))].as_slice(),
+        Fees::sender(Senther(0)),
+        [(output_address, Nidether(190_000.0))].as_slice(),
     )
     .unwrap()
     .harness()
@@ -648,8 +655,8 @@ fn test_generator_compound_100k_random_transactions() -> Result<()> {
     let total = inputs.iter().sum::<f64>();
     // The generated tree uses roughly 225 block-equivalents, so 150 KAS leaves
     // enough room at the 0.5 KAS/block relay floor.
-    let outputs = [(output_address, Kaspa(total - 150.0))];
-    generator(test_network_id(), &inputs, &[], None, Fees::sender(Kaspa(5.0)), outputs.as_slice())
+    let outputs = [(output_address, Nidether(total - 150.0))];
+    generator(test_network_id(), &inputs, &[], None, Fees::sender(Nidether(5.0)), outputs.as_slice())
         .unwrap()
         .harness()
         .validate()
@@ -663,9 +670,9 @@ fn test_generator_random_outputs() -> Result<()> {
     let mut rng = StdRng::seed_from_u64(0);
     let outputs: Vec<f64> = (0..30).map(|_| rng.gen_range(1.0..10.0)).collect();
     let total = outputs.iter().sum::<f64>();
-    let outputs: Vec<_> = outputs.into_iter().map(|v| (output_address, Kaspa(v))).collect();
+    let outputs: Vec<_> = outputs.into_iter().map(|v| (output_address, Nidether(v))).collect();
 
-    generator(test_network_id(), &[total + 100.0], &[], None, Fees::sender(Kaspa(5.0)), outputs.as_slice())
+    generator(test_network_id(), &[total + 100.0], &[], None, Fees::sender(Nidether(5.0)), outputs.as_slice())
         .unwrap()
         .harness()
         .validate()
@@ -681,17 +688,17 @@ fn test_generator_dust_1_1() -> Result<()> {
         &[10.0; 20],
         &[],
         None,
-        Fees::sender(Kaspa(5.0)),
-        [(output_address, Kaspa(1.0)), (output_address, Kaspa(1.0))].as_slice(),
+        Fees::sender(Nidether(5.0)),
+        [(output_address, Nidether(1.0)), (output_address, Nidether(1.0))].as_slice(),
     )
     .unwrap()
     .harness()
     .fetch(&Expected {
         is_final: true,
         input_count: 4,
-        aggregate_input_value: Kaspa(40.0),
+        aggregate_input_value: Nidether(40.0),
         output_count: 3,
-        priority_fees: FeesExpected::sender(Kaspa(5.0)),
+        priority_fees: FeesExpected::sender(Nidether(5.0)),
     })
     .finalize();
 
@@ -705,17 +712,17 @@ fn test_generator_inputs_2_outputs_2_fees_exclude() -> Result<()> {
         &[10.0; 2],
         &[],
         None,
-        Fees::sender(Kaspa(5.0)),
-        [(output_address, Kaspa(10.0)), (output_address, Kaspa(1.0))].as_slice(),
+        Fees::sender(Nidether(5.0)),
+        [(output_address, Nidether(10.0)), (output_address, Nidether(1.0))].as_slice(),
     )
     .unwrap()
     .harness()
     .fetch(&Expected {
         is_final: true,
         input_count: 2,
-        aggregate_input_value: Kaspa(20.0),
+        aggregate_input_value: Nidether(20.0),
         output_count: 3,
-        priority_fees: FeesExpected::sender(Kaspa(5.0)),
+        priority_fees: FeesExpected::sender(Nidether(5.0)),
     })
     .finalize();
 
@@ -724,33 +731,40 @@ fn test_generator_inputs_2_outputs_2_fees_exclude() -> Result<()> {
 
 #[test]
 fn test_generator_inputs_500_outputs_1_fees_exclude_success() -> Result<()> {
-    // generator(test_network_id(), &[10.0; 500], &[], Fees::sender(Kaspa(5.0)), [(output_address, Kaspa(4990.0))].as_slice())
-    generator(test_network_id(), &[10.0; 500], &[], None, Fees::sender(Kaspa(0.0)), [(output_address, Kaspa(4990.0))].as_slice())
-        .unwrap()
-        .harness()
-        .fetch(&Expected {
-            is_final: false,
-            input_count: 446,
-            aggregate_input_value: Kaspa(4460.0),
-            output_count: 1,
-            priority_fees: FeesExpected::None,
-        })
-        .fetch(&Expected {
-            is_final: false,
-            input_count: 54,
-            aggregate_input_value: Kaspa(540.0),
-            output_count: 1,
-            priority_fees: FeesExpected::None,
-        })
-        .fetch(&Expected {
-            is_final: true,
-            input_count: 2,
-            aggregate_input_value: Sompi(499943978800),
-            output_count: 2,
-            // priority_fees: FeesExpected::sender(Kaspa(5.0)),
-            priority_fees: FeesExpected::sender(Kaspa(0.0)),
-        })
-        .finalize();
+    // generator(test_network_id(), &[10.0; 500], &[], Fees::sender(Nidether(5.0)), [(output_address, Nidether(4990.0))].as_slice())
+    generator(
+        test_network_id(),
+        &[10.0; 500],
+        &[],
+        None,
+        Fees::sender(Nidether(0.0)),
+        [(output_address, Nidether(4990.0))].as_slice(),
+    )
+    .unwrap()
+    .harness()
+    .fetch(&Expected {
+        is_final: false,
+        input_count: 446,
+        aggregate_input_value: Nidether(4460.0),
+        output_count: 1,
+        priority_fees: FeesExpected::None,
+    })
+    .fetch(&Expected {
+        is_final: false,
+        input_count: 54,
+        aggregate_input_value: Nidether(540.0),
+        output_count: 1,
+        priority_fees: FeesExpected::None,
+    })
+    .fetch(&Expected {
+        is_final: true,
+        input_count: 2,
+        aggregate_input_value: Senther(499943978800),
+        output_count: 2,
+        // priority_fees: FeesExpected::sender(Nidether(5.0)),
+        priority_fees: FeesExpected::sender(Nidether(0.0)),
+    })
+    .finalize();
 
     Ok(())
 }
@@ -762,32 +776,32 @@ fn test_generator_inputs_500_outputs_1_fees_include_success() -> Result<()> {
         &[1.0; 500],
         &[],
         None,
-        Fees::receiver(Kaspa(5.0)),
-        // [(output_address, Kaspa(500.0))].as_slice(),
-        [(output_address, Kaspa(500.0))].as_slice(),
+        Fees::receiver(Nidether(5.0)),
+        // [(output_address, Nidether(500.0))].as_slice(),
+        [(output_address, Nidether(500.0))].as_slice(),
     )
     .unwrap()
     .harness()
     .fetch(&Expected {
         is_final: false,
         input_count: 446,
-        aggregate_input_value: Kaspa(446.0),
+        aggregate_input_value: Nidether(446.0),
         output_count: 1,
         priority_fees: FeesExpected::None,
     })
     .fetch(&Expected {
         is_final: false,
         input_count: 54,
-        aggregate_input_value: Kaspa(54.0),
+        aggregate_input_value: Nidether(54.0),
         output_count: 1,
         priority_fees: FeesExpected::None,
     })
     .fetch(&Expected {
         is_final: true,
         input_count: 2,
-        aggregate_input_value: Sompi(49943978800),
+        aggregate_input_value: Senther(49943978800),
         output_count: 1,
-        priority_fees: FeesExpected::receiver(Kaspa(5.0)),
+        priority_fees: FeesExpected::receiver(Nidether(5.0)),
     })
     .finalize();
 
@@ -796,51 +810,65 @@ fn test_generator_inputs_500_outputs_1_fees_include_success() -> Result<()> {
 
 #[test]
 fn test_generator_inputs_500_outputs_1_fees_exclude_insufficient_funds() -> Result<()> {
-    generator(test_network_id(), &[10.0; 500], &[], None, Fees::sender(Kaspa(5.0)), [(output_address, Kaspa(5000.0))].as_slice())
-        .unwrap()
-        .harness()
-        .fetch(&Expected {
-            is_final: false,
-            input_count: 446,
-            aggregate_input_value: Kaspa(4460.0),
-            output_count: 1,
-            priority_fees: FeesExpected::None,
-        })
-        .insufficient_funds();
+    generator(
+        test_network_id(),
+        &[10.0; 500],
+        &[],
+        None,
+        Fees::sender(Nidether(5.0)),
+        [(output_address, Nidether(5000.0))].as_slice(),
+    )
+    .unwrap()
+    .harness()
+    .fetch(&Expected {
+        is_final: false,
+        input_count: 446,
+        aggregate_input_value: Nidether(4460.0),
+        output_count: 1,
+        priority_fees: FeesExpected::None,
+    })
+    .insufficient_funds();
 
     Ok(())
 }
 
 #[test]
 fn test_generator_inputs_1k_outputs_2_fees_exclude() -> Result<()> {
-    generator(test_network_id(), &[10.0; 1_000], &[], None, Fees::sender(Kaspa(5.0)), [(output_address, Kaspa(9_000.0))].as_slice())
-        .unwrap()
-        .harness()
-        .drain(
-            2,
-            &Expected {
-                is_final: false,
-                input_count: 446,
-                aggregate_input_value: Kaspa(4460.0),
-                output_count: 1,
-                priority_fees: FeesExpected::None,
-            },
-        )
-        .fetch(&Expected {
+    generator(
+        test_network_id(),
+        &[10.0; 1_000],
+        &[],
+        None,
+        Fees::sender(Nidether(5.0)),
+        [(output_address, Nidether(9_000.0))].as_slice(),
+    )
+    .unwrap()
+    .harness()
+    .drain(
+        2,
+        &Expected {
             is_final: false,
-            input_count: 9,
-            aggregate_input_value: Kaspa(90.0),
+            input_count: 446,
+            aggregate_input_value: Nidether(4460.0),
             output_count: 1,
             priority_fees: FeesExpected::None,
-        })
-        .fetch(&Expected {
-            is_final: true,
-            input_count: 3,
-            aggregate_input_value: Sompi(900899086400),
-            output_count: 2,
-            priority_fees: FeesExpected::receiver(Kaspa(5.0)),
-        })
-        .finalize();
+        },
+    )
+    .fetch(&Expected {
+        is_final: false,
+        input_count: 9,
+        aggregate_input_value: Nidether(90.0),
+        output_count: 1,
+        priority_fees: FeesExpected::None,
+    })
+    .fetch(&Expected {
+        is_final: true,
+        input_count: 3,
+        aggregate_input_value: Senther(900899086400),
+        output_count: 2,
+        priority_fees: FeesExpected::receiver(Nidether(5.0)),
+    })
+    .finalize();
 
     Ok(())
 }
@@ -853,8 +881,8 @@ fn test_generator_inputs_32k_outputs_2_fees_exclude() -> Result<()> {
         &[f; 32_747],
         &[],
         None,
-        Fees::sender(Kaspa(10_000.0)),
-        [(output_address, Kaspa(f * 32_747.0 - 10_050.0))].as_slice(),
+        Fees::sender(Nidether(10_000.0)),
+        [(output_address, Nidether(f * 32_747.0 - 10_050.0))].as_slice(),
     )
     .unwrap()
     .harness()
@@ -874,7 +902,7 @@ fn test_generator_inputs_250k_outputs_2_sweep() -> Result<()> {
 
 #[test]
 fn test_generator_fan_out_1() -> Result<()> {
-    use kaspa_consensus_core::mass::calc_storage_mass;
+    use nidether_consensus_core::mass::calc_storage_mass;
 
     let network_id = test_network_id();
     let consensus_params = Params::from(network_id);
@@ -891,10 +919,10 @@ fn test_generator_fan_out_1() -> Result<()> {
     // generator(test_network_id(), &[
     //     1.00000000,
     //     87.23579967,
-    // ], &[], None, Fees::sender(Kaspa(1.0)), [
-    //     (output_address, Kaspa(0.20000000)),
-    //     (output_address, Kaspa(0.25000000)),
-    //     (output_address, Kaspa(0.21000000)),
+    // ], &[], None, Fees::sender(Nidether(1.0)), [
+    //     (output_address, Nidether(0.20000000)),
+    //     (output_address, Nidether(0.25000000)),
+    //     (output_address, Nidether(0.21000000)),
     // ].as_slice())
     //     .unwrap()
     //     .harness()
@@ -902,9 +930,9 @@ fn test_generator_fan_out_1() -> Result<()> {
     //     .fetch(&Expected {
     //         is_final: true,
     //         input_count: 2,
-    //         aggregate_input_value: Kaspa(1.00000000 + 87.23579967),
+    //         aggregate_input_value: Nidether(1.00000000 + 87.23579967),
     //         output_count: 4,
-    //         priority_fees: FeesExpected::receiver(Kaspa(1.0)),
+    //         priority_fees: FeesExpected::receiver(Nidether(1.0)),
     //         // priority_fees: FeesExpected::None,
     //     })
     //     .finalize();
@@ -914,12 +942,12 @@ fn test_generator_fan_out_1() -> Result<()> {
 
 #[test]
 fn test_generator_should_pick_valid_alternative_utxo_after_storage_mass_rejection() -> Result<()> {
-    generator(test_network_id(), &[0.21, 0.5], &[], None, Fees::sender(Sompi(0)), [(output_address, Kaspa(0.2))].as_slice())?
+    generator(test_network_id(), &[0.21, 0.5], &[], None, Fees::sender(Senther(0)), [(output_address, Nidether(0.2))].as_slice())?
         .harness()
         .fetch(&Expected {
             is_final: true,
             input_count: 2,
-            aggregate_input_value: Kaspa(0.71),
+            aggregate_input_value: Nidether(0.71),
             output_count: 2,
             priority_fees: FeesExpected::None,
         })
@@ -932,20 +960,20 @@ fn test_generator_should_pick_valid_alternative_utxo_after_storage_mass_rejectio
 fn test_generator_rejects_output_covenant_binding() {
     let network_id = test_network_id();
     let covenant = CovenantBinding::new(0, Hash::from_u64_word(1));
-    let output = PaymentOutput::with_covenant(output_address(network_id.into()), kaspa_to_sompi(10.0), covenant.into());
+    let output = PaymentOutput::with_covenant(output_address(network_id.into()), nidether_to_senther(10.0), covenant.into());
     let destination = PaymentDestination::PaymentOutputs(PaymentOutputs { outputs: vec![output] });
 
-    assert!(make_generator(network_id, &[20.0], &[], None, Fees::sender(Kaspa(0.0)), change_address, destination.clone()).is_err());
+    assert!(make_generator(network_id, &[20.0], &[], None, Fees::sender(Nidether(0.0)), change_address, destination.clone()).is_err());
 }
 
 #[test]
 fn test_generator_skips_utxos_with_defined_covenant_id() -> Result<()> {
     let network_id = test_network_id();
-    let mut covenanted_utxo = UtxoEntryReference::simulated(kaspa_to_sompi(100.0)).as_ref().clone();
+    let mut covenanted_utxo = UtxoEntryReference::simulated(nidether_to_senther(100.0)).as_ref().clone();
     covenanted_utxo.covenant_id = Some(Hash::from_u64_word(2));
     let covenanted_entry = UtxoEntryReference::from(covenanted_utxo);
-    let selected_entry = UtxoEntryReference::simulated(kaspa_to_sompi(20.0));
-    let output = PaymentOutput::new(output_address(network_id.into()), kaspa_to_sompi(10.0));
+    let selected_entry = UtxoEntryReference::simulated(nidether_to_senther(20.0));
+    let output = PaymentOutput::new(output_address(network_id.into()), nidether_to_senther(10.0));
     let destination = PaymentDestination::PaymentOutputs(PaymentOutputs { outputs: vec![output] });
 
     let settings = GeneratorSettings {
@@ -961,7 +989,7 @@ fn test_generator_skips_utxos_with_defined_covenant_id() -> Result<()> {
         priority_utxo_entries: None,
         destination_utxo_context: None,
         fee_rate: None,
-        final_transaction_priority_fee: Fees::sender(Kaspa(0.0)),
+        final_transaction_priority_fee: Fees::sender(Nidether(0.0)),
         final_transaction_destination: destination,
         final_transaction_payload: None,
     };

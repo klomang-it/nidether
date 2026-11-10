@@ -1,15 +1,15 @@
 use std::{cmp::max, mem::size_of, sync::Arc};
 
-use kaspa_consensus_core::{api::ConsensusApi, header::Header};
-use kaspa_core::warn;
-use kaspa_hashes::Hash;
-use kaspa_p2p_lib::{
+use log::debug;
+use nidether_consensus_core::{api::ConsensusApi, header::Header};
+use nidether_core::warn;
+use nidether_hashes::Hash;
+use nidether_p2p_lib::{
     IncomingRoute, Router,
     common::ProtocolError,
     dequeue, dequeue_with_request_id, make_response,
-    pb::{self, BlockHeadersMessage, DoneHeadersMessage, kaspad_message::Payload},
+    pb::{self, BlockHeadersMessage, DoneHeadersMessage, nidetherd_message::Payload},
 };
-use log::debug;
 
 use crate::{flow_context::FlowContext, flow_trait::Flow};
 
@@ -188,7 +188,7 @@ pub(crate) fn header_chunks<T: AsRef<Header>>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kaspa_consensus_core::BlueWorkType;
+    use nidether_consensus_core::BlueWorkType;
     use prost::Message;
 
     #[test]

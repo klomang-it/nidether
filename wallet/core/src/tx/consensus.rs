@@ -3,8 +3,8 @@
 //! on the network type or address prefix.
 //!
 
-use kaspa_addresses::{Address, Prefix};
-use kaspa_consensus_core::{
+use nidether_addresses::{Address, Prefix};
+use nidether_consensus_core::{
     config::params::{DEVNET_PARAMS, MAINNET_PARAMS, Params, SIMNET_PARAMS, TESTNET_PARAMS},
     network::NetworkType,
 };

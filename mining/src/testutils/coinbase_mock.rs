@@ -1,6 +1,6 @@
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     coinbase::{CoinbaseData, CoinbaseTransactionTemplate, MinerData},
-    constants::{SOMPI_PER_KASPA, TX_VERSION},
+    constants::{SENTHER_PER_NIDETHER, TX_VERSION},
     subnets::SUBNETWORK_ID_COINBASE,
     tx::{Transaction, TransactionOutput},
 };
@@ -16,7 +16,7 @@ impl CoinbaseManagerMock {
     }
 
     pub(super) fn expected_coinbase_transaction(&self, miner_data: MinerData) -> CoinbaseTransactionTemplate {
-        const SUBSIDY: u64 = 500 * SOMPI_PER_KASPA;
+        const SUBSIDY: u64 = 500 * SENTHER_PER_NIDETHER;
         let output = TransactionOutput::new(SUBSIDY, miner_data.script_public_key.clone());
 
         let payload = self.serialize_coinbase_payload(&CoinbaseData { blue_score: 1, subsidy: SUBSIDY, miner_data });
@@ -33,7 +33,7 @@ impl CoinbaseManagerMock {
             .chain(data.subsidy.to_le_bytes().iter().copied())                                  // Subsidy                      (u64)
             .chain(data.miner_data.script_public_key.version().to_le_bytes().iter().copied())   // Script public key version    (u16)
             .chain((script_pub_key_len as u8).to_le_bytes().iter().copied())                    // Script public key length     (u8)
-            .chain(data.miner_data.script_public_key.script().iter().copied())                  // Script public key            
+            .chain(data.miner_data.script_public_key.script().iter().copied())                  // Script public key
             .chain(data.miner_data.extra_data.iter().copied())                                  // Extra data
             .collect();
 

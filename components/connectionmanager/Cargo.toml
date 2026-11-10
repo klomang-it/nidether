@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-connectionmanager"
-description = "Kaspa connection manager"
+name = "nidether-connectionmanager"
+description = "Nidether connection manager"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -13,10 +13,10 @@ repository.workspace = true
 duration-string.workspace = true
 futures-util.workspace = true
 itertools.workspace = true
-kaspa-addressmanager.workspace = true
-kaspa-core.workspace = true
-kaspa-p2p-lib.workspace = true
-kaspa-utils = { workspace = true, features = ["triggers"] }
+nidether-addressmanager.workspace = true
+nidether-core.workspace = true
+nidether-p2p-lib.workspace = true
+nidether-utils = { workspace = true, features = ["triggers"] }
 log.workspace = true
 parking_lot.workspace = true
 rand.workspace = true

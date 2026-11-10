@@ -1,9 +1,9 @@
 use crate::{signals::Shutdown, task::service::AsyncServiceResult};
 use futures_util::future::{select_all, try_join_all};
-use kaspa_core::core::Core;
-use kaspa_core::service::Service;
-use kaspa_core::task::service::AsyncService;
-use kaspa_core::trace;
+use nidether_core::core::Core;
+use nidether_core::service::Service;
+use nidether_core::task::service::AsyncService;
+use nidether_core::trace;
 use std::{
     sync::{Arc, Mutex},
     thread::{self, JoinHandle as ThreadJoinHandle},

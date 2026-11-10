@@ -3,20 +3,20 @@
 //! Processes sorted lanes in chunks: parallel leaf hashing via rayon,
 //! then feeds to [`StreamingSmtBuilder`] with [`DbSink`] for batched DB writes.
 
-use kaspa_smt::SmtHasher;
+use nidether_smt::SmtHasher;
 mod db_sink;
 
 use std::time::Instant;
 
 use std::collections::BTreeMap;
 
-use kaspa_consensus_core::api::ImportLane;
-use kaspa_database::prelude::{BatchDbWriter, DB, StoreError};
-use kaspa_hashes::{Hash, SeqCommitActiveNode};
-use kaspa_seq_commit::hashing::smt_leaf_hash;
-use kaspa_seq_commit::types::SmtLeafInput;
-use kaspa_smt::streaming::{StreamError, StreamingSmtBuilder};
 use log::info;
+use nidether_consensus_core::api::ImportLane;
+use nidether_database::prelude::{BatchDbWriter, DB, StoreError};
+use nidether_hashes::{Hash, SeqCommitActiveNode};
+use nidether_seq_commit::hashing::smt_leaf_hash;
+use nidether_seq_commit::types::SmtLeafInput;
+use nidether_smt::streaming::{StreamError, StreamingSmtBuilder};
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use rayon::prelude::IndexedParallelIterator;
 use rocksdb::WriteBatch;

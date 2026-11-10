@@ -3,7 +3,7 @@
 //!
 
 use crate::imports::*;
-use kaspa_wallet_macros::declare_typescript_wasm_interface as declare;
+use nidether_wallet_macros::declare_typescript_wasm_interface as declare;
 use std::fmt::{Display, Formatter};
 
 declare! {
@@ -18,7 +18,7 @@ declare! {
         id: HexString;
         /** Optional name of the private key */
         name?: string;
-        /** 
+        /**
          * Indicates if the key requires additional payment or a recovery secret
          * to perform wallet operations that require access to it.
          * For BIP39 keys this indicates that the key was created with a BIP39 passphrase.

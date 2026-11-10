@@ -1,8 +1,8 @@
 //!
-//! # Standardized JSON serialization and deserialization of Kaspa transactions.
+//! # Standardized JSON serialization and deserialization of Nidether transactions.
 //!
 //! This module provides standardized JSON serialization and deserialization of
-//! Kaspa transactions. There are two sub-modules: `numeric` and `string`.
+//! Nidether transactions. There are two sub-modules: `numeric` and `string`.
 //!
 //! The `numeric` module provides serialization and deserialization of transactions
 //! with all large integer values as `bigint` types in WASM or numerical values that
@@ -13,7 +13,7 @@
 //! via JSON in JavaScript environments and later conversion to `bigint` types.
 //!
 //! These data structures can be used for manual transport of transactions using JSON.
-//! For more advanced use cases, please refer to `PSKT` in the [`kaspa_wallet_pskt`](https://docs.rs/kaspa_wallet_pskt)
+//! For more advanced use cases, please refer to `PSKT` in the [`nidether_wallet_pskt`](https://docs.rs/nidether_wallet_pskt)
 //! crate.
 //!
 
@@ -34,7 +34,7 @@ const TS_TYPES: &'static str = r#"
 
 /**
  * Interface defines the structure of a serializable UTXO entry.
- * 
+ *
  * @see {@link ISerializableTransactionInput}, {@link ISerializableTransaction}
  * @category Wallet SDK
  */
@@ -48,7 +48,7 @@ export interface ISerializableUtxoEntry {
 
 /**
  * Interface defines the structure of a serializable transaction input.
- * 
+ *
  * @see {@link ISerializableTransaction}
  * @category Wallet SDK
  */
@@ -64,7 +64,7 @@ export interface ISerializableTransactionInput {
 
 /**
  * Interface defines the structure of a serializable transaction output.
- * 
+ *
  * @see {@link ISerializableTransaction}
  * @category Wallet SDK
  */
@@ -75,22 +75,22 @@ export interface ISerializableTransactionOutput {
 
 /**
  * Interface defines the structure of a serializable transaction.
- * 
- * Serializable transactions can be produced using 
+ *
+ * Serializable transactions can be produced using
  * {@link Transaction.serializeToJSON},
- * {@link Transaction.serializeToSafeJSON} and 
- * {@link Transaction.serializeToObject} 
+ * {@link Transaction.serializeToSafeJSON} and
+ * {@link Transaction.serializeToObject}
  * functions for processing (signing) in external systems.
- * 
+ *
  * Once the transaction is signed, it can be deserialized
  * into {@link Transaction} using {@link Transaction.deserializeFromJSON}
- * and {@link Transaction.deserializeFromSafeJSON} functions. 
- * 
+ * and {@link Transaction.deserializeFromSafeJSON} functions.
+ *
  * @see {@link Transaction},
  * {@link ISerializableTransactionInput},
  * {@link ISerializableTransactionOutput},
  * {@link ISerializableUtxoEntry}
- * 
+ *
  * @category Wallet SDK
  */
 export interface ISerializableTransaction {

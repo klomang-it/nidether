@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-grpc-core"
-description = "Kaspa gRPC core"
+name = "nidether-grpc-core"
+description = "Nidether gRPC core"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -10,12 +10,12 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-kaspa-addresses.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-core.workspace = true
-kaspa-notify.workspace = true
-kaspa-rpc-core.workspace = true
-kaspa-utils.workspace = true
+nidether-addresses.workspace = true
+nidether-consensus-core.workspace = true
+nidether-core.workspace = true
+nidether-notify.workspace = true
+nidether-rpc-core.workspace = true
+nidether-utils.workspace = true
 
 async-channel.workspace = true
 async-stream.workspace = true

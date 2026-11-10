@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
-use kaspa_consensus_core::errors::{consensus::ConsensusError, sync::SyncManagerError};
-use kaspa_p2p_lib::{
+use nidether_consensus_core::errors::{consensus::ConsensusError, sync::SyncManagerError};
+use nidether_p2p_lib::{
     IncomingRoute, Router,
     common::ProtocolError,
     dequeue_with_request_id, make_response,
-    pb::{IbdChainBlockLocatorMessage, kaspad_message::Payload},
+    pb::{IbdChainBlockLocatorMessage, nidetherd_message::Payload},
 };
 
 use crate::{flow_context::FlowContext, flow_trait::Flow};

@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashMap, BlockLevel, BlueWorkType, HashMapCustomHasher,
     blockhash::{self, BlockHashExtensions, BlockHashes},
 };
-use kaspa_hashes::Hash;
-use kaspa_utils::refs::Refs;
+use nidether_hashes::Hash;
+use nidether_utils::refs::Refs;
 
 use crate::{
     model::{
@@ -36,7 +36,7 @@ pub struct GhostdagManager<T: GhostdagStoreReader, S: RelationsStoreReader, U: R
     /// for the work calculated from header bits (which depends on current difficulty).
     /// For instance, assuming level 80 (i.e., pow hash has at least 80 zeros) is always
     /// above the difficulty target, all blocks in it should represent the same amount of
-    /// work regardless of whether current difficulty requires 20 zeros or 25 zeros.  
+    /// work regardless of whether current difficulty requires 20 zeros or 25 zeros.
     level_work: BlueWorkType,
 }
 

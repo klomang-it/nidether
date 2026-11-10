@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-cli"
-description = "Kaspa CLI"
+name = "nidether-cli"
+description = "Nidether CLI"
 keywords = ["kaspa", "wallet", "cli", "rpc"]
 rust-version.workspace = true
 version.workspace = true
@@ -20,7 +20,7 @@ include = [
 default = []
 
 [lib]
-name = "kaspa_cli_lib"
+name = "nidether_cli_lib"
 crate-type = ["cdylib", "lib"]
 
 [dependencies]
@@ -34,18 +34,18 @@ faster-hex.workspace = true
 futures.workspace = true
 js-sys.workspace = true
 hex.workspace = true
-kaspa-addresses.workspace = true
-kaspa-bip32.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-core.workspace = true
-kaspa-daemon.workspace = true
-kaspa-metrics-core.workspace = true
-kaspa-rpc-core.workspace = true
-kaspa-utils.workspace = true
-kaspa-wallet-core.workspace = true
-kaspa-wallet-keys.workspace = true
-kaspa-wallet-pskt.workspace = true
-kaspa-wrpc-client.workspace = true
+nidether-addresses.workspace = true
+nidether-bip32.workspace = true
+nidether-consensus-core.workspace = true
+nidether-core.workspace = true
+nidether-daemon.workspace = true
+nidether-metrics-core.workspace = true
+nidether-rpc-core.workspace = true
+nidether-utils.workspace = true
+nidether-wallet-core.workspace = true
+nidether-wallet-keys.workspace = true
+nidether-wallet-pskt.workspace = true
+nidether-wrpc-client.workspace = true
 nw-sys.workspace = true
 pad.workspace = true
 regex.workspace = true

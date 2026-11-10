@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-p2p-flows"
-description = "Kaspa p2p flows"
+name = "nidether-p2p-flows"
+description = "Nidether p2p flows"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -10,22 +10,22 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-kaspa-core.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-consensus-notify.workspace = true
-kaspa-p2p-lib.workspace = true
-kaspa-p2p-mining.workspace = true
-kaspa-utils = { workspace = true, features = ["fd_budget"]}
-kaspa-utils-tower.workspace = true
-kaspa-hashes.workspace = true
-kaspa-muhash = { workspace = true, features = ["std"] }
-kaspa-seq-commit.workspace = true
-kaspa-smt.workspace = true
-kaspa-connectionmanager.workspace = true
-kaspa-addressmanager.workspace = true
-kaspa-consensusmanager.workspace = true
-kaspa-mining.workspace = true
-kaspa-notify.workspace = true
+nidether-core.workspace = true
+nidether-consensus-core.workspace = true
+nidether-consensus-notify.workspace = true
+nidether-p2p-lib.workspace = true
+nidether-p2p-mining.workspace = true
+nidether-utils = { workspace = true, features = ["fd_budget"]}
+nidether-utils-tower.workspace = true
+nidether-hashes.workspace = true
+nidether-muhash = { workspace = true, features = ["std"] }
+nidether-seq-commit.workspace = true
+nidether-smt.workspace = true
+nidether-connectionmanager.workspace = true
+nidether-addressmanager.workspace = true
+nidether-consensusmanager.workspace = true
+nidether-mining.workspace = true
+nidether-notify.workspace = true
 
 async-trait.workspace = true
 futures = { workspace = true, features = ["alloc"] }

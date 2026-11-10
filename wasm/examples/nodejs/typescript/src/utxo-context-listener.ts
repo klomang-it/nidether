@@ -9,7 +9,7 @@ import {
     Resolver,
     UtxoProcessor,
     UtxoContext,
-    kaspaToSompi,
+    kaspaToSenther,
     createTransactions,
     initConsolePanicHook,
     IUtxoProcessorEvent,
@@ -60,7 +60,7 @@ let { encoding, networkId, destinationAddress } = parseArgs();
     // 4) Register a listener with the UtxoProcessor::events
     processor.addEventListener(({event, data}) => {
         // handle the event
-        // since the event is a union type, you can switch on the 
+        // since the event is a union type, you can switch on the
         // event type and cast the data to the appropriate type
         switch (event) {
             //string enums are not working for @Matoo

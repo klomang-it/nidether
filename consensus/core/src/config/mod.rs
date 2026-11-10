@@ -5,7 +5,7 @@ pub mod params;
 
 use alloc::string::String;
 use alloc::vec::Vec;
-use kaspa_utils::networking::{ContextualNetAddress, NetAddress};
+use nidether_utils::networking::{ContextualNetAddress, NetAddress};
 
 #[cfg(feature = "devnet-prealloc")]
 use crate::utxo::utxo_collection::UtxoCollection;

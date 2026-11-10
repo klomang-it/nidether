@@ -7,10 +7,10 @@
 
 use crate::imports::*;
 use crate::tx::{Fees, GeneratorSummary, PaymentDestination};
-use kaspa_addresses::Address;
-use kaspa_consensus_client::{TransactionOutpoint, UtxoEntry};
-use kaspa_hashes::Hash;
-use kaspa_rpc_core::RpcFeerateBucket;
+use nidether_addresses::Address;
+use nidether_consensus_client::{TransactionOutpoint, UtxoEntry};
+use nidether_hashes::Hash;
+use nidether_rpc_core::RpcFeerateBucket;
 
 #[derive(Clone, Debug, Serialize, Deserialize, BorshSerialize, BorshDeserialize)]
 #[serde(rename_all = "camelCase")]
@@ -502,7 +502,7 @@ pub struct AccountsSendRequest {
     pub payment_secret: Option<Secret>,
     pub destination: PaymentDestination,
     pub fee_rate: Option<f64>,
-    pub priority_fee_sompi: Fees,
+    pub priority_fee_senther: Fees,
     pub payload: Option<Vec<u8>>,
 }
 
@@ -563,7 +563,7 @@ pub struct AccountsPskbSendResponse {
 pub struct AccountsGetUtxosRequest {
     pub account_id: AccountId,
     pub addresses: Option<Vec<Address>>,
-    pub min_amount_sompi: Option<u64>,
+    pub min_amount_senther: Option<u64>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, BorshSerialize, BorshDeserialize)]
@@ -660,10 +660,10 @@ pub struct AccountsTransferRequest {
     pub destination_account_id: AccountId,
     pub wallet_secret: Secret,
     pub payment_secret: Option<Secret>,
-    pub transfer_amount_sompi: u64,
+    pub transfer_amount_senther: u64,
     pub fee_rate: Option<f64>,
-    pub priority_fee_sompi: Option<Fees>,
-    // pub priority_fee_sompi: Fees,
+    pub priority_fee_senther: Option<Fees>,
+    // pub priority_fee_senther: Fees,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, BorshSerialize, BorshDeserialize)]
@@ -681,7 +681,7 @@ pub struct AccountsEstimateRequest {
     pub account_id: AccountId,
     pub destination: PaymentDestination,
     pub fee_rate: Option<f64>,
-    pub priority_fee_sompi: Fees,
+    pub priority_fee_senther: Fees,
     pub payload: Option<Vec<u8>>,
 }
 
@@ -821,7 +821,7 @@ pub struct AccountsCommitRevealManualRequest {
     pub wallet_secret: Secret,
     pub payment_secret: Option<Secret>,
     pub fee_rate: Option<f64>,
-    pub reveal_fee_sompi: u64,
+    pub reveal_fee_senther: u64,
     pub payload: Option<Vec<u8>>,
 }
 
@@ -864,10 +864,10 @@ pub struct AccountsCommitRevealRequest {
     pub address_index: u32,
     pub script_sig: Vec<u8>,
     pub wallet_secret: Secret,
-    pub commit_amount_sompi: u64,
+    pub commit_amount_senther: u64,
     pub payment_secret: Option<Secret>,
     pub fee_rate: Option<f64>,
-    pub reveal_fee_sompi: u64,
+    pub reveal_fee_senther: u64,
     pub payload: Option<Vec<u8>>,
 }
 

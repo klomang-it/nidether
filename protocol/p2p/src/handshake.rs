@@ -1,26 +1,26 @@
 use std::time::Duration;
 
-use crate::pb::{ReadyMessage, VerackMessage, VersionMessage, kaspad_message::Payload};
-use crate::{IncomingRoute, KaspadMessagePayloadType, Router};
+use crate::pb::{ReadyMessage, VerackMessage, VersionMessage, nidetherd_message::Payload};
+use crate::{IncomingRoute, NidetherdMessagePayloadType, Router};
 use crate::{common::ProtocolError, dequeue_with_timeout, make_message};
-use kaspa_core::debug;
+use nidether_core::debug;
 
-/// Implements the Kaspa peer-to-peer handshake protocol
-pub struct KaspadHandshake<'a> {
+/// Implements the Nidether peer-to-peer handshake protocol
+pub struct NidetherdHandshake<'a> {
     router: &'a Router,
     version_receiver: IncomingRoute,
     verack_receiver: IncomingRoute,
     ready_receiver: IncomingRoute,
 }
 
-impl<'a> KaspadHandshake<'a> {
+impl<'a> NidetherdHandshake<'a> {
     /// Builds the handshake object and subscribes to handshake messages
     pub fn new(router: &'a Router) -> Self {
         Self {
             router,
-            version_receiver: router.subscribe(vec![KaspadMessagePayloadType::Version]),
-            verack_receiver: router.subscribe(vec![KaspadMessagePayloadType::Verack]),
-            ready_receiver: router.subscribe(vec![KaspadMessagePayloadType::Ready]),
+            version_receiver: router.subscribe(vec![NidetherdMessagePayloadType::Version]),
+            verack_receiver: router.subscribe(vec![NidetherdMessagePayloadType::Verack]),
+            ready_receiver: router.subscribe(vec![NidetherdMessagePayloadType::Ready]),
         }
     }
 

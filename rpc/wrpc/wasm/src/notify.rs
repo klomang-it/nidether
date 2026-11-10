@@ -3,14 +3,14 @@
 #![allow(non_snake_case)]
 
 use crate::imports::*;
-use kaspa_rpc_macros::declare_typescript_wasm_interface as declare;
+use nidether_rpc_macros::declare_typescript_wasm_interface as declare;
 
 #[wasm_bindgen(typescript_custom_section)]
 const TS_HEADER: &'static str = r#"
 
 /**
  * RPC notification events.
- * 
+ *
  * @see {RpcClient.addEventListener}, {RpcClient.removeEventListener}
  */
 export enum RpcEventType {
@@ -29,22 +29,22 @@ export enum RpcEventType {
 
 /**
  * RPC notification data payload.
- * 
+ *
  * @category Node RPC
  */
-export type RpcEventData = IBlockAdded 
-    | IVirtualChainChanged 
-    | IFinalityConflict 
-    | IFinalityConflictResolved 
-    | IUtxosChanged 
-    | ISinkBlueScoreChanged 
-    | IVirtualDaaScoreChanged 
-    | IPruningPointUtxoSetOverride 
+export type RpcEventData = IBlockAdded
+    | IVirtualChainChanged
+    | IFinalityConflict
+    | IFinalityConflictResolved
+    | IUtxosChanged
+    | ISinkBlueScoreChanged
+    | IVirtualDaaScoreChanged
+    | IPruningPointUtxoSetOverride
     | INewBlockTemplate;
 
 /**
  * RPC notification event data map.
- * 
+ *
  * @category Node RPC
  */
 export type RpcEventMap = {
@@ -63,7 +63,7 @@ export type RpcEventMap = {
 
 /**
  * RPC notification event.
- * 
+ *
  * @category Node RPC
  */
 export type RpcEvent = {
@@ -72,11 +72,11 @@ export type RpcEvent = {
 
 /**
  * RPC notification callback type.
- * 
+ *
  * This type is used to define the callback function that is called when an RPC notification is received.
- * 
+ *
  * @see {@link RpcClient.subscribeVirtualDaaScoreChanged},
- * {@link RpcClient.subscribeUtxosChanged}, 
+ * {@link RpcClient.subscribeUtxosChanged},
  * {@link RpcClient.subscribeVirtualChainChanged},
  * {@link RpcClient.subscribeBlockAdded},
  * {@link RpcClient.subscribeFinalityConflict},
@@ -84,7 +84,7 @@ export type RpcEvent = {
  * {@link RpcClient.subscribeSinkBlueScoreChanged},
  * {@link RpcClient.subscribePruningPointUtxoSetOverride},
  * {@link RpcClient.subscribeNewBlockTemplate},
- * 
+ *
  * @category Node RPC
  */
 export type RpcEventCallback = (event: RpcEvent) => void;
@@ -110,8 +110,8 @@ declare! {
     r#"
     /**
      * Block added notification event is produced when a new
-     * block is added to the Kaspa BlockDAG.
-     * 
+     * block is added to the Nidether BlockDAG.
+     *
      * @category Node RPC
      */
     export interface IBlockAdded {
@@ -125,8 +125,8 @@ declare! {
     r#"
     /**
      * Virtual chain changed notification event is produced when the virtual
-     * chain changes in the Kaspa BlockDAG.
-     * 
+     * chain changes in the Nidether BlockDAG.
+     *
      * @category Node RPC
      */
     export interface IVirtualChainChanged {
@@ -140,8 +140,8 @@ declare! {
     r#"
     /**
      * Finality conflict notification event is produced when a finality
-     * conflict occurs in the Kaspa BlockDAG.
-     * 
+     * conflict occurs in the Nidether BlockDAG.
+     *
      * @category Node RPC
      */
     export interface IFinalityConflict {
@@ -155,8 +155,8 @@ declare! {
     r#"
     /**
      * Finality conflict resolved notification event is produced when a finality
-     * conflict in the Kaspa BlockDAG is resolved.
-     * 
+     * conflict in the Nidether BlockDAG is resolved.
+     *
      * @category Node RPC
      */
     export interface IFinalityConflictResolved {
@@ -171,9 +171,9 @@ declare! {
     /**
      * UTXOs changed notification event is produced when the set
      * of unspent transaction outputs (UTXOs) changes in the
-     * Kaspa BlockDAG. The event notification is scoped to the
+     * Nidether BlockDAG. The event notification is scoped to the
      * monitored list of addresses specified during the subscription.
-     * 
+     *
      * @category Node RPC
      */
     export interface IUtxosChanged {
@@ -187,8 +187,8 @@ declare! {
     r#"
     /**
      * Sink blue score changed notification event is produced when the blue
-     * score of the sink block changes in the Kaspa BlockDAG.
-     * 
+     * score of the sink block changes in the Nidether BlockDAG.
+     *
      * @category Node RPC
      */
     export interface ISinkBlueScoreChanged {
@@ -202,8 +202,8 @@ declare! {
     r#"
     /**
      * Virtual DAA score changed notification event is produced when the virtual
-     * Difficulty Adjustment Algorithm (DAA) score changes in the Kaspa BlockDAG.
-     * 
+     * Difficulty Adjustment Algorithm (DAA) score changes in the Nidether BlockDAG.
+     *
      * @category Node RPC
      */
     export interface IVirtualDaaScoreChanged {
@@ -217,8 +217,8 @@ declare! {
     r#"
     /**
      * Pruning point UTXO set override notification event is produced when the
-     * UTXO set override for the pruning point changes in the Kaspa BlockDAG.
-     * 
+     * UTXO set override for the pruning point changes in the Nidether BlockDAG.
+     *
      * @category Node RPC
      */
     export interface IPruningPointUtxoSetOverride {
@@ -232,8 +232,8 @@ declare! {
     r#"
     /**
      * New block template notification event is produced when a new block
-     * template is generated for mining in the Kaspa BlockDAG.
-     * 
+     * template is generated for mining in the Nidether BlockDAG.
+     *
      * @category Node RPC
      */
     export interface INewBlockTemplate {

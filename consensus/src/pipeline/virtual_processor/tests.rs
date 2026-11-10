@@ -1,5 +1,5 @@
 use crate::{consensus::test_consensus::TestConsensus, model::services::reachability::ReachabilityService};
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashSet,
     api::ConsensusApi,
     block::{Block, BlockTemplate, MutableBlock, TemplateBuildMode, TemplateTransactionSelector},
@@ -10,7 +10,7 @@ use kaspa_consensus_core::{
     constants::BLOCK_VERSION,
     tx::{ScriptPublicKey, ScriptVec, Transaction},
 };
-use kaspa_hashes::Hash;
+use nidether_hashes::Hash;
 use std::{collections::VecDeque, thread::JoinHandle};
 
 struct OnetimeTxSelector {
@@ -28,7 +28,7 @@ impl TemplateTransactionSelector for OnetimeTxSelector {
         self.txs.take().unwrap()
     }
 
-    fn reject_selection(&mut self, _tx_id: kaspa_consensus_core::tx::TransactionId) {
+    fn reject_selection(&mut self, _tx_id: nidether_consensus_core::tx::TransactionId) {
         unimplemented!()
     }
 
@@ -155,10 +155,10 @@ impl TestContext {
 
 #[tokio::test]
 async fn populated_transactions_by_acceptance_multi_id_test() {
-    use kaspa_consensus_core::{
+    use nidether_consensus_core::{
         api::args::TransactionValidationArgs,
         config::params::DEVNET_PARAMS,
-        constants::SOMPI_PER_KASPA,
+        constants::SENTHER_PER_NIDETHER,
         errors::consensus::ConsensusError,
         header::Header,
         muhash::MuHashExtensions,
@@ -169,12 +169,14 @@ async fn populated_transactions_by_acceptance_multi_id_test() {
         },
         utxo::utxo_inquirer::{UtxoInquirerError, UtxoInquirerFindTxsFromAcceptanceDataError},
     };
-    use kaspa_muhash::MuHash;
-    use kaspa_txscript::opcodes::codes::OpTrue;
+    use nidether_muhash::MuHash;
+    use nidether_txscript::opcodes::codes::OpTrue;
 
     let script = ScriptPublicKey::from_vec(0, vec![OpTrue]);
     let funding = (0..5)
-        .map(|i| (TransactionOutpoint::new((100 + i).into(), 0), UtxoEntry::new(SOMPI_PER_KASPA + i, script.clone(), 0, false, None)))
+        .map(|i| {
+            (TransactionOutpoint::new((100 + i).into(), 0), UtxoEntry::new(SENTHER_PER_NIDETHER + i, script.clone(), 0, false, None))
+        })
         .collect::<Vec<_>>();
     let mut genesis_multiset = MuHash::new();
     for (outpoint, entry) in &funding {
@@ -335,7 +337,7 @@ async fn antichain_merge_test() {
 
 #[tokio::test]
 async fn basic_utxo_disqualified_test() {
-    kaspa_core::log::try_init_logger("info");
+    nidether_core::log::try_init_logger("info");
     let config = ConfigBuilder::new(MAINNET_PARAMS)
         .skip_proof_of_work()
         .edit_consensus_params(|p| {
@@ -367,7 +369,7 @@ async fn basic_utxo_disqualified_test() {
 async fn double_search_disqualified_test() {
     // TODO: add non-coinbase transactions and concurrency in order to complicate the test
 
-    kaspa_core::log::try_init_logger("info");
+    nidether_core::log::try_init_logger("info");
     let config = ConfigBuilder::new(MAINNET_PARAMS)
         .skip_proof_of_work()
         .edit_consensus_params(|p| {
@@ -441,7 +443,7 @@ fn new_miner_data() -> MinerData {
     MinerData::new(ScriptPublicKey::new(0, script), vec![])
 }
 
-fn inactivity_shortcut_config() -> kaspa_consensus_core::config::Config {
+fn inactivity_shortcut_config() -> nidether_consensus_core::config::Config {
     ConfigBuilder::new(MAINNET_PARAMS)
         .skip_proof_of_work()
         .edit_consensus_params(|p| {

@@ -29,7 +29,7 @@
 use super::{ComputeCommit, CovenantBinding, ScriptPublicKey, Transaction, TransactionInput, TransactionOutpoint, TransactionOutput};
 use crate::mass::{ComputeBudget, SigopCount};
 use alloc::vec::Vec;
-use kaspa_utils::serde_bytes::{self, ByteBuf, Bytes};
+use nidether_utils::serde_bytes::{self, ByteBuf, Bytes};
 use serde::{
     Deserialize, Deserializer, Serialize, Serializer,
     de::{self, DeserializeSeed, MapAccess, SeqAccess, Visitor},

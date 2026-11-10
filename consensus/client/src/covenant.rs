@@ -1,5 +1,5 @@
 //!
-//! Client-side WASM wrapper for [`kaspa_consensus_core::tx::GenesisCovenantGroup`].
+//! Client-side WASM wrapper for [`nidether_consensus_core::tx::GenesisCovenantGroup`].
 //!
 
 #![allow(non_snake_case)]
@@ -7,10 +7,10 @@
 use crate::imports::*;
 use crate::result::Result as ClientResult;
 use borsh::{BorshDeserialize, BorshSerialize};
-use kaspa_consensus_core::errors::tx::PopulateGenesisCovenantsError;
-use kaspa_consensus_core::tx::{CovenantBinding as CoreCovenantBinding, GenesisCovenantGroup as CoreGenesisCovenantGroup};
-use kaspa_hashes::Hash;
-use kaspa_wasm_core::types::NumberArray;
+use nidether_consensus_core::errors::tx::PopulateGenesisCovenantsError;
+use nidether_consensus_core::tx::{CovenantBinding as CoreCovenantBinding, GenesisCovenantGroup as CoreGenesisCovenantGroup};
+use nidether_hashes::Hash;
+use nidether_wasm_core::types::NumberArray;
 use workflow_wasm::error::Error as WasmError;
 
 #[wasm_bindgen(typescript_custom_section)]
@@ -274,7 +274,7 @@ impl TryCastFromJs for GenesisCovenantGroup {
 #[cfg(all(test, target_arch = "wasm32"))]
 mod tests {
     use super::*;
-    use kaspa_hashes::HASH_SIZE;
+    use nidether_hashes::HASH_SIZE;
     use std::str::FromStr;
     use wasm_bindgen::JsValue;
     use wasm_bindgen_test::wasm_bindgen_test;

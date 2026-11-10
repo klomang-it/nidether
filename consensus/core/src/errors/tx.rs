@@ -1,7 +1,7 @@
-use crate::constants::MAX_SOMPI;
+use crate::constants::MAX_SENTHER;
 use crate::subnets::SubnetworkId;
 use crate::tx::TransactionOutpoint;
-use kaspa_txscript_errors::{CovenantsError, TxScriptError};
+use nidether_txscript_errors::{CovenantsError, TxScriptError};
 use thiserror::Error;
 
 #[derive(Error, Debug, Clone, PartialEq, Eq)]
@@ -54,19 +54,19 @@ pub enum TxRuleError {
     #[error("transaction total inputs spending amount overflowed u64")]
     InputAmountOverflow,
 
-    #[error("transaction total inputs spending amount is higher than the max allowed of {}", MAX_SOMPI)]
+    #[error("transaction total inputs spending amount is higher than the max allowed of {}", MAX_SENTHER)]
     InputAmountTooHigh,
 
     #[error("transaction output {0} has zero value")]
     TxOutZero(usize),
 
-    #[error("transaction output {0} value is higher than the max allowed of {max_sompi}", max_sompi = MAX_SOMPI)]
+    #[error("transaction output {0} value is higher than the max allowed of {max_senther}", max_senther = MAX_SENTHER)]
     TxOutTooHigh(usize),
 
     #[error("transaction total outputs value overflowed u64")]
     OutputsValueOverflow,
 
-    #[error("transaction total outputs value is higher than the max allowed of {}", MAX_SOMPI)]
+    #[error("transaction total outputs value is higher than the max allowed of {}", MAX_SENTHER)]
     TotalTxOutTooHigh,
 
     #[error("transaction tries to spend {0} while its total inputs amount is {1}")]

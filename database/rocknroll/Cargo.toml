@@ -1,7 +1,7 @@
 [package]
-name = "kaspa-rocknroll"
+name = "nidether-rocknroll"
 publish = false
-description = "Kaspa RocksDB developer scanning tools"
+description = "Nidether RocksDB developer scanning tools"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
@@ -10,12 +10,12 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-kaspa-consensus = { workspace = true, features = ["test-smt-pruning-diagnostics"] }
-kaspa-consensus-core.workspace = true
-kaspa-database.workspace = true
-kaspa-hashes.workspace = true
-kaspa-smt-store = { workspace = true, features = ["test-smt-pruning-diagnostics"] }
-kaspad.workspace = true
+nidether-consensus = { workspace = true, features = ["test-smt-pruning-diagnostics"] }
+nidether-consensus-core.workspace = true
+nidether-database.workspace = true
+nidether-hashes.workspace = true
+nidether-smt-store = { workspace = true, features = ["test-smt-pruning-diagnostics"] }
+nidetherd.workspace = true
 
 clap = { workspace = true, features = ["derive"] }
 thiserror.workspace = true

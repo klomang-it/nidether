@@ -2,11 +2,11 @@ use crate::imports::*;
 use crate::result::Result;
 use crate::tx::{IPaymentOutputArray, PaymentOutputs};
 use crate::wasm::tx::generator::*;
-use kaspa_consensus_client::*;
-use kaspa_consensus_core::subnets::SUBNETWORK_ID_NATIVE;
-use kaspa_consensus_core::tx::ComputeCommit as CoreComputeCommit;
-use kaspa_wallet_macros::declare_typescript_wasm_interface as declare;
-use kaspa_wasm_core::types::BinaryT;
+use nidether_consensus_client::*;
+use nidether_consensus_core::subnets::SUBNETWORK_ID_NATIVE;
+use nidether_consensus_core::tx::ComputeCommit as CoreComputeCommit;
+use nidether_wallet_macros::declare_typescript_wasm_interface as declare;
+use nidether_wasm_core::types::BinaryT;
 use workflow_core::runtime::is_web;
 
 /// Create a transaction manually without any mass limit checks.
@@ -165,8 +165,8 @@ pub async fn estimate_transactions_js(settings: IGeneratorSettingsObject) -> Res
 #[cfg(all(test, target_arch = "wasm32"))]
 mod tests {
     use super::*;
-    use kaspa_addresses::Address;
-    use kaspa_hashes::Hash;
+    use nidether_addresses::Address;
+    use nidether_hashes::Hash;
     use wasm_bindgen::JsCast;
     use wasm_bindgen_test::wasm_bindgen_test;
 

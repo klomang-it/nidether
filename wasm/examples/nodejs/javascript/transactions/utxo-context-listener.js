@@ -9,7 +9,7 @@ const {
     Resolver,
     UtxoProcessor,
     UtxoContext,
-    kaspaToSompi,
+    kaspaToSenther,
     createTransactions,
     initConsolePanicHook
 } = require('../../../../nodejs/kaspa');

@@ -2,11 +2,11 @@ use crate::mempool::{
     Mempool,
     errors::{NonStandardError, NonStandardResult},
 };
-use kaspa_consensus_core::{
-    constants::{MAX_SCRIPT_PUBLIC_KEY_VERSION, MAX_SOMPI},
+use nidether_consensus_core::{
+    constants::{MAX_SCRIPT_PUBLIC_KEY_VERSION, MAX_SENTHER},
     tx::MutableTransaction,
 };
-use kaspa_txscript::{p2sh_sig_scanner, script_class::ScriptClass};
+use nidether_txscript::{p2sh_sig_scanner, script_class::ScriptClass};
 
 /// MAX_STANDARD_P2SH_SIG_OPS is the maximum number of signature operations
 /// that are considered standard in a pay-to-script-hash script.
@@ -92,8 +92,8 @@ impl Mempool {
     fn minimum_required_transaction_relay_fee(&self, mass: u64, minimum_relay_transaction_fee: u64) -> u64 {
         // Calculate the minimum fee for a transaction to be allowed into the
         // mempool and relayed by scaling the base fee. MinimumRelayTransactionFee is in
-        // sompi/kg so multiply by mass (which is in grams) and divide by 1000 to get
-        // minimum sompis.
+        // senther/kg so multiply by mass (which is in grams) and divide by 1000 to get
+        // minimum senthers.
         let mut minimum_fee = mass.saturating_mul(minimum_relay_transaction_fee) / 1000; // If we overflow it means the mass is too high, and the tx will be rejected later.
         if minimum_fee == 0 {
             minimum_fee = minimum_relay_transaction_fee;
@@ -101,7 +101,7 @@ impl Mempool {
 
         // Set the minimum fee to the maximum possible value if the calculated
         // fee is not in the valid range for monetary amounts.
-        minimum_fee.min(MAX_SOMPI)
+        minimum_fee.min(MAX_SENTHER)
     }
 }
 
@@ -113,16 +113,16 @@ mod tests {
         MiningCounters,
         mempool::config::{Config, DEFAULT_MINIMUM_RELAY_TRANSACTION_FEE},
     };
-    use kaspa_addresses::{Address, Prefix, Version};
-    use kaspa_consensus_core::{
+    use nidether_addresses::{Address, Prefix, Version};
+    use nidether_consensus_core::{
         config::params::Params,
-        constants::{MAX_TX_IN_SEQUENCE_NUM, SOMPI_PER_KASPA, TRANSIENT_BYTE_TO_MASS_FACTOR, TX_VERSION},
+        constants::{MAX_TX_IN_SEQUENCE_NUM, SENTHER_PER_NIDETHER, TRANSIENT_BYTE_TO_MASS_FACTOR, TX_VERSION},
         mass::NonContextualMasses,
         network::NetworkType,
         subnets::SUBNETWORK_ID_NATIVE,
         tx::{ScriptPublicKey, Transaction, TransactionInput, TransactionOutpoint, TransactionOutput, UtxoEntry},
     };
-    use kaspa_txscript::{
+    use nidether_txscript::{
         opcodes::codes::{OpReturn, OpTrue},
         script_builder::ScriptBuilder,
     };
@@ -192,14 +192,14 @@ mod tests {
     #[test]
     fn test_check_transaction_standard_in_isolation() {
         // Create some dummy, but otherwise standard, data for transactions.
-        let dummy_prev_out = TransactionOutpoint::new(kaspa_hashes::Hash::from_u64_word(1), 1);
+        let dummy_prev_out = TransactionOutpoint::new(nidether_hashes::Hash::from_u64_word(1), 1);
         let dummy_sig_script = vec![0u8; 65];
         let dummy_tx_input = TransactionInput::new(dummy_prev_out, dummy_sig_script, MAX_TX_IN_SEQUENCE_NUM, 1);
         let addr_hash = vec![1u8; 32];
 
         let addr = Address::new(Prefix::Testnet, Version::PubKey, &addr_hash);
-        let dummy_script_public_key = kaspa_txscript::pay_to_address_script(&addr);
-        let dummy_tx_out = TransactionOutput::new(SOMPI_PER_KASPA, dummy_script_public_key);
+        let dummy_script_public_key = nidether_txscript::pay_to_address_script(&addr);
+        let dummy_tx_out = TransactionOutput::new(SENTHER_PER_NIDETHER, dummy_script_public_key);
 
         struct Test {
             name: &'static str,
@@ -253,7 +253,7 @@ mod tests {
                         TX_VERSION,
                         vec![dummy_tx_input.clone()],
                         vec![TransactionOutput::new(
-                            SOMPI_PER_KASPA,
+                            SENTHER_PER_NIDETHER,
                             ScriptPublicKey::new(
                                 MAX_SCRIPT_PUBLIC_KEY_VERSION,
                                 ScriptBuilder::new().add_op(OpTrue).unwrap().script().into(),
@@ -275,7 +275,7 @@ mod tests {
                         TX_VERSION,
                         vec![dummy_tx_input],
                         vec![TransactionOutput::new(
-                            SOMPI_PER_KASPA,
+                            SENTHER_PER_NIDETHER,
                             ScriptPublicKey::new(
                                 MAX_SCRIPT_PUBLIC_KEY_VERSION,
                                 ScriptBuilder::new().add_op(OpReturn).unwrap().script().into(),
@@ -325,7 +325,7 @@ mod tests {
     #[test]
     fn test_check_transaction_standard_in_context() {
         let addr = Address::new(Prefix::Testnet, Version::PubKey, &[1u8; 32]);
-        let standard_script_public_key = kaspa_txscript::pay_to_address_script(&addr);
+        let standard_script_public_key = nidether_txscript::pay_to_address_script(&addr);
         let non_standard_script_public_key =
             ScriptPublicKey::new(MAX_SCRIPT_PUBLIC_KEY_VERSION, ScriptBuilder::new().add_op(OpTrue).unwrap().script().into());
 
@@ -343,12 +343,12 @@ mod tests {
         }
 
         fn new_mtx(script_public_key: ScriptPublicKey, masses: NonContextualMasses, fee: u64) -> MutableTransaction {
-            let prev_out = TransactionOutpoint::new(kaspa_hashes::Hash::from_u64_word(1), 1);
+            let prev_out = TransactionOutpoint::new(nidether_hashes::Hash::from_u64_word(1), 1);
             let input = TransactionInput::new(prev_out, vec![], MAX_TX_IN_SEQUENCE_NUM, 1);
             let tx = Transaction::new(
                 TX_VERSION,
                 vec![input],
-                vec![TransactionOutput::new(SOMPI_PER_KASPA, script_public_key.clone())],
+                vec![TransactionOutput::new(SENTHER_PER_NIDETHER, script_public_key.clone())],
                 0,
                 SUBNETWORK_ID_NATIVE,
                 0,
@@ -356,7 +356,7 @@ mod tests {
             );
             let mut mtx = MutableTransaction::with_entries(
                 tx.into(),
-                vec![UtxoEntry::new(2 * SOMPI_PER_KASPA, script_public_key, 0, false, None)],
+                vec![UtxoEntry::new(2 * SENTHER_PER_NIDETHER, script_public_key, 0, false, None)],
             );
             mtx.calculated_non_contextual_masses = Some(masses);
             mtx.calculated_fee = Some(fee);

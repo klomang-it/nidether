@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-wallet-keys"
-description = "Kaspa wallet key primitives"
+name = "nidether-wallet-keys"
+description = "Nidether wallet key primitives"
 keywords = ["kaspa", "wallet"]
 version.workspace = true
 edition.workspace = true
@@ -22,13 +22,13 @@ downcast.workspace = true
 faster-hex.workspace = true
 hmac.workspace = true
 js-sys.workspace = true
-kaspa-addresses.workspace = true
-kaspa-bip32.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-txscript-errors = { workspace = true, features = ["std"] }
-kaspa-txscript.workspace = true
-kaspa-utils.workspace = true
-kaspa-wasm-core.workspace = true
+nidether-addresses.workspace = true
+nidether-bip32.workspace = true
+nidether-consensus-core.workspace = true
+nidether-txscript-errors = { workspace = true, features = ["std"] }
+nidether-txscript.workspace = true
+nidether-utils.workspace = true
+nidether-wasm-core.workspace = true
 rand.workspace = true
 ripemd.workspace = true
 secp256k1 = { workspace = true, features = ["std", "global-context", "rand-std", "serde"] }

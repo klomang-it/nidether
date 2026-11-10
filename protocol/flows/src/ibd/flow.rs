@@ -5,7 +5,7 @@ use crate::{
 };
 use futures::future::{Either, join_all, select, try_join_all};
 use itertools::Itertools;
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashSet,
     api::BlockValidationFuture,
     block::Block,
@@ -14,20 +14,20 @@ use kaspa_consensus_core::{
     trusted::TrustedBlock,
     tx::Transaction,
 };
-use kaspa_consensusmanager::{ConsensusProxy, StagingConsensus, spawn_blocking};
-use kaspa_core::{debug, info, time::unix_now, warn};
-use kaspa_hashes::Hash;
-use kaspa_muhash::MuHash;
-use kaspa_p2p_lib::{
+use nidether_consensusmanager::{ConsensusProxy, StagingConsensus, spawn_blocking};
+use nidether_core::{debug, info, time::unix_now, warn};
+use nidether_hashes::Hash;
+use nidether_muhash::MuHash;
+use nidether_p2p_lib::{
     IncomingRoute, Router,
     common::ProtocolError,
     dequeue_with_timeout, make_message, make_request,
     pb::{
         RequestAntipastMessage, RequestBlockBodiesMessage, RequestHeadersMessage, RequestPruningPointAndItsAnticoneMessage,
-        RequestPruningPointProofMessage, RequestPruningPointUtxoSetMessage, kaspad_message::Payload,
+        RequestPruningPointProofMessage, RequestPruningPointUtxoSetMessage, nidetherd_message::Payload,
     },
 };
-use kaspa_utils::channel::JobReceiver;
+use nidether_utils::channel::JobReceiver;
 use std::{
     sync::Arc,
     time::{Duration, Instant},
@@ -700,8 +700,8 @@ impl IbdFlow {
 
     async fn sync_new_smt_state(&mut self, consensus: &ConsensusProxy, pruning_point: Hash) -> Result<(), ProtocolError> {
         use super::streams::SmtStream;
-        use kaspa_p2p_lib::pb::RequestPruningPointSmtStateMessage;
-        use kaspa_seq_commit::verify::{SmtMetadata, verify_smt_metadata};
+        use nidether_p2p_lib::pb::RequestPruningPointSmtStateMessage;
+        use nidether_seq_commit::verify::{SmtMetadata, verify_smt_metadata};
 
         let pp_header = consensus.async_get_header(pruning_point).await.unwrap();
 
@@ -749,7 +749,7 @@ impl IbdFlow {
 
         // Small queue of already-chunked batches: one in flight + one being processed
         // by the importer is enough headroom; each chunk holds up to SMT_CHUNK_SIZE lanes.
-        let (tx, rx) = tokio::sync::mpsc::channel::<Vec<kaspa_consensus_core::api::ImportLane>>(2);
+        let (tx, rx) = tokio::sync::mpsc::channel::<Vec<nidether_consensus_core::api::ImportLane>>(2);
 
         let consensus_for_import = consensus.clone();
         let builder_handle =
@@ -835,7 +835,7 @@ impl IbdFlow {
         // If staging is behind current or within 10 minutes ahead of it, then something is wrong and we reject the IBD
         if staging_hst.timestamp < current_hst.timestamp || staging_hst.timestamp.saturating_sub(current_hst.timestamp) < 600_000 {
             Err(ProtocolError::OtherOwned(format!(
-                "The difference between the timestamp of the current selected tip ({}) and the 
+                "The difference between the timestamp of the current selected tip ({}) and the
 staging selected tip ({}) is too small or negative. Aborting IBD...",
                 current_hst.timestamp, staging_hst.timestamp
             )))

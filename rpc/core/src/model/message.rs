@@ -1,9 +1,9 @@
 use crate::model::*;
 use borsh::{BorshDeserialize, BorshSerialize};
-use kaspa_consensus_core::api::stats::BlockCount;
-use kaspa_core::debug;
-use kaspa_notify::subscription::{Command, context::SubscriptionContext, single::UtxosChangedSubscription};
-use kaspa_utils::hex::ToHex;
+use nidether_consensus_core::api::stats::BlockCount;
+use nidether_core::debug;
+use nidether_notify::subscription::{Command, context::SubscriptionContext, single::UtxosChangedSubscription};
+use nidether_utils::hex::ToHex;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::{
@@ -155,9 +155,9 @@ impl Deserializer for GetBlockTemplateRequest {
 pub struct GetBlockTemplateResponse {
     pub block: RpcRawBlock,
 
-    /// Whether kaspad thinks that it's synced.
-    /// Callers are discouraged (but not forbidden) from solving blocks when kaspad is not synced.
-    /// That is because when kaspad isn't in sync with the rest of the network there's a high
+    /// Whether nidetherd thinks that it's synced.
+    /// Callers are discouraged (but not forbidden) from solving blocks when nidetherd is not synced.
+    /// That is because when nidetherd isn't in sync with the rest of the network there's a high
     /// chance the block will never be accepted, thus the solving effort would have been wasted.
     pub is_synced: bool,
 }
@@ -1954,21 +1954,21 @@ impl Deserializer for GetCoinSupplyRequest {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GetCoinSupplyResponse {
-    pub max_sompi: u64,
-    pub circulating_sompi: u64,
+    pub max_senther: u64,
+    pub circulating_senther: u64,
 }
 
 impl GetCoinSupplyResponse {
-    pub fn new(max_sompi: u64, circulating_sompi: u64) -> Self {
-        Self { max_sompi, circulating_sompi }
+    pub fn new(max_senther: u64, circulating_senther: u64) -> Self {
+        Self { max_senther, circulating_senther }
     }
 }
 
 impl Serializer for GetCoinSupplyResponse {
     fn serialize<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
         store!(u16, &1, writer)?;
-        store!(u64, &self.max_sompi, writer)?;
-        store!(u64, &self.circulating_sompi, writer)?;
+        store!(u64, &self.max_senther, writer)?;
+        store!(u64, &self.circulating_senther, writer)?;
 
         Ok(())
     }
@@ -1977,10 +1977,10 @@ impl Serializer for GetCoinSupplyResponse {
 impl Deserializer for GetCoinSupplyResponse {
     fn deserialize<R: std::io::Read>(reader: &mut R) -> std::io::Result<Self> {
         let _version = load!(u16, reader)?;
-        let max_sompi = load!(u64, reader)?;
-        let circulating_sompi = load!(u64, reader)?;
+        let max_senther = load!(u64, reader)?;
+        let circulating_senther = load!(u64, reader)?;
 
-        Ok(Self { max_sompi, circulating_sompi })
+        Ok(Self { max_senther, circulating_senther })
     }
 }
 
@@ -3517,7 +3517,7 @@ impl Deserializer for FinalityConflictResolvedNotification {
 //
 // If `addresses` is empty, the notifications will start or stop for all addresses.
 //
-// This call is only available when this kaspad was started with `--utxoindex`
+// This call is only available when this nidetherd was started with `--utxoindex`
 //
 // See: UtxosChangedNotification
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -4015,7 +4015,7 @@ impl Deserializer for GetSeqCommitLaneProofRequest {
 /// `seq_commit` (= `accepted_id_merkle_root`).
 ///
 /// `smt_proof` is the `OwnedSmtProof` wire format (`bitmap || terminal || siblings`),
-/// parsed via `kaspa_smt::proof::OwnedSmtProof::from_bytes`.
+/// parsed via `nidether_smt::proof::OwnedSmtProof::from_bytes`.
 ///
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

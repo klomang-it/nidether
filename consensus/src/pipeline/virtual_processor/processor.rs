@@ -47,7 +47,7 @@ use crate::{
         window::WindowManager,
     },
 };
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashSet, ChainPath,
     acceptance_data::AcceptanceData,
     api::args::{TransactionValidationArgs, TransactionValidationBatchArgs},
@@ -65,28 +65,28 @@ use kaspa_consensus_core::{
         utxo_view::{UtxoView, UtxoViewComposition},
     },
 };
-use kaspa_consensus_notify::{
+use nidether_consensus_notify::{
     notification::{
         NewBlockTemplateNotification, Notification, SinkBlueScoreChangedNotification, UtxosChangedNotification,
         VirtualChainChangedNotification, VirtualDaaScoreChangedNotification,
     },
     root::ConsensusNotificationRoot,
 };
-use kaspa_consensusmanager::SessionLock;
-use kaspa_core::{debug, info, time::unix_now, trace, warn};
-use kaspa_database::prelude::{StoreError, StoreResultExt, StoreResultUnitExt};
-use kaspa_hashes::{Hash, ZERO_HASH};
-use kaspa_muhash::MuHash;
-use kaspa_notify::{events::EventType, notifier::Notify};
-use kaspa_smt_store::processor::SmtReadBounds;
+use nidether_consensusmanager::SessionLock;
+use nidether_core::{debug, info, time::unix_now, trace, warn};
+use nidether_database::prelude::{StoreError, StoreResultExt, StoreResultUnitExt};
+use nidether_hashes::{Hash, ZERO_HASH};
+use nidether_muhash::MuHash;
+use nidether_notify::{events::EventType, notifier::Notify};
+use nidether_smt_store::processor::SmtReadBounds;
 use once_cell::unsync::Lazy;
 
 use super::bounds::SeqCommitBounds;
 use super::errors::{PruningImportError, PruningImportResult};
 use crossbeam_channel::{Receiver as CrossbeamReceiver, Sender as CrossbeamSender};
 use itertools::Itertools;
-use kaspa_consensus_core::tx::ValidatedTransaction;
-use kaspa_utils::binary_heap::BinaryHeapExtensions;
+use nidether_consensus_core::tx::ValidatedTransaction;
+use nidether_utils::binary_heap::BinaryHeapExtensions;
 use parking_lot::{RwLock, RwLockUpgradableReadGuard};
 use rand::{Rng, seq::SliceRandom};
 use rayon::{
@@ -118,7 +118,7 @@ pub struct VirtualStateProcessor {
     pub(super) max_block_parents: u8,
     pub(super) mergeset_size_limit: u64,
     pub(super) finality_depth: u64,
-    pub(super) mempool_mass_cofactors: kaspa_consensus_core::mass::MassCofactors,
+    pub(super) mempool_mass_cofactors: nidether_consensus_core::mass::MassCofactors,
     pub(super) block_version: u16,
 
     // Stores
@@ -171,7 +171,7 @@ pub struct VirtualStateProcessor {
     pub(super) counters: Arc<ProcessingCounters>,
 
     // SMT stores
-    pub(super) smt_stores: Arc<kaspa_smt_store::processor::SmtStores>,
+    pub(super) smt_stores: Arc<nidether_smt_store::processor::SmtStores>,
     pub(super) smt_metadata_store: Arc<crate::model::stores::smt_metadata::DbSmtMetadataStore>,
 
     // Mining Rule
@@ -507,7 +507,7 @@ impl VirtualStateProcessor {
         multiset: MuHash,
         acceptance_data: AcceptanceData,
         pruning_sample_from_pov: Hash,
-        smt_build: Option<kaspa_smt_store::processor::SmtBuild>,
+        smt_build: Option<nidether_smt_store::processor::SmtBuild>,
         blue_score: u64,
     ) {
         let mut batch = WriteBatch::default();
@@ -594,8 +594,8 @@ impl VirtualStateProcessor {
 
     /// KIP-21: Compute the sequencing commitment for the virtual block.
     fn compute_seq_commit(&self, ctx: &UtxoProcessingContext, virtual_ghostdag_data: &GhostdagData, daa_score: u64) -> Hash {
-        use kaspa_seq_commit::hashing::mergeset_context_hash;
-        use kaspa_seq_commit::types::MergesetContext;
+        use nidether_seq_commit::hashing::mergeset_context_hash;
+        use nidether_seq_commit::types::MergesetContext;
 
         let selected_parent = ctx.selected_parent();
         let parent_header = self.headers_store.get_header(selected_parent).unwrap();
@@ -649,14 +649,16 @@ impl VirtualStateProcessor {
     pub(super) fn compute_genesis_seq_commit(&self, ghostdag_data: &GhostdagData) -> SeqCommit {
         let txs = self.genesis.build_genesis_transactions();
 
-        use kaspa_consensus_core::BlueWorkType;
-        use kaspa_hashes::SeqCommitActiveNode;
-        use kaspa_seq_commit::hashing::{
+        use nidether_consensus_core::BlueWorkType;
+        use nidether_hashes::SeqCommitActiveNode;
+        use nidether_seq_commit::hashing::{
             activity_digest_lane, activity_leaf, activity_root_hash, lane_key, lane_tip_next, mergeset_context_hash,
             miner_payload_leaf, miner_payload_root, payload_and_context_digest, seq_commit, seq_state_root, smt_leaf_hash,
         };
-        use kaspa_seq_commit::types::{LaneTipInput, MergesetContext, MinerPayloadLeafInput, SeqCommitInput, SeqState, SmtLeafInput};
-        use kaspa_smt::SmtHasher;
+        use nidether_seq_commit::types::{
+            LaneTipInput, MergesetContext, MinerPayloadLeafInput, SeqCommitInput, SeqState, SmtLeafInput,
+        };
+        use nidether_smt::SmtHasher;
 
         let blue_score = ghostdag_data.blue_score;
         let context_hash = mergeset_context_hash(&MergesetContext {
@@ -681,7 +683,7 @@ impl VirtualStateProcessor {
 
         // Build SMT over an in-memory store - new lanes anchor at ZERO_HASH.
         let parent_seq_commit = ZERO_HASH;
-        let leaf_updates = kaspa_smt::store::SortedLeafUpdates::from_unsorted(lane_activities.iter().map(|(lane_id, leaves)| {
+        let leaf_updates = nidether_smt::store::SortedLeafUpdates::from_unsorted(lane_activities.iter().map(|(lane_id, leaves)| {
             let lk = lane_key(lane_id);
             let ad = activity_digest_lane(leaves.iter().copied());
             let tip = lane_tip_next(&LaneTipInput {
@@ -690,10 +692,10 @@ impl VirtualStateProcessor {
                 activity_digest: &ad,
                 context_hash: &context_hash,
             });
-            kaspa_smt::store::LeafUpdate { key: lk, leaf_hash: smt_leaf_hash(&SmtLeafInput { lane_tip: &tip, blue_score }) }
+            nidether_smt::store::LeafUpdate { key: lk, leaf_hash: smt_leaf_hash(&SmtLeafInput { lane_tip: &tip, blue_score }) }
         }));
-        let empty_store = kaspa_smt::store::BTreeSmtStore::new();
-        let (lanes_root, _) = kaspa_smt::tree::compute_root_update::<SeqCommitActiveNode, _>(
+        let empty_store = nidether_smt::store::BTreeSmtStore::new();
+        let (lanes_root, _) = nidether_smt::tree::compute_root_update::<SeqCommitActiveNode, _>(
             &empty_store,
             SeqCommitActiveNode::empty_root(),
             leaf_updates,
@@ -715,9 +717,9 @@ impl VirtualStateProcessor {
     pub fn get_pruning_point_smt_metadata(
         &self,
         expected_pruning_point: Hash,
-    ) -> kaspa_consensus_core::errors::consensus::ConsensusResult<kaspa_consensus_core::api::SmtExportMetadata> {
-        use kaspa_consensus_core::api::SmtExportMetadata;
-        use kaspa_consensus_core::errors::consensus::ConsensusError;
+    ) -> nidether_consensus_core::errors::consensus::ConsensusResult<nidether_consensus_core::api::SmtExportMetadata> {
+        use nidether_consensus_core::api::SmtExportMetadata;
+        use nidether_consensus_core::errors::consensus::ConsensusError;
 
         let pp = self.pruning_point_store.read().pruning_point().unwrap();
         if pp != expected_pruning_point {
@@ -782,7 +784,7 @@ impl VirtualStateProcessor {
 
         match self
             .smt_stores
-            .get_lane(kaspa_seq_commit::hashing::COINBASE_LANE_KEY, bounds, |bh| self.is_smt_canonical(bh, selected_parent))
+            .get_lane(nidether_seq_commit::hashing::COINBASE_LANE_KEY, bounds, |bh| self.is_smt_canonical(bh, selected_parent))
             .map(|l| l.block_hash())
         {
             // Live: the latest canonical coinbase touch already pins the highest
@@ -846,8 +848,8 @@ impl VirtualStateProcessor {
     pub fn inactivity_shortcut_block_for_pov(
         &self,
         pov_block: Hash,
-    ) -> kaspa_consensus_core::errors::consensus::ConsensusResult<Hash> {
-        use kaspa_consensus_core::errors::consensus::ConsensusError;
+    ) -> nidether_consensus_core::errors::consensus::ConsensusResult<Hash> {
+        use nidether_consensus_core::errors::consensus::ConsensusError;
 
         let pov_header = self
             .headers_store
@@ -884,7 +886,7 @@ impl VirtualStateProcessor {
     /// Returns the number of lanes expired.
     pub(super) fn expire_stale_lanes(
         &self,
-        proc: &mut kaspa_smt_store::processor::SmtProcessor,
+        proc: &mut nidether_smt_store::processor::SmtProcessor,
         bounds: SeqCommitBounds,
         selected_parent: Hash,
     ) -> u64 {
@@ -1043,7 +1045,7 @@ impl VirtualStateProcessor {
     /// Assumes:
     ///     1. `selected_parent` is a UTXO-valid block
     ///     2. `candidates` are an antichain ordered in descending blue work order
-    ///     3. `candidates` do not contain `selected_parent` and `selected_parent.blue work > max(candidates.blue_work)`  
+    ///     3. `candidates` do not contain `selected_parent` and `selected_parent.blue work > max(candidates.blue_work)`
     pub(super) fn pick_virtual_parents(
         &self,
         selected_parent: Hash,

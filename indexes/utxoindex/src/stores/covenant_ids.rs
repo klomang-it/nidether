@@ -2,11 +2,11 @@ use crate::core::model::{
     CompactUtxoEntry, CovenantUtxoPageCursor, OrderedCovenantUtxoEntriesPage, UtxoEntryKeySuffixRecord, UtxoSetByCovenantId,
 };
 use crate::errors::{UtxoIndexError, UtxoIndexResult};
-use kaspa_consensus_core::tx::{ScriptPublicKey, TransactionOutpoint};
-use kaspa_database::prelude::{BatchDbWriter, CachePolicy, CachedDbAccess, DB, DbKey, DirectDbWriter, StoreError, StoreResult};
-use kaspa_database::registry::DatabaseStorePrefixes;
-use kaspa_hashes::{HASH_SIZE, Hash};
-use kaspa_utils::mem_size::MemSizeEstimator;
+use nidether_consensus_core::tx::{ScriptPublicKey, TransactionOutpoint};
+use nidether_database::prelude::{BatchDbWriter, CachePolicy, CachedDbAccess, DB, DbKey, DirectDbWriter, StoreError, StoreResult};
+use nidether_database::registry::DatabaseStorePrefixes;
+use nidether_hashes::{HASH_SIZE, Hash};
+use nidether_utils::mem_size::MemSizeEstimator;
 use rocksdb::{ReadOptions, WriteBatch};
 use serde::{Deserialize, Serialize};
 use std::ops::RangeInclusive;
@@ -478,8 +478,8 @@ impl UtxoSetByCovenantIdStore for DbUtxoSetByCovenantIdStore {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kaspa_consensus_core::HashMapCustomHasher;
-    use kaspa_database::{create_temp_db, prelude::ConnBuilder};
+    use nidether_consensus_core::HashMapCustomHasher;
+    use nidether_database::{create_temp_db, prelude::ConnBuilder};
 
     fn create_outpoint(word: u64, index: u32) -> TransactionOutpoint {
         TransactionOutpoint::new(Hash::from_u64_word(word), index)

@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-notify"
-description = "Kaspa notification subsystem"
+name = "nidether-notify"
+description = "Nidether notification subsystem"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -18,13 +18,13 @@ futures-util.workspace = true
 futures.workspace = true
 indexmap.workspace = true
 itertools.workspace = true
-kaspa-addresses.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-core.workspace = true
-kaspa-hashes.workspace = true
-kaspa-txscript-errors = { workspace = true, features = ["std"] }
-kaspa-txscript.workspace = true
-kaspa-utils = { workspace = true, features = ["triggers"] }
+nidether-addresses.workspace = true
+nidether-consensus-core.workspace = true
+nidether-core.workspace = true
+nidether-hashes.workspace = true
+nidether-txscript-errors = { workspace = true, features = ["std"] }
+nidether-txscript.workspace = true
+nidether-utils = { workspace = true, features = ["triggers"] }
 log.workspace = true
 parking_lot.workspace = true
 paste.workspace = true
@@ -38,8 +38,8 @@ workflow-serializer.workspace = true
 
 [dev-dependencies]
 criterion.workspace = true
-kaspa-alloc.workspace = true
-kaspa-math = { workspace = true, features = ["std"] }
+nidether-alloc.workspace = true
+nidether-math = { workspace = true, features = ["std"] }
 tokio = { workspace = true, features = ["rt", "macros"] }
 workflow-perf-monitor.workspace = true
 

@@ -2,11 +2,11 @@
 
 use std::collections::HashMap;
 
-use kaspa_database::prelude::{BatchDbWriter, DB, StoreError, StoreResult};
-use kaspa_hashes::{Hash, SeqCommitActiveNode};
-use kaspa_smt::store::{BranchKey, CollapsedLeaf, Node};
-use kaspa_smt::streaming::{ChildInfo, MergeSink};
-use kaspa_smt::{DEPTH, SmtHasher, bit_at, hash_node};
+use nidether_database::prelude::{BatchDbWriter, DB, StoreError, StoreResult};
+use nidether_hashes::{Hash, SeqCommitActiveNode};
+use nidether_smt::store::{BranchKey, CollapsedLeaf, Node};
+use nidether_smt::streaming::{ChildInfo, MergeSink};
+use nidether_smt::{DEPTH, SmtHasher, bit_at, hash_node};
 use rocksdb::WriteBatch;
 
 use crate::BlockHash;

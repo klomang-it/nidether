@@ -1,6 +1,6 @@
 use async_trait::async_trait;
-use kaspa_addresses::{Address, AddressError};
-use kaspa_consensus_core::{
+use nidether_addresses::{Address, AddressError};
+use nidether_consensus_core::{
     ChainPath,
     acceptance_data::{AcceptanceData, MergesetBlockAcceptanceData},
     block::Block,
@@ -14,13 +14,13 @@ use kaspa_consensus_core::{
         TransactionQueryResult, TransactionType, UtxoEntry,
     },
 };
-use kaspa_consensus_notify::notification::{self as consensus_notify, Notification as ConsensusNotification};
-use kaspa_consensusmanager::{ConsensusManager, ConsensusProxy};
-use kaspa_hashes::Hash;
-use kaspa_math::Uint256;
-use kaspa_mining::model::{TransactionIdSet, owner_txs::OwnerTransactions};
-use kaspa_notify::converter::Converter;
-use kaspa_rpc_core::{
+use nidether_consensus_notify::notification::{self as consensus_notify, Notification as ConsensusNotification};
+use nidether_consensusmanager::{ConsensusManager, ConsensusProxy};
+use nidether_hashes::Hash;
+use nidether_math::Uint256;
+use nidether_mining::model::{TransactionIdSet, owner_txs::OwnerTransactions};
+use nidether_notify::converter::Converter;
+use nidether_rpc_core::{
     BlockAddedNotification, Notification, RpcAcceptanceDataVerbosity, RpcAcceptedTransactionIds, RpcBlock, RpcBlockVerboseData,
     RpcChainBlockAcceptedTransactions, RpcError, RpcHash, RpcHeaderVerbosity, RpcMempoolEntry, RpcMempoolEntryByAddress,
     RpcMergesetBlockAcceptanceDataVerbosity, RpcOptionalHeader, RpcOptionalTransaction, RpcOptionalTransactionInput,
@@ -31,7 +31,7 @@ use kaspa_rpc_core::{
     RpcTransactionVerboseData, RpcTransactionVerboseDataVerbosity, RpcTransactionVerbosity, RpcUtxoEntryVerboseDataVerbosity,
     RpcUtxoEntryVerbosity,
 };
-use kaspa_txscript::{extract_script_pub_key_address, script_class::ScriptClass};
+use nidether_txscript::{extract_script_pub_key_address, script_class::ScriptClass};
 use std::{collections::HashMap, fmt::Debug, sync::Arc};
 /// Conversion of consensus_core to rpc_core structures
 pub struct ConsensusConverter {
@@ -57,7 +57,7 @@ impl ConsensusConverter {
 
     /// Converts a consensus [`Block`] into an [`RpcBlock`], optionally including transaction verbose data.
     ///
-    /// _GO-KASPAD: PopulateBlockWithVerboseData_
+    /// _GO-NIDETHERD: PopulateBlockWithVerboseData_
     pub async fn get_block(
         &self,
         consensus: &ConsensusProxy,
@@ -128,7 +128,7 @@ impl ConsensusConverter {
 
     /// Converts a consensus [`Transaction`] into an [`RpcTransaction`], optionally including verbose data.
     ///
-    /// _GO-KASPAD: PopulateTransactionWithVerboseData
+    /// _GO-NIDETHERD: PopulateTransactionWithVerboseData
     pub fn get_transaction(
         &self,
         consensus: &ConsensusProxy,

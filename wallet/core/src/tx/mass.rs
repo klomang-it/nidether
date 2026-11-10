@@ -4,28 +4,28 @@
 
 use crate::error::Error;
 use crate::result::Result;
-use kaspa_consensus_client as kcc;
-use kaspa_consensus_client::UtxoEntryReference;
-use kaspa_consensus_core::mass::{
+use nidether_consensus_client as kcc;
+use nidether_consensus_client::UtxoEntryReference;
+use nidether_consensus_core::mass::{
     ContextualMasses, Mass, MassCalculator as ConsensusMassCalculator, MassCofactors, NonContextualMasses,
     calc_storage_mass as consensus_calc_storage_mass,
 };
-pub use kaspa_consensus_core::mass::{
+pub use nidether_consensus_core::mass::{
     transaction_estimated_serialized_size as transaction_serialized_byte_size,
     transaction_input_estimated_serialized_size as transaction_input_serialized_byte_size,
     transaction_output_estimated_serialized_size as transaction_output_serialized_byte_size,
 };
-use kaspa_consensus_core::tx::{ComputeCommit, SCRIPT_VECTOR_SIZE, Transaction, TransactionInput, TransactionOutput};
-use kaspa_consensus_core::{config::params::Params, constants::*, subnets::SUBNETWORK_ID_SIZE};
-use kaspa_hashes::HASH_SIZE;
+use nidether_consensus_core::tx::{ComputeCommit, SCRIPT_VECTOR_SIZE, Transaction, TransactionInput, TransactionOutput};
+use nidether_consensus_core::{config::params::Params, constants::*, subnets::SUBNETWORK_ID_SIZE};
+use nidether_hashes::HASH_SIZE;
 
 // pub const ECDSA_SIGNATURE_SIZE: u64 = 64;
 // pub const SCHNORR_SIGNATURE_SIZE: u64 = 64;
 pub const SIGNATURE_SIZE: u64 = 1 + 64 + 1; //1 byte for OP_DATA_65 + 64 (length of signature) + 1 byte for sig hash type
 
 /// MINIMUM_RELAY_TRANSACTION_FEE specifies the minimum transaction fee for a transaction to be accepted to
-/// the mempool and relayed. It is specified in sompi per 1kg (or 1000 grams) of transaction mass.
-/// The default is 100 sompi per gram.
+/// the mempool and relayed. It is specified in senther per 1kg (or 1000 grams) of transaction mass.
+/// The default is 100 senther per gram.
 pub(crate) const MINIMUM_RELAY_TRANSACTION_FEE_PER_KG: u64 = 100_000;
 const MINIMUM_RELAY_TRANSACTION_FEE_PER_GRAM: u64 = MINIMUM_RELAY_TRANSACTION_FEE_PER_KG / 1000;
 
@@ -44,7 +44,7 @@ pub fn calc_minimum_required_transaction_relay_fee(mass: u64) -> u64 {
 
     // Set the minimum fee to the maximum possible value if the calculated
     // fee is not in the valid range for monetary amounts.
-    minimum_fee = minimum_fee.min(MAX_SOMPI);
+    minimum_fee = minimum_fee.min(MAX_SENTHER);
 
     minimum_fee
 }

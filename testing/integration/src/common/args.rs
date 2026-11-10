@@ -1,7 +1,7 @@
 use crate::tasks::daemon::DaemonArgs;
 #[cfg(feature = "devnet-prealloc")]
-use kaspa_addresses::Address;
-use kaspad_lib::args::Args;
+use nidether_addresses::Address;
+use nidetherd_lib::args::Args;
 
 pub struct ArgsBuilder {
     args: Args,
@@ -15,7 +15,7 @@ impl ArgsBuilder {
             disable_upnp: true, // UPnP registration might take some time and is not needed for this test
             enable_unsynced_mining: true,
             num_prealloc_utxos: Some(num_prealloc_utxos),
-            prealloc_amount: prealloc_amount * kaspa_consensus_core::constants::SOMPI_PER_KASPA,
+            prealloc_amount: prealloc_amount * nidether_consensus_core::constants::SENTHER_PER_NIDETHER,
             block_template_cache_lifetime: Some(0),
             rpc_max_clients: 2500,
             unsafe_rpc: true,

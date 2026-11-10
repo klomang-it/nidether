@@ -13,11 +13,11 @@ use itertools::{
     Either::{Left, Right},
     Itertools,
 };
-use kaspa_consensus_core::config::Config;
-use kaspa_core::{debug, info, task::tick::TickService, time::unix_now, warn};
-use kaspa_database::prelude::{CachePolicy, DB, StoreResultExt};
-use kaspa_utils::networking::IpAddress;
 use local_ip_address::list_afinet_netifas;
+use nidether_consensus_core::config::Config;
+use nidether_core::{debug, info, task::tick::TickService, time::unix_now, warn};
+use nidether_database::prelude::{CachePolicy, DB, StoreResultExt};
+use nidether_utils::networking::IpAddress;
 use parking_lot::Mutex;
 use stores::banned_address_store::{BannedAddressesStore, BannedAddressesStoreReader, ConnectionBanTimestamp, DbBannedAddressesStore};
 use thiserror::Error;
@@ -347,8 +347,8 @@ mod address_store_with_cache {
     };
 
     use itertools::Itertools;
-    use kaspa_database::prelude::{CachePolicy, DB};
-    use kaspa_utils::networking::PrefixBucket;
+    use nidether_database::prelude::{CachePolicy, DB};
+    use nidether_utils::networking::PrefixBucket;
     use rand::{
         distributions::{WeightedError, WeightedIndex},
         prelude::Distribution,
@@ -537,11 +537,11 @@ mod address_store_with_cache {
 
         use super::*;
         use address_manager::AddressManager;
-        use kaspa_consensus_core::config::{Config, params::SIMNET_PARAMS};
-        use kaspa_core::task::tick::TickService;
-        use kaspa_database::create_temp_db;
-        use kaspa_database::prelude::ConnBuilder;
-        use kaspa_utils::networking::IpAddress;
+        use nidether_consensus_core::config::{Config, params::SIMNET_PARAMS};
+        use nidether_core::task::tick::TickService;
+        use nidether_database::create_temp_db;
+        use nidether_database::prelude::ConnBuilder;
+        use nidether_utils::networking::IpAddress;
         use rv::{dist::Uniform, misc::ks_test as one_way_ks_test, traits::Cdf};
         use std::net::{IpAddr, Ipv6Addr};
 
@@ -563,7 +563,7 @@ mod address_store_with_cache {
         #[test]
         #[ignore]
         fn test_network_distribution_weighting() {
-            kaspa_core::log::try_init_logger("info");
+            nidether_core::log::try_init_logger("info");
 
             // Variables to initialize ip generation with.
             let largest_bucket: u16 = 2048;
@@ -639,7 +639,7 @@ mod address_store_with_cache {
             let significance = 0.10;
 
             // Display and assert the result
-            kaspa_core::info!(
+            nidether_core::info!(
                 "Kolmogorov–Smirnov test result for weighted network distribution uniformity: p = {0:.4} (p < {1})",
                 adjusted_p,
                 significance

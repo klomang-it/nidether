@@ -28,12 +28,12 @@ use core::{
     ops::Range,
     str::{self},
 };
-use kaspa_hashes::Hash;
-use kaspa_hashes::ZERO_HASH;
-use kaspa_utils::hex::ToHex;
+use nidether_hashes::Hash;
+use nidether_hashes::ZERO_HASH;
+use nidether_utils::hex::ToHex;
 #[cfg(feature = "mem_size")]
-use kaspa_utils::mem_size::MemSizeEstimator;
-use kaspa_utils::serde_bytes_fixed_ref;
+use nidether_utils::mem_size::MemSizeEstimator;
+use nidether_utils::serde_bytes_fixed_ref;
 #[cfg(feature = "wasm32-sdk")]
 pub use script_public_key::ScriptPublicKeyT;
 pub use script_public_key::{SCRIPT_VECTOR_SIZE, ScriptPublicKey, ScriptPublicKeyVersion, ScriptPublicKeys, ScriptVec, scriptvec};
@@ -41,12 +41,12 @@ use serde::{Deserialize, Serialize};
 
 /// COINBASE_TRANSACTION_INDEX is the index of the coinbase transaction in every block
 pub const COINBASE_TRANSACTION_INDEX: usize = 0;
-/// A 32-byte Kaspa transaction identifier.
-pub type TransactionId = kaspa_hashes::Hash;
+/// A 32-byte Nidether transaction identifier.
+pub type TransactionId = nidether_hashes::Hash;
 
 pub type TransactionIndexType = u32;
 
-/// Represents a Kaspa transaction outpoint
+/// Represents a Nidether transaction outpoint
 #[derive(Eq, Default, Hash, PartialEq, Debug, Copy, Clone, Serialize, Deserialize, BorshSerialize, BorshDeserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TransactionOutpoint {
@@ -57,7 +57,7 @@ pub struct TransactionOutpoint {
 
 impl TransactionOutpoint {
     pub const EMPTY: Self = Self { transaction_id: ZERO_HASH, index: 0 };
-    pub const MAX: Self = Self { transaction_id: kaspa_hashes::MAX_HASH, index: u32::MAX };
+    pub const MAX: Self = Self { transaction_id: nidether_hashes::MAX_HASH, index: u32::MAX };
     pub fn new(transaction_id: TransactionId, index: u32) -> Self {
         Self { transaction_id, index }
     }
@@ -128,7 +128,7 @@ impl From<ComputeCommit> for ScriptUnits {
     }
 }
 
-/// Represents a Kaspa transaction input
+/// Represents a Nidether transaction input
 #[derive(Clone, PartialEq, Eq, BorshSerialize, BorshDeserialize)]
 pub struct TransactionInput {
     pub previous_outpoint: TransactionOutpoint,
@@ -173,7 +173,7 @@ impl core::fmt::Debug for TransactionInput {
     }
 }
 
-/// Represents a Kaspad transaction output
+/// Represents a Nidetherd transaction output
 #[derive(Debug, Clone, PartialEq, Eq, BorshSerialize, BorshDeserialize)]
 pub struct TransactionOutput {
     pub value: u64,
@@ -304,7 +304,7 @@ impl BorshSerialize for TransactionMass {
     }
 }
 
-/// Represents a Kaspa transaction
+/// Represents a Nidether transaction
 #[derive(Debug, Clone, PartialEq, Eq, Default, BorshSerialize, BorshDeserialize)]
 pub struct Transaction {
     pub version: u16,

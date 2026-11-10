@@ -8,14 +8,14 @@ use crate::{
     },
     processes::ghostdag::ordering::SortableBlock,
 };
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashSet, BlueWorkType, HashMapCustomHasher,
     blockhash::{BlockHashExtensions, ORIGIN},
     config::genesis::GenesisBlock,
     errors::difficulty::DifficultyResult,
 };
-use kaspa_hashes::Hash;
-use kaspa_math::Uint256;
+use nidether_hashes::Hash;
+use nidether_math::Uint256;
 use once_cell::unsync::Lazy;
 use std::{
     cmp::Reverse,

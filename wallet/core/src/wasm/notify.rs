@@ -1,6 +1,6 @@
 #![allow(non_snake_case)]
 use cfg_if::cfg_if;
-use kaspa_wallet_macros::declare_typescript_wasm_interface as declare;
+use nidether_wallet_macros::declare_typescript_wasm_interface as declare;
 use wasm_bindgen::prelude::*;
 
 cfg_if! {
@@ -33,7 +33,7 @@ cfg_if! {
 
         /**
          * {@link UtxoProcessor} notification event data map.
-         * 
+         *
          * @category Wallet API
          */
         export type UtxoProcessorEventMap = {
@@ -56,7 +56,7 @@ cfg_if! {
         }
 
         /**
-         * 
+         *
          * @category Wallet API
          */
 
@@ -66,15 +66,15 @@ cfg_if! {
             data: UtxoProcessorEventMap[K]
           }
         }[T];
-        
+
         /**
          * {@link UtxoProcessor} notification callback type.
-         * 
+         *
          * This type declares the callback function that is called when notification is emitted
          * from the UtxoProcessor or UtxoContext subsystems.
-         * 
+         *
          * @see {@link UtxoProcessor}, {@link UtxoContext},
-         * 
+         *
          * @category Wallet SDK
          */
 
@@ -170,7 +170,7 @@ cfg_if! {
             "error": IErrorEvent,
             "fee-rate": IFeeRateEvent,
         }
-        
+
         /**
          * {@link Wallet} notification event interface.
          * @category Wallet API
@@ -185,12 +185,12 @@ cfg_if! {
 
         /**
          * Wallet notification callback type.
-         * 
+         *
          * This type declares the callback function that is called when notification is emitted
          * from the Wallet (and the underlying UtxoProcessor or UtxoContext subsystems).
-         * 
+         *
          * @see {@link Wallet}
-         * 
+         *
          * @category Wallet API
          */
         export type WalletNotificationCallback<E extends keyof WalletEventMap = keyof WalletEventMap> = (event: IWalletEvent<E>) => void;
@@ -213,7 +213,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when it negotiates a successful RPC connection.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IConnectEvent {
@@ -228,7 +228,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when it disconnects from RPC.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IDisconnectEvent {
@@ -243,7 +243,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when it detects that connected node does not have UTXO index enabled.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IUtxoIndexNotEnabledEvent {
@@ -257,16 +257,16 @@ declare! {
     r#"
 
     /**
-     * 
+     *
      * @category Wallet Events
      */
     export interface ISyncState {
         event : string;
         data? : ISyncProofEvent | ISyncHeadersEvent | ISyncBlocksEvent | ISyncUtxoSyncEvent | ISyncTrustSyncEvent | ISyncSmtSyncEvent;
     }
-    
+
     /**
-     * 
+     *
      * @category Wallet Events
      */
     export interface ISyncStateEvent {
@@ -281,7 +281,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when it opens and contains an optional anti-phishing 'hint' set by the user.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IWalletHintEvent {
@@ -296,7 +296,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when the wallet is successfully opened.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IWalletOpenEvent {
@@ -312,7 +312,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when the fee rate changes.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IFeeRateEvent {
@@ -338,7 +338,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when the wallet data storage has been successfully created.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IWalletCreateEvent {
@@ -354,7 +354,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when the wallet is successfully reloaded.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IWalletReloadEvent {
@@ -370,7 +370,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when an error occurs (for example, the wallet has failed to open).
-     * 
+     *
      * @category Wallet Events
      */
     export interface IWalletErrorEvent {
@@ -385,7 +385,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when the wallet has created a private key.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IPrvKeyDataCreateEvent {
@@ -400,7 +400,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when an account has been activated.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IAccountActivationEvent {
@@ -415,7 +415,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when an account has been deactivated.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IAccountDeactivationEvent {
@@ -432,7 +432,7 @@ declare! {
      * Emitted by {@link Wallet} when an account has been selected.
      * This event is used internally in Rust SDK to track currently
      * selected account in the Rust CLI wallet.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IAccountSelectionEvent {
@@ -447,7 +447,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link Wallet} when an account has been created.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IAccountCreateEvent {
@@ -464,7 +464,7 @@ declare! {
      * Emitted by {@link Wallet} when an account data has been updated.
      * This event signifies a chance in the internal account state that
      * includes new address generation.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IAccountUpdateEvent {
@@ -478,9 +478,9 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} after successfully opening an RPC
-     * connection to the Kaspa node. This event contains general information
-     * about the Kaspa node.
-     * 
+     * connection to the Nidether node. This event contains general information
+     * about the Nidether node.
+     *
      * @category Wallet Events
      */
     export interface IServerStatusEvent {
@@ -500,7 +500,7 @@ declare! {
      * If such event is emitted, the application should stop the UtxoProcessor
      * and restart all related subsystem. This event is emitted when the UtxoProcessor
      * encounters a critical condition such as "out of memory".
-     * 
+     *
      * @category Wallet Events
      */
     export interface IUtxoProcErrorEvent {
@@ -514,7 +514,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} on DAA score change.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IDaaScoreChangeEvent {
@@ -529,7 +529,7 @@ declare! {
     /**
      * Emitted by {@link UtxoContext} when detecting a pending transaction.
      * This notification will be followed by the "balance" event.
-     * 
+     *
      * @category Wallet Events
      */
     export type IPendingEvent = TransactionRecord;
@@ -545,7 +545,7 @@ declare! {
      * as a part of the network reorg process. Transactions notified with this event
      * should be considered as invalid and should be removed from the application state.
      * Associated UTXOs will be automatically removed from the UtxoContext state.
-     * 
+     *
      * @category Wallet Events
      */
     export type IReorgEvent = TransactionRecord;
@@ -560,7 +560,7 @@ declare! {
      * Transactions are kept in "stasis" for the half of the coinbase maturity DAA period.
      * A wallet should ignore these transactions until they are re-broadcasted
      * via the "pending" event.
-     * 
+     *
      * @category Wallet Events
      */
     export type IStasisEvent = TransactionRecord;
@@ -573,7 +573,7 @@ declare! {
     /**
      * Emitted by {@link UtxoContext} when transaction is considered to be confirmed.
      * This notification will be followed by the "balance" event.
-     * 
+     *
      * @category Wallet Events
      */
     export type IMaturityEvent = TransactionRecord;
@@ -587,16 +587,16 @@ declare! {
      * Emitted by {@link UtxoContext} when detecting a new transaction during
      * the initialization phase. Discovery transactions indicate that UTXOs
      * have been discovered during the initial UTXO scan.
-     * 
-     * When receiving such notifications, the application should check its 
+     *
+     * When receiving such notifications, the application should check its
      * internal storage to see if the transaction already exists. If it doesn't,
      * it should create a correspond in record and notify the user of a new
      * transaction.
-     * 
+     *
      * This event is emitted when an address has existing UTXO entries that
      * may have been received during previous sessions or while the wallet
      * was offline.
-     * 
+     *
      * @category Wallet Events
      */
     export type IDiscoveryEvent = TransactionRecord;
@@ -611,7 +611,7 @@ declare! {
      * This notification is produced during the UTXO scan, when UtxoContext
      * detects incoming or outgoing transactions or when transactions
      * change their state (e.g. from pending to confirmed).
-     * 
+     *
      * @category Wallet Events
      */
     export interface IBalanceEvent {
@@ -626,7 +626,7 @@ declare! {
     r#"
     /**
      * Emitted when detecting a general error condition.
-     * 
+     *
      * @category Wallet Events
      */
     export interface IErrorEvent {
@@ -642,7 +642,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when node is syncing and processing cryptographic proofs.
-     * 
+     *
      * @category Wallet Events
      */
     export interface ISyncProofEvent {
@@ -656,7 +656,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when node is syncing headers as a part of the IBD (Initial Block Download) process.
-     * 
+     *
      * @category Wallet Events
      */
     export interface ISyncHeadersEvent {
@@ -671,7 +671,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when node is syncing blocks as a part of the IBD (Initial Block Download) process.
-     * 
+     *
      * @category Wallet Events
      */
     export interface ISyncBlocksEvent {
@@ -686,7 +686,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when node is syncing the UTXO set as a part of the IBD (Initial Block Download) process.
-     * 
+     *
      * @category Wallet Events
      */
     export interface ISyncUtxoSyncEvent {
@@ -701,7 +701,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when node is syncing cryptographic trust data as a part of the IBD (Initial Block Download) process.
-     * 
+     *
      * @category Wallet Events
      */
     export interface ISyncTrustSyncEvent {
@@ -716,7 +716,7 @@ declare! {
     r#"
     /**
      * Emitted by {@link UtxoProcessor} when node is importing the pruning point SMT state as a part of the IBD (Initial Block Download) process.
-     * 
+     *
      * @category Wallet Events
      */
     export interface ISyncSmtSyncEvent {

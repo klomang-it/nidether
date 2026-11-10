@@ -16,12 +16,12 @@ use crate::{
 };
 use hashbrown::hash_map::Entry::{Occupied, Vacant};
 use itertools::Itertools;
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashMap, BlockHashSet,
     blockhash::{BlockHashExtensions, BlockHashes, ORIGIN},
 };
-use kaspa_database::prelude::{DirectWriter, StoreError};
-use kaspa_hashes::Hash;
+use nidether_database::prelude::{DirectWriter, StoreError};
+use nidether_hashes::Hash;
 use std::collections::VecDeque;
 use thiserror::Error;
 
@@ -195,7 +195,7 @@ pub fn subtree<S: ReachabilityStoreReader + ?Sized>(reachability: &S, root: Hash
 
 /// Returns the inclusive DAG past of `hash`, i.e., all blocks which are reachable from `hash` via some parent path.
 /// Note that the `past` is built using a BFS traversal so it can be used as reference for testing the reachability
-/// oracle   
+/// oracle
 pub fn inclusive_past<S: RelationsStoreReader + ?Sized>(relations: &S, hash: Hash) -> BlockHashSet {
     let mut queue = VecDeque::<Hash>::from([hash]);
     let mut visited: BlockHashSet = queue.iter().copied().collect();
@@ -270,7 +270,7 @@ pub fn build_chain_closure<V: ReachabilityStoreReader + ?Sized>(reachability: &V
 
 /// Builds full chain and DAG closures for all block pairs (B, C) ∈ G x G and asserts them against
 /// the provided references. The provided references might contain more information (of blocks already
-/// deleted), hence we only verify a subset relation   
+/// deleted), hence we only verify a subset relation
 pub fn validate_closures<S: RelationsStoreReader + ?Sized, V: ReachabilityStoreReader + ?Sized>(
     relations: &S,
     reachability: &V,

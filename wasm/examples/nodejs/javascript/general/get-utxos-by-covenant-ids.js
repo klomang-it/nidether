@@ -52,7 +52,7 @@ if (
       cursor = response.nextCursor;
     } while (cursor);
 
-    console.log(`Complete: ${totalEntries} UTXOs, ${totalAmount} sompi`);
+    console.log(`Complete: ${totalEntries} UTXOs, ${totalAmount} senther`);
   } finally {
     await rpc.disconnect();
   }

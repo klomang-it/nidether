@@ -1,13 +1,13 @@
-use kaspa_consensus_core::{BlockHasher, blockstatus::BlockStatus};
-use kaspa_database::registry::DatabaseStorePrefixes;
+use nidether_consensus_core::{BlockHasher, blockstatus::BlockStatus};
+use nidether_database::registry::DatabaseStorePrefixes;
 use parking_lot::{RwLock, RwLockWriteGuard};
 use rocksdb::WriteBatch;
 use std::sync::Arc;
 
-use kaspa_database::prelude::{BatchDbWriter, CachedDbAccess, DirectDbWriter};
-use kaspa_database::prelude::{CachePolicy, DB};
-use kaspa_database::prelude::{StoreError, StoreResult};
-use kaspa_hashes::Hash;
+use nidether_database::prelude::{BatchDbWriter, CachedDbAccess, DirectDbWriter};
+use nidether_database::prelude::{CachePolicy, DB};
+use nidether_database::prelude::{StoreError, StoreResult};
+use nidether_hashes::Hash;
 
 /// Reader API for `StatusesStore`.
 pub trait StatusesStoreReader {

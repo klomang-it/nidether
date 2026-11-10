@@ -7,38 +7,38 @@ use crate::user_agent_rule::{UserAgentRuleRejectReason, UserAgentRuleSet};
 use crate::{v10, v11};
 use async_trait::async_trait;
 use futures::future::join_all;
-use kaspa_addressmanager::AddressManager;
-use kaspa_connectionmanager::ConnectionManager;
-use kaspa_consensus_core::api::{BlockValidationFuture, BlockValidationFutures};
-use kaspa_consensus_core::block::Block;
-use kaspa_consensus_core::config::Config;
-use kaspa_consensus_core::errors::block::RuleError;
-use kaspa_consensus_core::tx::{Transaction, TransactionId};
-use kaspa_consensus_notify::{
+use nidether_addressmanager::AddressManager;
+use nidether_connectionmanager::ConnectionManager;
+use nidether_consensus_core::api::{BlockValidationFuture, BlockValidationFutures};
+use nidether_consensus_core::block::Block;
+use nidether_consensus_core::config::Config;
+use nidether_consensus_core::errors::block::RuleError;
+use nidether_consensus_core::tx::{Transaction, TransactionId};
+use nidether_consensus_notify::{
     notification::{Notification, PruningPointUtxoSetOverrideNotification},
     root::ConsensusNotificationRoot,
 };
-use kaspa_consensusmanager::{BlockProcessingBatch, ConsensusInstance, ConsensusManager, ConsensusProxy, ConsensusSessionOwned};
-use kaspa_core::{
+use nidether_consensusmanager::{BlockProcessingBatch, ConsensusInstance, ConsensusManager, ConsensusProxy, ConsensusSessionOwned};
+use nidether_core::{
     debug, info,
-    kaspad_env::{name, version},
+    nidetherd_env::{name, version},
     task::tick::TickService,
 };
-use kaspa_core::{time::unix_now, warn};
-use kaspa_hashes::Hash;
-use kaspa_mining::mempool::tx::{Orphan, Priority};
-use kaspa_mining::{manager::MiningManagerProxy, mempool::tx::RbfPolicy};
-use kaspa_notify::notifier::Notify;
-use kaspa_p2p_lib::{
-    ConnectionInitializer, Hub, KaspadHandshake, PeerKey, PeerProperties, Router,
+use nidether_core::{time::unix_now, warn};
+use nidether_hashes::Hash;
+use nidether_mining::mempool::tx::{Orphan, Priority};
+use nidether_mining::{manager::MiningManagerProxy, mempool::tx::RbfPolicy};
+use nidether_notify::notifier::Notify;
+use nidether_p2p_lib::{
+    ConnectionInitializer, Hub, NidetherdHandshake, PeerKey, PeerProperties, Router,
     common::ProtocolError,
     convert::model::version::Version,
     make_message,
-    pb::{InvRelayBlockMessage, kaspad_message::Payload},
+    pb::{InvRelayBlockMessage, nidetherd_message::Payload},
 };
-use kaspa_p2p_mining::rule_engine::MiningRuleEngine;
-use kaspa_utils::iter::IterExtensions;
-use kaspa_utils::networking::PeerId;
+use nidether_p2p_mining::rule_engine::MiningRuleEngine;
+use nidether_utils::iter::IterExtensions;
+use nidether_utils::networking::PeerId;
 use parking_lot::{Mutex, RwLock};
 use std::collections::HashMap;
 use std::time::Instant;
@@ -570,7 +570,7 @@ impl FlowContext {
     /// Updates the mempool after a new block arrival, relays newly unorphaned transactions
     /// and possibly rebroadcast manually added transactions when not in IBD.
     ///
-    /// _GO-KASPAD: OnNewBlock + broadcastTransactionsAfterBlockAdded_
+    /// _GO-NIDETHERD: OnNewBlock + broadcastTransactionsAfterBlockAdded_
     pub async fn on_new_block(
         &self,
         consensus: &ConsensusProxy,
@@ -759,7 +759,7 @@ impl ConnectionInitializer for FlowContext {
         }
 
         // Build the handshake object and subscribe to handshake messages
-        let mut handshake = KaspadHandshake::new(&router);
+        let mut handshake = NidetherdHandshake::new(&router);
 
         // We start the router receive loop only after we registered to handshake routes
         router.start();

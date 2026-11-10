@@ -1,5 +1,5 @@
 [package]
-name = "kaspa-smt-store"
+name = "nidether-smt-store"
 description = "SMT versioned store — persistent fork-aware DB layer"
 rust-version.workspace = true
 version.workspace = true
@@ -10,13 +10,13 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-kaspa-consensus-core.workspace = true
-kaspa-core.workspace = true
-kaspa-database.workspace = true
-kaspa-hashes = { workspace = true, features = ["zerocopy"] }
-kaspa-seq-commit.workspace = true
-kaspa-smt.workspace = true
-kaspa-utils.workspace = true
+nidether-consensus-core.workspace = true
+nidether-core.workspace = true
+nidether-database.workspace = true
+nidether-hashes = { workspace = true, features = ["zerocopy"] }
+nidether-seq-commit.workspace = true
+nidether-smt.workspace = true
+nidether-utils.workspace = true
 log = { workspace = true, features = ["kv_std"] }
 parking_lot.workspace = true
 rayon.workspace = true
@@ -25,10 +25,10 @@ self_cell.workspace = true
 zerocopy = { workspace = true }
 
 [dev-dependencies]
-kaspa-database.workspace = true
-kaspa-hashes = { workspace = true, features = ["zerocopy"] }
-kaspa-seq-commit.workspace = true
-kaspa-smt = { workspace = true, features = ["test-utils"] }
+nidether-database.workspace = true
+nidether-hashes = { workspace = true, features = ["zerocopy"] }
+nidether-seq-commit.workspace = true
+nidether-smt = { workspace = true, features = ["test-utils"] }
 rand.workspace = true
 
 [features]

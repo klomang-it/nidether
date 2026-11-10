@@ -3,8 +3,8 @@
 //!
 
 use crate::imports::*;
-use kaspa_consensus_client::{CovenantBinding as ClientCovenantBinding, TransactionOutput, TransactionOutputInner};
-use kaspa_txscript::pay_to_address_script;
+use nidether_consensus_client::{CovenantBinding as ClientCovenantBinding, TransactionOutput, TransactionOutputInner};
+use nidether_txscript::pay_to_address_script;
 
 #[wasm_bindgen(typescript_custom_section)]
 const TS_PAYMENT_OUTPUTS: &'static str = r#"
@@ -22,7 +22,7 @@ export interface IPaymentOutput {
      */
     address: Address | string;
     /**
-     * Output amount in SOMPI.
+     * Output amount in SENTHER.
      */
     amount: bigint;
     /**
@@ -89,7 +89,7 @@ impl TryCastFromJs for PaymentOutput {
                 let amount = object.get_u64("amount")?;
                 let covenant = object
                     .try_get_value("covenant")?
-                    .map(|v| v.try_into_owned().map_err(|err| kaspa_consensus_client::error::Error::convert("covenant", err)))
+                    .map(|v| v.try_into_owned().map_err(|err| nidether_consensus_client::error::Error::convert("covenant", err)))
                     .transpose()?;
                 Ok(Self { address, amount, covenant })
             } else {
@@ -227,7 +227,7 @@ impl From<&[(&Address, u64)]> for PaymentOutputs {
 #[cfg(all(test, target_arch = "wasm32"))]
 mod tests {
     use super::*;
-    use kaspa_hashes::Hash;
+    use nidether_hashes::Hash;
     use wasm_bindgen_test::wasm_bindgen_test;
 
     #[wasm_bindgen_test]

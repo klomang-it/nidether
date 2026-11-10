@@ -1,5 +1,5 @@
-use kaspa_consensus_core::blockhash::{BlockHashExtensions, ORIGIN};
-use kaspa_hashes::Hash;
+use nidether_consensus_core::blockhash::{BlockHashExtensions, ORIGIN};
+use nidether_hashes::Hash;
 use std::sync::Arc;
 
 use crate::model::{
@@ -105,7 +105,7 @@ impl<S: DepthStoreReader, U: ReachabilityStoreReader, V: GhostdagStoreReader, T:
     }
 
     /// Returns the set of blues which are eligible for "kosherizing" merge bound violating blocks.
-    /// By prunality rules, these blocks must have `merge_depth_root` on their selected chain.  
+    /// By prunality rules, these blocks must have `merge_depth_root` on their selected chain.
     pub fn kosherizing_blues<'a>(
         &'a self,
         ghostdag_data: &'a GhostdagData,

@@ -2,7 +2,7 @@
 
 ## Policy
 
-The workspace enables Clippy's `arithmetic_side_effects` lint to make potentially overflowing arithmetic explicit. This policy covers production full-node code and RK Stratum, except for consensus and UTXO-index code. Test code (including `#[cfg(test)]` modules and test-only targets), benchmarks, examples, fuzz targets, and other non-production tooling are excluded. For the purposes of this policy, the `kaspa-database`, `kaspa-utils`, and `kaspa-perf-monitor` crates are technically part of consensus and are included in the consensus exemption. Arithmetic overflow in consensus or UTXO-index code is expected to panic rather than continue execution with a potentially invalid consensus result or corrupted UTXO-index state.
+The workspace enables Clippy's `arithmetic_side_effects` lint to make potentially overflowing arithmetic explicit. This policy covers production full-node code and RK Stratum, except for consensus and UTXO-index code. Test code (including `#[cfg(test)]` modules and test-only targets), benchmarks, examples, fuzz targets, and other non-production tooling are excluded. For the purposes of this policy, the `nidether-database`, `nidether-utils`, and `nidether-perf-monitor` crates are technically part of consensus and are included in the consensus exemption. Arithmetic overflow in consensus or UTXO-index code is expected to panic rather than continue execution with a potentially invalid consensus result or corrupted UTXO-index state.
 
 When the lint reports an operation, first determine whether it exposes an error in the code. Depending on the operation's domain semantics, choose one of the following resolutions:
 

@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use kaspa_database::{
+use nidether_database::{
     prelude::{CachedDbItem, DB, DirectDbWriter, StoreResult},
     registry::DatabaseStorePrefixes,
 };

@@ -48,16 +48,16 @@ function maintainWorkerOrder(existingWorkers, newWorkers) {
   const order = [...existingWorkers];
   const seen = new Set(existingWorkers);
   const workerMap = new Map();
-  
+
   // Create a map of worker key -> worker object
   for (const w of newWorkers) {
     const key = getWorkerKey(w);
     workerMap.set(key, w);
   }
-  
+
   // Remove workers that no longer exist
   const filteredOrder = order.filter(key => workerMap.has(key));
-  
+
   // Add new workers at the end
   for (const w of newWorkers) {
     const key = getWorkerKey(w);
@@ -66,7 +66,7 @@ function maintainWorkerOrder(existingWorkers, newWorkers) {
       seen.add(key);
     }
   }
-  
+
   // Return sorted workers array based on the maintained order
   const sorted = [];
   for (const key of filteredOrder) {
@@ -75,10 +75,10 @@ function maintainWorkerOrder(existingWorkers, newWorkers) {
       sorted.push(worker);
     }
   }
-  
+
   // Update stored order
   writeWorkerOrder(filteredOrder);
-  
+
   return sorted;
 }
 
@@ -135,12 +135,12 @@ function formatUnixSeconds(ts) {
 function formatUptime(seconds) {
   const s = Number(seconds);
   if (!Number.isFinite(s) || s < 0) return '-';
-  
+
   const days = Math.floor(s / 86400);
   const hours = Math.floor((s % 86400) / 3600);
   const minutes = Math.floor((s % 3600) / 60);
   const secs = Math.floor(s % 60);
-  
+
   if (days > 0) {
     return `${days}d ${hours}h ${minutes}m`;
   } else if (hours > 0) {
@@ -155,10 +155,10 @@ function formatUptime(seconds) {
 function formatRelativeTime(timestamp) {
   const ts = Number(timestamp);
   if (!Number.isFinite(ts) || ts <= 0) return '-';
-  
+
   const now = Math.floor(Date.now() / 1000);
   const diff = now - ts;
-  
+
   if (diff < 60) {
     return `${diff}s ago`;
   } else if (diff < 3600) {
@@ -204,8 +204,8 @@ function formatServerTime(date, isMobile = false) {
   try {
     if (isMobile) {
       // Compact format for mobile: "Jan 15, 3:45 PM"
-      const options = { 
-        month: 'short', 
+      const options = {
+        month: 'short',
         day: 'numeric',
         hour: 'numeric',
         minute: '2-digit',
@@ -214,10 +214,10 @@ function formatServerTime(date, isMobile = false) {
       return date.toLocaleString('en-US', options);
     } else {
       // Full format for desktop: "Mon, Jan 15, 2024 3:45:30 PM"
-      const options = { 
-        weekday: 'short', 
-        year: 'numeric', 
-        month: 'short', 
+      const options = {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
         day: 'numeric',
         hour: 'numeric',
         minute: '2-digit',
@@ -419,7 +419,7 @@ function openRowDetailModal(title, rows) {
   body.innerHTML = (rows || []).map(({ label, value, copyValue }) => {
     const v = value == null || value === '' ? '-' : String(value);
     const copy = copyValue != null && String(copyValue) !== ''
-      ? `<button type="button" class="bg-surface-2 border border-card px-3 py-2 rounded-lg text-sm font-medium text-white hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(copyValue)}">Copy</button>`
+      ? `<button type="button" class="bg-surface-2 border border-card px-3 py-2 rounded-lg text-sm font-medium text-white hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(copyValue)}">Copy</button>`
       : '';
     return `
       <div class="bg-surface-2 border border-card rounded-xl px-4 py-3">
@@ -667,7 +667,7 @@ function renderWalletSummary(stats, filter) {
         <div class="text-sm text-white break-all">${escapeHtmlAttr(f)}</div>
       </div>
       <div class="shrink-0">
-        <button type="button" class="bg-surface-1 border border-card px-3 py-1.5 rounded-lg text-xs font-medium text-white hover:border-kaspa-primary" data-copy-text="${escapeHtmlAttr(f)}">Copy</button>
+        <button type="button" class="bg-surface-1 border border-card px-3 py-1.5 rounded-lg text-xs font-medium text-white hover:border-nidether-primary" data-copy-text="${escapeHtmlAttr(f)}">Copy</button>
       </div>
     </div>
     <div class="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
@@ -797,14 +797,14 @@ async function refresh() {
     loader.style.display = 'none';
     setDot('online', 'Online');
 
-    document.getElementById('kaspadVersion').textContent = status.kaspad_version ?? '-';
+    document.getElementById('nidetherdVersion').textContent = status.nidetherd_version ?? '-';
     document.getElementById('instances').textContent = status.instances;
     setLastUpdated(Date.now(), false);
 
     document.getElementById('totalBlocks').textContent = mergedStats.totalBlocks;
     document.getElementById('totalShares').textContent = mergedStats.totalShares;
     document.getElementById('activeWorkers').textContent = mergedStats.activeWorkers;
-    
+
     // Calculate and display total worker hashrate
     const totalWorkerHashrateHs = (mergedStats.workers || []).reduce((sum, w) => sum + ((w.hashrate || 0) * 1e9), 0);
     const totalWorkerHashrateEl = document.getElementById('totalWorkerHashrate');
@@ -813,9 +813,9 @@ async function refresh() {
     } else if (totalWorkerHashrateEl) {
       totalWorkerHashrateEl.textContent = '';
     }
-    
+
     document.getElementById('networkHashrate').textContent = formatHashrateHs(mergedStats.networkHashrate);
-    
+
     // Display bridge uptime
     if (mergedStats.bridgeUptime != null) {
       setText('bridgeUptime', formatUptime(mergedStats.bridgeUptime));
@@ -865,14 +865,14 @@ async function refresh() {
         <td class="py-1.5 pr-3">
           <div class="flex items-center gap-2 min-w-0">
             <span class="min-w-0 truncate" title="${escapeHtmlAttr(b.wallet || '')}">${escapeHtmlAttr(b.wallet || '-')}</span>
-            ${b.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(b.wallet)}">Copy</button>` : ''}
+            ${b.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(b.wallet)}">Copy</button>` : ''}
           </div>
         </td>
         <td class="py-1.5 pr-3 font-mono" title="${escapeHtmlAttr(nonceInfo.title)}">${nonceInfo.display || '-'}</td>
         <td class="py-1.5 pr-3">
           <div class="flex items-center gap-2 min-w-0">
             <span class="font-mono min-w-0 truncate" title="${hashFull}">${hashShort}</span>
-            ${hashFull ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(hashFull)}">Copy</button>` : ''}
+            ${hashFull ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(hashFull)}">Copy</button>` : ''}
           </div>
         </td>
       `;
@@ -929,7 +929,7 @@ async function refresh() {
         <td class="py-1.5 pr-3">
           <div class="flex items-center gap-2 min-w-0">
             <span class="min-w-0 truncate" title="${escapeHtmlAttr(wallet)}">${escapeHtmlAttr(wallet || '-')}</span>
-            ${wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(wallet)}">Copy</button>` : ''}
+            ${wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(wallet)}">Copy</button>` : ''}
           </div>
         </td>
         <td class="py-1.5 pr-3">${formatHashrateHs(hashrateHs)}</td>
@@ -956,7 +956,7 @@ async function refresh() {
         <td class="py-1.5 pr-3">
           <div class="flex items-center gap-2 min-w-0">
             <span class="min-w-0 truncate" title="${escapeHtmlAttr(w.wallet || '')}">${escapeHtmlAttr(w.wallet || '-')}</span>
-            ${w.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${String(w.wallet).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')}">Copy</button>` : ''}
+            ${w.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${String(w.wallet).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')}">Copy</button>` : ''}
           </div>
         </td>
         <td class="py-1.5 pr-3">${formatHashrateHs((w.hashrate || 0) * 1e9)}</td>
@@ -982,10 +982,10 @@ async function refresh() {
     setDot('offline', 'Offline');
     const cached = readCachedSnapshot();
     if (cached) {
-      document.getElementById('kaspadVersion').textContent = cached.status.kaspad_version ?? '-';
+      document.getElementById('nidetherdVersion').textContent = cached.status.nidetherd_version ?? '-';
       document.getElementById('instances').textContent = cached.status.instances ?? '-';
       setLastUpdated(cached.updatedMs, true);
-      
+
       // Display bridge uptime from cached stats
       if (cached.stats.bridgeUptime != null) {
         setText('bridgeUptime', formatUptime(cached.stats.bridgeUptime));
@@ -1040,14 +1040,14 @@ async function refresh() {
         <td class="py-1.5 pr-3">
           <div class="flex items-center gap-2 min-w-0">
               <span class="min-w-0 truncate" title="${escapeHtmlAttr(b.wallet || '')}">${escapeHtmlAttr(b.wallet || '-')}</span>
-              ${b.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(b.wallet)}">Copy</button>` : ''}
+              ${b.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(b.wallet)}">Copy</button>` : ''}
           </div>
         </td>
           <td class="py-1.5 pr-3 font-mono" title="${escapeHtmlAttr(nonceInfo.title)}">${nonceInfo.display || '-'}</td>
           <td class="py-1.5 pr-3">
             <div class="flex items-center gap-2 min-w-0">
               <span class="font-mono min-w-0 truncate" title="${hashFull}">${hashShort}</span>
-              ${hashFull ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(hashFull)}">Copy</button>` : ''}
+              ${hashFull ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(hashFull)}">Copy</button>` : ''}
             </div>
           </td>
         `;
@@ -1104,7 +1104,7 @@ async function refresh() {
           <td class="py-1.5 pr-3">
             <div class="flex items-center gap-2 min-w-0">
               <span class="min-w-0 truncate" title="${escapeHtmlAttr(wallet)}">${escapeHtmlAttr(wallet || '-')}</span>
-              ${wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(wallet)}">Copy</button>` : ''}
+              ${wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(wallet)}">Copy</button>` : ''}
             </div>
           </td>
           <td class="py-1.5 pr-3">${formatHashrateHs(hashrateHs)}</td>
@@ -1131,7 +1131,7 @@ async function refresh() {
           <td class="py-1.5 pr-3">
             <div class="flex items-center gap-2 min-w-0">
               <span class="min-w-0 truncate" title="${escapeHtmlAttr(w.wallet || '')}">${escapeHtmlAttr(w.wallet || '-')}</span>
-              ${w.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(w.wallet)}">Copy</button>` : ''}
+              ${w.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(w.wallet)}">Copy</button>` : ''}
             </div>
           </td>
           <td class="py-1.5 pr-3">${formatHashrateHs((w.hashrate || 0) * 1e9)}</td>
@@ -1323,10 +1323,10 @@ document.getElementById('refreshBtn').addEventListener('click', refresh);
 (function initBlocksDayFilter() {
   const select = document.getElementById('blocksDayFilter');
   if (!select) return;
-  
+
   const persisted = getBlocksDayFilterFromStorage();
   setBlocksDayFilter(persisted);
-  
+
   select.addEventListener('change', () => {
     const value = getBlocksDayFilter();
     setBlocksDayFilter(value);
@@ -1374,10 +1374,10 @@ setInterval(() => {
 (function bootstrapFromCache() {
   const cached = readCachedSnapshot();
   if (!cached) return;
-  document.getElementById('kaspadVersion').textContent = cached.status.kaspad_version ?? '-';
+  document.getElementById('nidetherdVersion').textContent = cached.status.nidetherd_version ?? '-';
   document.getElementById('instances').textContent = cached.status.instances ?? '-';
   setLastUpdated(cached.updatedMs, true);
-  
+
   // Display bridge uptime from cached stats
   if (cached.stats.bridgeUptime != null) {
     setText('bridgeUptime', formatUptime(cached.stats.bridgeUptime));
@@ -1419,14 +1419,14 @@ setInterval(() => {
       <td class="py-1.5 pr-3">
         <div class="flex items-center gap-2 min-w-0">
           <span class="min-w-0 truncate" title="${escapeHtmlAttr(b.wallet || '')}">${escapeHtmlAttr(b.wallet || '-')}</span>
-          ${b.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(b.wallet)}">Copy</button>` : ''}
+          ${b.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(b.wallet)}">Copy</button>` : ''}
         </div>
       </td>
       <td class="py-1.5 pr-3 font-mono" title="${escapeHtmlAttr(nonceInfo.title)}">${nonceInfo.display || '-'}</td>
       <td class="py-1.5 pr-3">
         <div class="flex items-center gap-2 min-w-0">
           <span class="font-mono min-w-0 truncate" title="${hashFull}">${hashShort}</span>
-          ${hashFull ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${escapeHtmlAttr(hashFull)}">Copy</button>` : ''}
+          ${hashFull ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${escapeHtmlAttr(hashFull)}">Copy</button>` : ''}
         </div>
       </td>
     `;
@@ -1477,7 +1477,7 @@ setInterval(() => {
       <td class="py-1.5 pr-3">
         <div class="flex items-center gap-2 min-w-0">
           <span class="min-w-0 truncate" title="${escapeHtmlAttr(w.wallet || '')}">${escapeHtmlAttr(w.wallet || '-')}</span>
-          ${w.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-kaspa-primary shrink-0" data-copy-text="${String(w.wallet).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')}">Copy</button>` : ''}
+          ${w.wallet ? `<button type="button" class="bg-surface-1 border border-card px-2 py-0.5 rounded text-xs hover:border-nidether-primary shrink-0" data-copy-text="${String(w.wallet).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;')}">Copy</button>` : ''}
         </div>
       </td>
       <td class="py-1.5 pr-3">${formatHashrateHs((w.hashrate || 0) * 1e9)}</td>

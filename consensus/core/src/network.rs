@@ -17,7 +17,7 @@ use borsh::{BorshDeserialize, BorshSerialize};
 use core::fmt::{Debug, Display, Formatter};
 use core::ops::Deref;
 use core::str::FromStr;
-use kaspa_addresses::Prefix;
+use nidether_addresses::Prefix;
 use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
 #[cfg(feature = "wasm32-sdk")]
 use wasm_bindgen::convert::TryFromJsValue;
@@ -273,13 +273,13 @@ impl NetworkId {
         NETWORK_IDS.iter().copied()
     }
 
-    /// Returns a textual description of the network prefixed with `kaspa-`
+    /// Returns a textual description of the network prefixed with `nidether-`
     pub fn to_prefixed(&self) -> String {
-        format!("kaspa-{}", self)
+        format!("nidether-{}", self)
     }
 
     pub fn from_prefixed(prefixed: &str) -> Result<Self, NetworkIdError> {
-        if let Some(stripped) = prefixed.strip_prefix("kaspa-") {
+        if let Some(stripped) = prefixed.strip_prefix("nidether-") {
             Self::from_str(stripped)
         } else {
             Err(NetworkIdError::InvalidPrefix(prefixed.to_string()))

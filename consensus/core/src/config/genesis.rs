@@ -6,8 +6,8 @@ use crate::{
 };
 use alloc::vec;
 use alloc::vec::Vec;
-use kaspa_hashes::{Hash, ZERO_HASH};
-use kaspa_muhash::EMPTY_MUHASH;
+use nidether_hashes::{Hash, ZERO_HASH};
+use nidether_muhash::EMPTY_MUHASH;
 
 /// The constants uniquely representing the genesis block
 #[derive(Clone, Debug)]
@@ -144,7 +144,7 @@ pub const TESTNET_GENESIS: GenesisBlock = GenesisBlock {
         0x00, 0x00, // Script version
         0x01,                                                                         // Varint
         0x00,                                                                         // OP-FALSE
-        0x6b, 0x61, 0x73, 0x70, 0x61, 0x2d, 0x74, 0x65, 0x73, 0x74, 0x6e, 0x65, 0x74, // kaspa-testnet
+        0x6b, 0x61, 0x73, 0x70, 0x61, 0x2d, 0x74, 0x65, 0x73, 0x74, 0x6e, 0x65, 0x74, // nidether-testnet
     ],
 };
 
@@ -170,7 +170,7 @@ pub const SIMNET_GENESIS: GenesisBlock = GenesisBlock {
         0x00, 0x00, // Script version
         0x01,                                                                   // Varint
         0x00,                                                                   // OP-FALSE
-        0x6b, 0x61, 0x73, 0x70, 0x61, 0x2d, 0x73, 0x69, 0x6d, 0x6e, 0x65, 0x74, // kaspa-simnet
+        0x6b, 0x61, 0x73, 0x70, 0x61, 0x2d, 0x73, 0x69, 0x6d, 0x6e, 0x65, 0x74, // nidether-simnet
     ],
 };
 
@@ -202,7 +202,7 @@ pub const DEVNET_GENESIS: GenesisBlock = GenesisBlock {
         0x00, 0x00, // Script version
         0x01,                                                                   // Varint
         0x00,                                                                   // OP-FALSE
-        0x6b, 0x61, 0x73, 0x70, 0x61, 0x2d, 0x64, 0x65, 0x76, 0x6e, 0x65, 0x74, // kaspa-devnet
+        0x6b, 0x61, 0x73, 0x70, 0x61, 0x2d, 0x64, 0x65, 0x76, 0x6e, 0x65, 0x74, // nidether-devnet
     ],
 };
 

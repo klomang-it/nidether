@@ -3,11 +3,11 @@
 use crate::RpcUtxoEntry;
 use crate::RpcUtxosByAddressesEntry;
 use crate::RpcUtxosByCovenantIdsEntry;
-use kaspa_addresses::Prefix;
-use kaspa_index_core::indexed_utxos::OrderedCovenantUtxoEntries;
-use kaspa_index_core::indexed_utxos::OrderedUtxoEntries;
-use kaspa_index_core::indexed_utxos::UtxoSetByScriptPublicKey;
-use kaspa_txscript::extract_script_pub_key_address;
+use nidether_addresses::Prefix;
+use nidether_index_core::indexed_utxos::OrderedCovenantUtxoEntries;
+use nidether_index_core::indexed_utxos::OrderedUtxoEntries;
+use nidether_index_core::indexed_utxos::UtxoSetByScriptPublicKey;
+use nidether_txscript::extract_script_pub_key_address;
 
 // ----------------------------------------------------------------------------
 // index to rpc_core

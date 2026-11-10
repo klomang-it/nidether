@@ -1,11 +1,11 @@
 use indexmap::{IndexMap, map::Entry::Occupied};
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     api::{BlockValidationFuture, BlockValidationFutures},
     block::Block,
 };
-use kaspa_consensusmanager::{BlockProcessingBatch, ConsensusProxy};
-use kaspa_core::debug;
-use kaspa_hashes::Hash;
+use nidether_consensusmanager::{BlockProcessingBatch, ConsensusProxy};
+use nidether_core::debug;
+use nidether_hashes::Hash;
 use rand::Rng;
 use std::{
     collections::{HashMap, HashSet, VecDeque},
@@ -215,7 +215,7 @@ impl OrphanBlocksPool {
     /// Iterate all orphans and remove blocks which are no longer orphans.
     /// This is important for the overall health of the pool and for ensuring that
     /// orphan blocks don't evict due to pool size limit while already processed
-    /// blocks remain in it. Should be called following IBD.  
+    /// blocks remain in it. Should be called following IBD.
     pub async fn revalidate_orphans(&mut self, consensus: &ConsensusProxy) -> (Vec<Hash>, Vec<BlockValidationFuture>) {
         // First, cleanup blocks already processed by consensus
         let mut i = 0;
@@ -280,13 +280,13 @@ impl OrphanBlocksPool {
 mod tests {
     use super::*;
     use futures::future::try_join_all;
-    use kaspa_consensus_core::{
+    use nidether_consensus_core::{
         api::{BlockValidationFutures, ConsensusApi},
         blockstatus::BlockStatus,
         errors::block::BlockProcessResult,
     };
-    use kaspa_consensusmanager::{ConsensusInstance, SessionLock};
-    use kaspa_core::assert_match;
+    use nidether_consensusmanager::{ConsensusInstance, SessionLock};
+    use nidether_core::assert_match;
     use parking_lot::RwLock;
     use std::sync::Arc;
 

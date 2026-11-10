@@ -1,6 +1,6 @@
 use crate::imports::*;
 use crate::tx::fees::Fees;
-use kaspa_wallet_macros::declare_typescript_wasm_interface as declare;
+use nidether_wallet_macros::declare_typescript_wasm_interface as declare;
 use workflow_wasm::convert::CastFromJs;
 
 ///
@@ -19,7 +19,7 @@ declare! {
     "IFees | bigint",
     r#"
     /**
-     * 
+     *
      * @category Wallet SDK
      */
     export interface IFees {

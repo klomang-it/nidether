@@ -1,11 +1,11 @@
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashSet, HashMapCustomHasher,
     tx::{TransactionOutpoint, UtxoEntry},
     utxo::utxo_diff::UtxoDiff,
 };
-use kaspa_hashes::Hash;
-use kaspa_index_core::indexed_utxos::{CovenantUtxoChanges, UtxoEntryKeySuffixRecord};
-use kaspa_utils::hashmap::NestedHashMapExtensions;
+use nidether_hashes::Hash;
+use nidether_index_core::indexed_utxos::{CovenantUtxoChanges, UtxoEntryKeySuffixRecord};
+use nidether_utils::hashmap::NestedHashMapExtensions;
 
 use crate::model::{CirculatingSupplyDiff, CompactUtxoEntry, UtxoChanges, UtxoSetByScriptPublicKey};
 
@@ -94,8 +94,8 @@ impl UtxoIndexChanges {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kaspa_consensus_core::tx::{ScriptPublicKey, TransactionOutpoint};
-    use kaspa_consensus_core::utxo::utxo_collection::UtxoCollection;
+    use nidether_consensus_core::tx::{ScriptPublicKey, TransactionOutpoint};
+    use nidether_consensus_core::utxo::utxo_collection::UtxoCollection;
 
     fn utxo_entry(amount: u64, daa_score: u64, covenant_id: Option<Hash>) -> UtxoEntry {
         UtxoEntry::new(amount, ScriptPublicKey::from_vec(0, vec![0x01]), daa_score, false, covenant_id)

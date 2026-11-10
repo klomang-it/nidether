@@ -1,17 +1,17 @@
 use std::sync::Arc;
 
 use itertools::Itertools;
-use kaspa_consensus_core::BlockHashSet;
-use kaspa_consensus_core::BlockHasher;
-use kaspa_database::prelude::CachedDbSetItem;
-use kaspa_database::prelude::DB;
-use kaspa_database::prelude::DbWriter;
-use kaspa_database::prelude::ReadLock;
-use kaspa_database::prelude::StoreResult;
-use kaspa_database::prelude::StoreResultExt;
-use kaspa_database::prelude::{BatchDbWriter, DirectDbWriter};
-use kaspa_database::registry::DatabaseStorePrefixes;
-use kaspa_hashes::Hash;
+use nidether_consensus_core::BlockHashSet;
+use nidether_consensus_core::BlockHasher;
+use nidether_database::prelude::CachedDbSetItem;
+use nidether_database::prelude::DB;
+use nidether_database::prelude::DbWriter;
+use nidether_database::prelude::ReadLock;
+use nidether_database::prelude::StoreResult;
+use nidether_database::prelude::StoreResultExt;
+use nidether_database::prelude::{BatchDbWriter, DirectDbWriter};
+use nidether_database::registry::DatabaseStorePrefixes;
+use nidether_hashes::Hash;
 use rocksdb::WriteBatch;
 
 /// Reader API for `TipsStore`.
@@ -106,7 +106,7 @@ impl TipsStore for DbTipsStore {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kaspa_database::{create_temp_db, prelude::ConnBuilder};
+    use nidether_database::{create_temp_db, prelude::ConnBuilder};
 
     #[test]
     fn test_update_tips() {

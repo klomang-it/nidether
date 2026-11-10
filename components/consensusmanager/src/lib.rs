@@ -1,6 +1,6 @@
 use itertools::Itertools;
-use kaspa_consensus_core::api::{ConsensusApi, DynConsensus};
-use kaspa_core::{core::Core, debug, service::Service};
+use nidether_consensus_core::api::{ConsensusApi, DynConsensus};
+use nidether_core::{core::Core, debug, service::Service};
 use parking_lot::RwLock;
 use std::{collections::VecDeque, ops::Deref, sync::Arc, thread::JoinHandle};
 
@@ -16,7 +16,7 @@ pub use session::{
 /// Consensus controller trait. Includes methods required to start/stop/control consensus, but which should not
 /// be exposed to ordinary users
 pub trait ConsensusCtl: Sync + Send {
-    /// Initialize and start workers etc    
+    /// Initialize and start workers etc
     fn start(&self) -> Vec<JoinHandle<()>>;
 
     /// Shutdown all workers and clear runtime resources
@@ -38,7 +38,7 @@ pub trait ConsensusFactory: Sync + Send {
     /// Close the factory and cleanup any shared resources used by it
     fn close(&self);
 
-    /// If the node is not configured as archival -- delete inactive consensus entries and their databases  
+    /// If the node is not configured as archival -- delete inactive consensus entries and their databases
     fn delete_inactive_consensus_entries(&self);
 
     /// Delete the staging consensus entry and its database (this is done even if the node is archival

@@ -4,10 +4,10 @@ pub mod default_client;
 pub mod errors;
 pub mod hasher;
 pub mod jsonrpc_event;
-pub mod kaspaapi;
 pub mod log_colors;
 pub mod mining_state;
 pub mod net_utils;
+pub mod nidetherapi;
 pub mod pow_diagnostic;
 pub mod prom;
 #[cfg(feature = "rkstratum_cpu_miner")]
@@ -23,8 +23,8 @@ pub use default_client::*;
 pub use errors::*;
 pub use hasher::*;
 pub use jsonrpc_event::*;
-pub use kaspaapi::*;
 pub use mining_state::*;
+pub use nidetherapi::*;
 pub use prom::{WorkerContext, *};
 #[cfg(feature = "rkstratum_cpu_miner")]
 pub use rkstratum_cpu_miner::*;

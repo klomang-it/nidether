@@ -5,8 +5,8 @@ use crate::{
     RpcOptionalTransactionOutput, RpcOptionalTransactionVerboseData, RpcResult, RpcTransaction, RpcTransactionInput,
     RpcTransactionOutput,
 };
-use kaspa_consensus_core::mass::{ComputeBudget, SigopCount};
-use kaspa_consensus_core::tx::{ComputeCommit, SignableTransaction, Transaction, TransactionInput, TransactionOutput};
+use nidether_consensus_core::mass::{ComputeBudget, SigopCount};
+use nidether_consensus_core::tx::{ComputeCommit, SignableTransaction, Transaction, TransactionInput, TransactionOutput};
 
 struct RpcInputWithVersion {
     version: u16,
@@ -136,11 +136,11 @@ impl TryFrom<RpcTransaction> for Transaction {
             item.inputs
                 .into_iter()
                 .map(|input| RpcInputWithVersion { version, input }.try_into())
-                .collect::<RpcResult<Vec<kaspa_consensus_core::tx::TransactionInput>>>()?,
+                .collect::<RpcResult<Vec<nidether_consensus_core::tx::TransactionInput>>>()?,
             item.outputs
                 .into_iter()
-                .map(kaspa_consensus_core::tx::TransactionOutput::try_from)
-                .collect::<RpcResult<Vec<kaspa_consensus_core::tx::TransactionOutput>>>()?,
+                .map(nidether_consensus_core::tx::TransactionOutput::try_from)
+                .collect::<RpcResult<Vec<nidether_consensus_core::tx::TransactionOutput>>>()?,
             item.lock_time,
             item.subnetwork_id,
             item.gas,
@@ -186,7 +186,7 @@ impl From<&SignableTransaction> for RpcOptionalTransaction {
         }
         transaction.verbose_data = Some(RpcOptionalTransactionVerboseData {
             transaction_id: Some(item.id()),
-            hash: Some(kaspa_consensus_core::hashing::tx::hash(&item.tx)),
+            hash: Some(nidether_consensus_core::hashing::tx::hash(&item.tx)),
             compute_mass: item.calculated_non_contextual_masses.map(|masses| masses.compute_mass),
             block_hash: None,
             block_time: None,
@@ -232,11 +232,11 @@ impl TryFrom<RpcOptionalTransaction> for Transaction {
             item.inputs
                 .into_iter()
                 .map(|input| RpcOptionalInputWithVersion { version, input }.try_into())
-                .collect::<RpcResult<Vec<kaspa_consensus_core::tx::TransactionInput>>>()?,
+                .collect::<RpcResult<Vec<nidether_consensus_core::tx::TransactionInput>>>()?,
             item.outputs
                 .into_iter()
-                .map(kaspa_consensus_core::tx::TransactionOutput::try_from)
-                .collect::<RpcResult<Vec<kaspa_consensus_core::tx::TransactionOutput>>>()?,
+                .map(nidether_consensus_core::tx::TransactionOutput::try_from)
+                .collect::<RpcResult<Vec<nidether_consensus_core::tx::TransactionOutput>>>()?,
             item.lock_time.ok_or(RpcError::MissingRpcFieldError("RpcTransaction".to_owned(), "lock_time".to_owned()))?,
             item.subnetwork_id.ok_or(RpcError::MissingRpcFieldError("RpcTransaction".to_owned(), "subnetwork_id".to_owned()))?,
             item.gas.ok_or(RpcError::MissingRpcFieldError("RpcTransaction".to_owned(), "gas".to_owned()))?,

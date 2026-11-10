@@ -8,13 +8,13 @@ use crate::TransactionOutpoint;
 use crate::UtxoEntryReference;
 use crate::imports::*;
 use crate::result::Result;
-use kaspa_utils::hex::*;
+use nidether_utils::hex::*;
 
 #[wasm_bindgen(typescript_custom_section)]
 const TS_TRANSACTION: &'static str = r#"
 /**
  * Interface defines the structure of a transaction input.
- * 
+ *
  * @category Consensus
  */
 export interface ITransactionInput {
@@ -31,7 +31,7 @@ export interface ITransactionInput {
 
 /**
  * Option transaction input verbose data.
- * 
+ *
  * @category Node RPC
  */
 export interface ITransactionInputVerboseData { }
@@ -80,7 +80,7 @@ impl TransactionInputInner {
     }
 }
 
-/// Represents a Kaspa transaction input
+/// Represents a Nidether transaction input
 /// @category Consensus
 #[derive(Clone, Debug, Serialize, Deserialize, CastFromJs)]
 #[wasm_bindgen(inspectable)]

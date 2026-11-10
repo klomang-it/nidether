@@ -1,13 +1,13 @@
 use crate::{flow_context::FlowContext, flow_trait::Flow};
 use itertools::Itertools;
-use kaspa_addressmanager::NetAddress;
-use kaspa_p2p_lib::{
+use nidether_addressmanager::NetAddress;
+use nidether_p2p_lib::{
     IncomingRoute, Router,
     common::ProtocolError,
     dequeue, dequeue_with_timeout, make_message,
-    pb::{AddressesMessage, RequestAddressesMessage, kaspad_message::Payload},
+    pb::{AddressesMessage, RequestAddressesMessage, nidetherd_message::Payload},
 };
-use kaspa_utils::networking::IpAddress;
+use nidether_utils::networking::IpAddress;
 use rand::seq::SliceRandom;
 use std::sync::Arc;
 

@@ -1,9 +1,9 @@
 use crate::{RpcAddress, RpcError, RpcHash, RpcScriptPublicKey, RpcTransactionOutpoint};
 use borsh::{BorshDeserialize, BorshSerialize};
-use kaspa_addresses::Prefix;
-use kaspa_consensus_core::tx::TransactionOutpoint;
-use kaspa_index_core::indexed_utxos::{CovenantUtxoPageCursor, UtxoPageCursor};
-use kaspa_txscript::{extract_script_pub_key_address, pay_to_address_script};
+use nidether_addresses::Prefix;
+use nidether_consensus_core::tx::TransactionOutpoint;
+use nidether_index_core::indexed_utxos::{CovenantUtxoPageCursor, UtxoPageCursor};
+use nidether_txscript::{extract_script_pub_key_address, pay_to_address_script};
 use serde::{Deserialize, Serialize};
 use workflow_serializer::prelude::*;
 

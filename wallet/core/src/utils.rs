@@ -1,56 +1,56 @@
 //!
-//! Kaspa value formatting and parsing utilities.
+//! Nidether value formatting and parsing utilities.
 //!
 
 use crate::result::Result;
-use kaspa_addresses::Address;
-use kaspa_consensus_core::constants::*;
-use kaspa_consensus_core::network::NetworkType;
+use nidether_addresses::Address;
+use nidether_consensus_core::constants::*;
+use nidether_consensus_core::network::NetworkType;
 use separator::{Separatable, separated_float, separated_int, separated_uint_with_output};
 use workflow_log::style;
 
-pub fn try_kaspa_str_to_sompi<S: Into<String>>(s: S) -> Result<Option<u64>> {
+pub fn try_nidether_str_to_senther<S: Into<String>>(s: S) -> Result<Option<u64>> {
     let s: String = s.into();
     let amount = s.trim();
     if amount.is_empty() {
         return Ok(None);
     }
 
-    Ok(Some(str_to_sompi(amount)?))
+    Ok(Some(str_to_senther(amount)?))
 }
 
-pub fn try_kaspa_str_to_sompi_i64<S: Into<String>>(s: S) -> Result<Option<i64>> {
+pub fn try_nidether_str_to_senther_i64<S: Into<String>>(s: S) -> Result<Option<i64>> {
     let s: String = s.into();
     let amount = s.trim();
     if amount.is_empty() {
         return Ok(None);
     }
 
-    let amount = amount.parse::<f64>()? * SOMPI_PER_KASPA as f64;
+    let amount = amount.parse::<f64>()? * SENTHER_PER_NIDETHER as f64;
     Ok(Some(amount as i64))
 }
 
 #[inline]
-pub fn sompi_to_kaspa(sompi: u64) -> f64 {
-    sompi as f64 / SOMPI_PER_KASPA as f64
+pub fn senther_to_kaspa(senther: u64) -> f64 {
+    senther as f64 / SENTHER_PER_NIDETHER as f64
 }
 
 #[inline]
-pub fn kaspa_to_sompi(kaspa: f64) -> u64 {
-    (kaspa * SOMPI_PER_KASPA as f64) as u64
+pub fn nidether_to_senther(kaspa: f64) -> u64 {
+    (kaspa * SENTHER_PER_NIDETHER as f64) as u64
 }
 
 #[inline]
-pub fn sompi_to_kaspa_string(sompi: u64) -> String {
-    sompi_to_kaspa(sompi).separated_string()
+pub fn senther_to_nidether_string(senther: u64) -> String {
+    senther_to_kaspa(senther).separated_string()
 }
 
 #[inline]
-pub fn sompi_to_kaspa_string_with_trailing_zeroes(sompi: u64) -> String {
-    separated_float!(format!("{:.8}", sompi_to_kaspa(sompi)))
+pub fn senther_to_nidether_string_with_trailing_zeroes(senther: u64) -> String {
+    separated_float!(format!("{:.8}", senther_to_kaspa(senther)))
 }
 
-pub fn kaspa_suffix(network_type: &NetworkType) -> &'static str {
+pub fn nidether_suffix(network_type: &NetworkType) -> &'static str {
     match network_type {
         NetworkType::Mainnet => "KAS",
         NetworkType::Testnet => "TKAS",
@@ -60,16 +60,16 @@ pub fn kaspa_suffix(network_type: &NetworkType) -> &'static str {
 }
 
 #[inline]
-pub fn sompi_to_kaspa_string_with_suffix(sompi: u64, network_type: &NetworkType) -> String {
-    let kas = sompi_to_kaspa_string(sompi);
-    let suffix = kaspa_suffix(network_type);
+pub fn senther_to_nidether_string_with_suffix(senther: u64, network_type: &NetworkType) -> String {
+    let kas = senther_to_nidether_string(senther);
+    let suffix = nidether_suffix(network_type);
     format!("{kas} {suffix}")
 }
 
 #[inline]
-pub fn sompi_to_kaspa_string_with_trailing_zeroes_and_suffix(sompi: u64, network_type: &NetworkType) -> String {
-    let kas = sompi_to_kaspa_string_with_trailing_zeroes(sompi);
-    let suffix = kaspa_suffix(network_type);
+pub fn senther_to_nidether_string_with_trailing_zeroes_and_suffix(senther: u64, network_type: &NetworkType) -> String {
+    let kas = senther_to_nidether_string_with_trailing_zeroes(senther);
+    let suffix = nidether_suffix(network_type);
     format!("{kas} {suffix}")
 }
 
@@ -90,11 +90,11 @@ pub fn format_address_colors(address: &Address, range: Option<usize>) -> String 
     format!("{prefix}:{left}:{center}:{right}")
 }
 
-fn str_to_sompi(amount: &str) -> Result<u64> {
+fn str_to_senther(amount: &str) -> Result<u64> {
     let Some(dot_idx) = amount.find('.') else {
-        return Ok(amount.parse::<u64>()? * SOMPI_PER_KASPA);
+        return Ok(amount.parse::<u64>()? * SENTHER_PER_NIDETHER);
     };
-    let integer = amount[..dot_idx].parse::<u64>()? * SOMPI_PER_KASPA;
+    let integer = amount[..dot_idx].parse::<u64>()? * SENTHER_PER_NIDETHER;
     let decimal = &amount[dot_idx + 1..];
     let decimal_len = decimal.len();
     let decimal = if decimal_len == 0 {

@@ -1,8 +1,8 @@
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     hashing::sighash::SigHashReusedValuesUnsync,
     tx::{PopulatedTransaction, Transaction, TransactionId, TransactionInput, TransactionOutpoint, UtxoEntry},
 };
-use kaspa_txscript_errors::TxScriptError;
+use nidether_txscript_errors::TxScriptError;
 
 use crate::{
     EngineCtx, EngineFlags, SigCacheKey, TxScriptEngine,

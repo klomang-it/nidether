@@ -1,9 +1,9 @@
 #![cfg_attr(not(feature = "std"), no_std)]
 
 //!
-//! Kaspa [`Address`] implementation.
+//! Nidether [`Address`] implementation.
 //!
-//! In it's string form, the Kaspa [`Address`] is represented by a `bech32`-encoded
+//! In it's string form, the Nidether [`Address`] is represented by a `bech32`-encoded
 //! address string combined with a network type. The `bech32` string encoding is
 //! comprised of a public key, the public key version and the resulting checksum.
 //!
@@ -67,7 +67,7 @@ pub enum AddressError {
     WASM(String),
 }
 
-/// Address prefix identifying the network type this address belongs to (such as `kaspa`, `kaspatest`, `kaspasim`, `kaspadev`).
+/// Address prefix identifying the network type this address belongs to (such as `kaspa`, `kaspatest`, `kaspasim`, `nidetherdev`).
 #[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Copy, Debug, Hash, Serialize, Deserialize, BorshSerialize, BorshDeserialize)]
 #[borsh(use_discriminant = true)]
 pub enum Prefix {
@@ -77,7 +77,7 @@ pub enum Prefix {
     Testnet,
     #[serde(rename = "kaspasim")]
     Simnet,
-    #[serde(rename = "kaspadev")]
+    #[serde(rename = "nidetherdev")]
     Devnet,
     #[cfg(test)]
     A,
@@ -91,7 +91,7 @@ impl Prefix {
             Prefix::Mainnet => "kaspa",
             Prefix::Testnet => "kaspatest",
             Prefix::Simnet => "kaspasim",
-            Prefix::Devnet => "kaspadev",
+            Prefix::Devnet => "nidetherdev",
             #[cfg(test)]
             Prefix::A => "a",
             #[cfg(test)]
@@ -122,7 +122,7 @@ impl TryFrom<&str> for Prefix {
             "kaspa" => Ok(Prefix::Mainnet),
             "kaspatest" => Ok(Prefix::Testnet),
             "kaspasim" => Ok(Prefix::Simnet),
-            "kaspadev" => Ok(Prefix::Devnet),
+            "nidetherdev" => Ok(Prefix::Devnet),
             #[cfg(test)]
             "a" => Ok(Prefix::A),
             #[cfg(test)]
@@ -133,7 +133,7 @@ impl TryFrom<&str> for Prefix {
 }
 
 ///
-///  Kaspa `Address` version (`PubKey`, `PubKey ECDSA`, `ScriptHash`)
+///  Nidether `Address` version (`PubKey`, `PubKey ECDSA`, `ScriptHash`)
 ///
 /// @category Address
 #[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Copy, Debug, Hash, Serialize, Deserialize, BorshSerialize, BorshDeserialize)]
@@ -204,7 +204,7 @@ pub const PAYLOAD_VECTOR_SIZE: usize = 36;
 /// Used as the underlying type for address payload, optimized for the largest version length (33).
 pub type PayloadVec = SmallVec<[u8; PAYLOAD_VECTOR_SIZE]>;
 
-/// Kaspa [`Address`] struct that serializes to and from an address format string: `kaspa:qz0s...t8cv`.
+/// Nidether [`Address`] struct that serializes to and from an address format string: `kaspa:qz0s...t8cv`.
 ///
 /// @category Address
 #[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Hash)]

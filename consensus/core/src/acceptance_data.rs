@@ -1,5 +1,5 @@
 use alloc::vec::Vec;
-use kaspa_hashes::Hash;
+use nidether_hashes::Hash;
 use serde::{Deserialize, Serialize};
 
 use crate::tx::TransactionId;

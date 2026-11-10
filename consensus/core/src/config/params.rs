@@ -15,8 +15,8 @@ use core::{
     ops::{Deref, DerefMut},
 };
 
-use kaspa_addresses::Prefix;
-use kaspa_math::Uint256;
+use nidether_addresses::Prefix;
+use nidether_math::Uint256;
 use serde::{Deserialize, Serialize};
 
 // Increased for stark proofs. This value is effectively covered by the
@@ -588,19 +588,19 @@ pub const MAINNET_PARAMS: Params = Params {
         // This DNS seeder is run by Denis Mashkevich
         "mainnet-dnsseed-2.kaspanet.org",
         // This DNS seeder is run by Georges Künzli
-        "seeder1.kaspad.net",
+        "seeder1.nidetherd.net",
         // This DNS seeder is run by Georges Künzli
-        "seeder2.kaspad.net",
+        "seeder2.nidetherd.net",
         // This DNS seeder is run by Georges Künzli
-        "seeder3.kaspad.net",
+        "seeder3.nidetherd.net",
         // This DNS seeder is run by Georges Künzli
-        "seeder4.kaspad.net",
+        "seeder4.nidetherd.net",
         // This DNS seeder is run by Tim
-        "kaspadns.kaspacalc.net",
+        "nidetherdns.kaspacalc.net",
         // This DNS seeder is run by supertypo
         "n-mainnet.kaspa.ws",
         // This DNS seeder is run by -gerri-
-        "dnsseeder-kaspa-mainnet.x-con.at",
+        "dnsseeder-nidether-mainnet.x-con.at",
     ],
     net: NetworkId::new(NetworkType::Mainnet),
     genesis: GENESIS,
@@ -636,8 +636,8 @@ pub const MAINNET_PARAMS: Params = Params {
     // Half a year in seconds = 365.25 / 2 * 24 * 60 * 60 = 15778800
     // The network was down for three days shortly after launch
     // Three days in seconds = 3 * 24 * 60 * 60 = 259200
-    deflationary_phase_daa_score: 15778800 - 259200,
-    pre_deflationary_phase_base_subsidy: 50000000000,
+    deflationary_phase_daa_score: 0,
+    pre_deflationary_phase_base_subsidy: 0,
     skip_proof_of_work: false,
     max_block_level: 225,
     pruning_proof_m: 1000,
@@ -647,15 +647,15 @@ pub const MAINNET_PARAMS: Params = Params {
     pre_crescendo_target_time_per_block: 1000,
 
     // Roughly 2025-05-05 1500 UTC
-    crescendo_activation: ForkActivation::new(110_165_000),
+    crescendo_activation: ForkActivation::always(),
 };
 
 pub const TESTNET_PARAMS: Params = Params {
     dns_seeders: &[
         // This DNS seeder is run by Tiram
-        "seeder1-tn.kaspad.net",
+        "seeder1-tn.nidetherd.net",
         // This DNS seeder is run by -gerri-
-        "dnsseeder-kaspa-testnet.x-con.at",
+        "dnsseeder-nidether-testnet.x-con.at",
         // This DNS seeder is run by supertypo
         "n-testnet-10.kaspa.ws",
     ],
@@ -692,8 +692,8 @@ pub const TESTNET_PARAMS: Params = Params {
     // Half a year in seconds = 365.25 / 2 * 24 * 60 * 60 = 15778800
     // The network was down for three days shortly after launch
     // Three days in seconds = 3 * 24 * 60 * 60 = 259200
-    deflationary_phase_daa_score: 15778800 - 259200,
-    pre_deflationary_phase_base_subsidy: 50000000000,
+    deflationary_phase_daa_score: 0,
+    pre_deflationary_phase_base_subsidy: 0,
     skip_proof_of_work: false,
     max_block_level: 250,
     pruning_proof_m: 1000,
@@ -703,7 +703,7 @@ pub const TESTNET_PARAMS: Params = Params {
     pre_crescendo_target_time_per_block: 1000,
 
     // 18:30 UTC, March 6, 2025
-    crescendo_activation: ForkActivation::new(88_657_000),
+    crescendo_activation: ForkActivation::always(),
 };
 
 pub const SIMNET_PARAMS: Params = Params {
@@ -717,8 +717,8 @@ pub const SIMNET_PARAMS: Params = Params {
     difficulty_window_size: DIFFICULTY_SAMPLED_WINDOW_SIZE as usize,
     min_difficulty_window_size: MIN_DIFFICULTY_WINDOW_SIZE,
 
-    deflationary_phase_daa_score: TenBps::deflationary_phase_daa_score(),
-    pre_deflationary_phase_base_subsidy: TenBps::pre_deflationary_phase_base_subsidy(),
+    deflationary_phase_daa_score: 0,
+    pre_deflationary_phase_base_subsidy: 0,
     coinbase_payload_script_public_key_max_len: 150,
     max_coinbase_payload_len: 204,
 
@@ -777,7 +777,7 @@ pub const DEVNET_PARAMS: Params = Params {
     storage_mass_parameter: STORAGE_MASS_PARAMETER,
 
     deflationary_phase_daa_score: 0,
-    pre_deflationary_phase_base_subsidy: TenBps::pre_deflationary_phase_base_subsidy(),
+    pre_deflationary_phase_base_subsidy: 0,
     skip_proof_of_work: false,
     max_block_level: 250,
     pruning_proof_m: 1000,

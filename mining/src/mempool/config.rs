@@ -1,4 +1,4 @@
-use kaspa_consensus_core::mass::{BlockLaneLimits, BlockMassLimits, MassCofactors};
+use nidether_consensus_core::mass::{BlockLaneLimits, BlockMassLimits, MassCofactors};
 
 pub(crate) const DEFAULT_MAXIMUM_TRANSACTION_COUNT: usize = 1_000_000;
 pub(crate) const DEFAULT_MEMPOOL_SIZE_LIMIT: usize = 1_000_000_000;
@@ -15,8 +15,8 @@ pub(crate) const DEFAULT_MAXIMUM_ORPHAN_TRANSACTION_NORMALIZED_MASS: u64 = 500_0
 pub(crate) const DEFAULT_MAXIMUM_ORPHAN_TRANSACTION_COUNT: u64 = 500;
 
 /// DEFAULT_MINIMUM_RELAY_TRANSACTION_FEE specifies the minimum transaction fee for a transaction to be accepted to
-/// the mempool and relayed. It is specified in sompi per 1kg (or 1000 grams) of transaction mass.
-/// The default is 100 sompi per gram.
+/// the mempool and relayed. It is specified in senther per 1kg (or 1000 grams) of transaction mass.
+/// The default is 100 senther per gram.
 pub(crate) const DEFAULT_MINIMUM_RELAY_TRANSACTION_FEE: u64 = 100_000;
 
 #[derive(Clone, Debug)]
@@ -89,7 +89,7 @@ impl Config {
     }
 
     /// Build a default config.
-    /// The mass limits should be obtained from [`kaspa_consensus_core::config::params::Params::block_mass_limits`].
+    /// The mass limits should be obtained from [`nidether_consensus_core::config::params::Params::block_mass_limits`].
     #[allow(
         clippy::arithmetic_side_effects,
         reason = "If there's an overflow, the program will panic on startup, which is acceptable since it indicates a misconfiguration."
@@ -136,7 +136,7 @@ impl Config {
 
     /// Returns the minimum standard fee/mass ratio currently required by the mempool
     pub(crate) fn minimum_feerate(&self) -> f64 {
-        // The parameter minimum_relay_transaction_fee is in sompi/kg units so divide by 1000 to get sompi/gram
+        // The parameter minimum_relay_transaction_fee is in senther/kg units so divide by 1000 to get senther/gram
         self.minimum_relay_transaction_fee as f64 / 1000.0
     }
 }

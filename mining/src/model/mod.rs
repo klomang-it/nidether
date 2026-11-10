@@ -1,5 +1,5 @@
-use kaspa_consensus_core::HashSet;
-use kaspa_consensus_core::tx::TransactionId;
+use nidether_consensus_core::HashSet;
+use nidether_consensus_core::tx::TransactionId;
 
 pub mod candidate_tx;
 pub mod owner_txs;

@@ -1,9 +1,9 @@
-extern crate self as kaspa_core;
+extern crate self as nidether_core;
 
 pub mod assert;
 pub mod console;
-pub mod kaspad_env;
 pub mod log;
+pub mod nidetherd_env;
 pub mod panic;
 pub mod time;
 

@@ -145,7 +145,7 @@ impl Debug for DbKey {
 mod tests {
     use super::*;
     use DatabaseStorePrefixes::*;
-    use kaspa_hashes::{HASH_SIZE, Hash};
+    use nidether_hashes::{HASH_SIZE, Hash};
 
     #[test]
     fn test_key_display() {

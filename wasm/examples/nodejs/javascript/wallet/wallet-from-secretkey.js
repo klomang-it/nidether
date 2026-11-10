@@ -4,12 +4,12 @@ globalThis.WebSocket = require('websocket').w3cwebsocket; // W3C WebSocket modul
 
 const path = require('path');
 const fs = require('fs');
-const kaspa = require('../../../../nodejs/kaspa-dev');
+const kaspa = require('../../../../nodejs/nidether-dev');
 const {
     Wallet, setDefaultStorageFolder,
     AccountKind, Mnemonic, Resolver,
-    kaspaToSompi,
-    sompiToKaspaString,
+    kaspaToSenther,
+    sentherToNidetherString,
     Address
 } = kaspa;
 
@@ -47,7 +47,7 @@ setDefaultStorageFolder(storageFolder);
     // }
 
     async function log_transactions(accountId){
-        
+
         // saveTransactions();
         function value(tx){
             if (tx.data.type == "change"){
@@ -59,7 +59,7 @@ setDefaultStorageFolder(storageFolder);
             if (["transfer-outgoing", "transfer-incoming", "outgoing", "batch"].includes(tx.data.type)){
                 return tx.data.data.paymentValue?? tx.data.data.changeValue
             }
-            
+
         }
         let transactionsResult = await wallet.transactionsDataGet({
             accountId,
@@ -79,7 +79,7 @@ setDefaultStorageFolder(storageFolder);
             list.push({
                 Id: tx.id,
                 Type: tx.data.type,
-                Value: sompiToKaspaString(value(tx)||0)
+                Value: sentherToNidetherString(value(tx)||0)
             });
             //console.log("tx.data", tx.id, tx.data)
         });
@@ -91,7 +91,7 @@ setDefaultStorageFolder(storageFolder);
     }
 
     try {
-        
+
         const walletSecret = "abc";
         wallet = new Wallet({resident: false, networkId: "testnet-11", resolver: new Resolver()});
         //console.log("wallet", wallet)
@@ -128,15 +128,15 @@ setDefaultStorageFolder(storageFolder);
                 break;
                 case "balance":
                     balance[data.id] = data.balance;
-                    
+
                     let list = [];
                     Object.keys(balance).map(id=>{
                         let b = balance[id];
                         list.push({
                             Account: id.substring(0, 5)+"...",
-                            Mature: sompiToKaspaString(b.mature),
-                            Pending: sompiToKaspaString(b.pending),
-                            Outgoing: sompiToKaspaString(b.outgoing),
+                            Mature: sentherToNidetherString(b.mature),
+                            Pending: sentherToNidetherString(b.pending),
+                            Outgoing: sentherToNidetherString(b.outgoing),
                             MatureUtxo: b.matureUtxoCount,
                             PendingUtxo: b.pendingUtxoCount,
                             StasisUtxo: b.stasisUtxoCount
@@ -162,7 +162,7 @@ setDefaultStorageFolder(storageFolder);
                 break;
                 default:
                     console.log(`[EVENT] ${type}:`, data)
-                
+
             }
         })
 
@@ -183,7 +183,7 @@ setDefaultStorageFolder(storageFolder);
 
         let account = await wallet.accountsCreate({
             walletSecret,
-            type:"kaspa-keypair-standard",
+            type:"nidether-keypair-standard",
             accountName:"Account-B",
             prvKeyDataId: prvKeyData.prvKeyDataId,
         });
@@ -259,11 +259,11 @@ setDefaultStorageFolder(storageFolder);
             walletSecret,
             // @ts-ignore
             accountId: firstAccount.accountId,
-            priorityFeeSompi: kaspaToSompi("0.001"),
+            priorityFeeSenther: kaspaToSenther("0.001"),
             destination:[{
                 // @ts-ignore
                 address: firstAccount.changeAddress,
-                amount: kaspaToSompi("1.567")
+                amount: kaspaToSenther("1.567")
             }]
         });
         console.log("sendResult", sendResult);
@@ -276,7 +276,7 @@ setDefaultStorageFolder(storageFolder);
             walletSecret,
             sourceAccountId: firstAccount.accountId,
             destinationAccountId: firstAccount.accountId,
-            transferAmountSompi: kaspaToSompi("2.456"),
+            transferAmountSenther: kaspaToSenther("2.456"),
         });
         console.log("transferResult", transferResult);
 
@@ -287,7 +287,7 @@ setDefaultStorageFolder(storageFolder);
         // await wallet.connect()
         // await listAccount();
 
-        
+
     } catch(ex) {
         console.error("Error:", ex);
     }

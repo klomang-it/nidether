@@ -11,12 +11,12 @@ use crate::model::{
         reachability::ReachabilityStoreReader,
     },
 };
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     blockhash::BlockHashExtensions,
     errors::pruning::{PruningImportError, PruningImportResult},
 };
-use kaspa_database::prelude::StoreResultUnitExt;
-use kaspa_hashes::Hash;
+use nidether_database::prelude::StoreResultUnitExt;
+use nidether_hashes::Hash;
 use parking_lot::RwLock;
 
 pub struct PruningPointReply {
@@ -41,7 +41,7 @@ pub struct PruningPointManager<
 
     /// Finality depth param. Throughout this file we use F to indicate this depth
     /// Note that this quantity represents here the interval between pruning point samples and is not tightly coupled with the
-    /// actual concept of finality as used by virtual processor to reject deep reorgs   
+    /// actual concept of finality as used by virtual processor to reject deep reorgs
     finality_depth: u64,
 
     genesis_hash: Hash,
@@ -101,7 +101,7 @@ impl<
     ///     1. This method assumes that the current global pruning point is on B's chain, which
     ///        is why it should be called only for chain candidates / sink / virtual
     ///     2. All chain ancestors of B up to the pruning point are expected to have a
-    ///        `pruning_sample_from_pov` store entry    
+    ///        `pruning_sample_from_pov` store entry
     pub fn expected_header_pruning_point(&self, ghostdag_data: CompactGhostdagData) -> PruningPointReply {
         //
         // Note that past pruning samples are only assumed to have a header store entry and a pruning sample
@@ -201,7 +201,7 @@ impl<
     }
 
     /// Returns the floored integer division of blue score by finality depth.
-    /// The returned number represent the sampling epoch this blue score point belongs to.   
+    /// The returned number represent the sampling epoch this blue score point belongs to.
     fn finality_score(&self, blue_score: u64, finality_depth: u64) -> u64 {
         blue_score / finality_depth
     }
@@ -333,7 +333,7 @@ impl<
 
 #[cfg(test)]
 mod tests {
-    use kaspa_consensus_core::{config::params::Params, network::NetworkType};
+    use nidether_consensus_core::{config::params::Params, network::NetworkType};
 
     #[test]
     fn assert_pruning_depth_consistency() {

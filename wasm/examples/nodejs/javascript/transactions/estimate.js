@@ -6,7 +6,7 @@ const {
     PrivateKey,
     Generator,
     RpcClient,
-    kaspaToSompi,
+    kaspaToSenther,
     initConsolePanicHook
 } = require('../../../../nodejs/kaspa');
 
@@ -53,17 +53,17 @@ const { encoding, networkId } = require("../utils").parseArgs();
         // entries: an array of UtxoEntry
         // outputs: an array of [address, amount]
         //
-        // priorityFee: a priorityFee value in Sompi
+        // priorityFee: a priorityFee value in Senther
         // NOTE: The priorityFee applies only to the final transaction
         //
         // changeAddress: a change address
         //
         // NOTE: the Generator iterate over the entries array
         // and create transactions until the requested amount
-        // is reached. The remaining amount will be sent 
+        // is reached. The remaining amount will be sent
         // to the change address.
         //
-        // If the requested amount is greater than the Kaspa
+        // If the requested amount is greater than the Nidether
         // transaction mass, the Generator will create multiple
         // transactions where each transaction will forward
         // UTXOs to the change address, until the requested
@@ -71,8 +71,8 @@ const { encoding, networkId } = require("../utils").parseArgs();
         // transaction according to the supplied outputs.
         let generator = new Generator({
             entries,
-            outputs: [{ address : sourceAddress, amount : kaspaToSompi(0.2)}],
-            priorityFee: kaspaToSompi(0.0001),
+            outputs: [{ address : sourceAddress, amount : kaspaToSenther(0.2)}],
+            priorityFee: kaspaToSenther(0.0001),
             changeAddress: sourceAddress,
         });
 

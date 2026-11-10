@@ -1,8 +1,8 @@
 use crate::imports::*;
-use kaspa_consensus_core::tx::{TransactionInput, TransactionOutpoint};
-use kaspa_wallet_core::storage::Binding;
-use kaspa_wallet_core::storage::{TransactionData, TransactionKind, TransactionRecord};
-use kaspa_wallet_core::wallet::WalletGuard;
+use nidether_consensus_core::tx::{TransactionInput, TransactionOutpoint};
+use nidether_wallet_core::storage::Binding;
+use nidether_wallet_core::storage::{TransactionData, TransactionKind, TransactionRecord};
+use nidether_wallet_core::wallet::WalletGuard;
 use workflow_log::style;
 
 pub trait TransactionTypeExtension {
@@ -118,7 +118,7 @@ impl TransactionExtension for TransactionRecord {
         let state = state.unwrap_or(&maturity);
         let mut lines = vec![format!("{name} {id} @{block_daa_score} DAA - {kind} {state}")];
 
-        let suffix = kaspa_suffix(&self.network_id.network_type);
+        let suffix = nidether_suffix(&self.network_id.network_type);
 
         match transaction_data {
             TransactionData::Reorg { utxo_entries, aggregate_input_value }
@@ -127,7 +127,7 @@ impl TransactionExtension for TransactionRecord {
             | TransactionData::External { utxo_entries, aggregate_input_value }
             | TransactionData::Change { utxo_entries, aggregate_input_value, .. } => {
                 let aggregate_input_value =
-                    transaction_type.style_with_sign(sompi_to_kaspa_string(*aggregate_input_value).as_str(), history);
+                    transaction_type.style_with_sign(senther_to_nidether_string(*aggregate_input_value).as_str(), history);
                 lines.push(format!("{:>4}UTXOs: {}  Total: {}", "", utxo_entries.len(), aggregate_input_value));
                 if include_utxos {
                     for utxo_entry in utxo_entries {
@@ -140,7 +140,7 @@ impl TransactionExtension for TransactionRecord {
                         } else {
                             style(format!("standard utxo [{index}]")).dim()
                         };
-                        let amount = transaction_type.style_with_sign(sompi_to_kaspa_string(utxo_entry.amount).as_str(), history);
+                        let amount = transaction_type.style_with_sign(senther_to_nidether_string(utxo_entry.amount).as_str(), history);
 
                         lines.push(format!("{:>4}{address}", ""));
                         lines.push(format!("{:>4}{amount} {suffix} {is_coinbase}", ""));
@@ -155,10 +155,10 @@ impl TransactionExtension for TransactionRecord {
                     lines.push(format!(
                         "{:>4}Payment: {}  Used: {}  Fees: {}  Change: {}  UTXOs: [{}↠{}]",
                         "",
-                        style(sompi_to_kaspa_string(*payment_value)).red(),
-                        style(sompi_to_kaspa_string(*aggregate_input_value)).blue(),
-                        style(sompi_to_kaspa_string(*fees)).red(),
-                        style(sompi_to_kaspa_string(*change_value)).green(),
+                        style(senther_to_nidether_string(*payment_value)).red(),
+                        style(senther_to_nidether_string(*aggregate_input_value)).blue(),
+                        style(senther_to_nidether_string(*fees)).red(),
+                        style(senther_to_nidether_string(*change_value)).green(),
                         transaction.inputs.len(),
                         transaction.outputs.len(),
                     ));
@@ -166,9 +166,9 @@ impl TransactionExtension for TransactionRecord {
                     lines.push(format!(
                         "{:>4}Sweep: {}  Fees: {}  Change: {}  UTXOs: [{}↠{}]",
                         "",
-                        style(sompi_to_kaspa_string(*aggregate_input_value)).blue(),
-                        style(sompi_to_kaspa_string(*fees)).red(),
-                        style(sompi_to_kaspa_string(*change_value)).green(),
+                        style(senther_to_nidether_string(*aggregate_input_value)).blue(),
+                        style(senther_to_nidether_string(*fees)).red(),
+                        style(senther_to_nidether_string(*change_value)).green(),
                         transaction.inputs.len(),
                         transaction.outputs.len(),
                     ));

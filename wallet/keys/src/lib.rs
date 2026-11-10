@@ -1,7 +1,7 @@
 //!
-//! # Kaspa Wallet Keys
+//! # Nidether Wallet Keys
 //!
-//! This crate provides tools for creating and managing Kaspa wallet keys.
+//! This crate provides tools for creating and managing Nidether wallet keys.
 //! This includes extended key generation and derivation.
 //!
 

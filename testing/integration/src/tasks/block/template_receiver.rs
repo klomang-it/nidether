@@ -3,12 +3,12 @@ use crate::{
     tasks::{Stopper, Task},
 };
 use async_trait::async_trait;
-use kaspa_addresses::Address;
-use kaspa_core::warn;
-use kaspa_grpc_client::GrpcClient;
-use kaspa_notify::{listener::ListenerId, scope::NewBlockTemplateScope};
-use kaspa_rpc_core::{GetBlockTemplateResponse, Notification, api::rpc::RpcApi};
-use kaspa_utils::{channel::Channel, triggers::SingleTrigger};
+use nidether_addresses::Address;
+use nidether_core::warn;
+use nidether_grpc_client::GrpcClient;
+use nidether_notify::{listener::ListenerId, scope::NewBlockTemplateScope};
+use nidether_rpc_core::{GetBlockTemplateResponse, Notification, api::rpc::RpcApi};
+use nidether_utils::{channel::Channel, triggers::SingleTrigger};
 use parking_lot::Mutex;
 use std::sync::Arc;
 use tokio::task::JoinHandle;

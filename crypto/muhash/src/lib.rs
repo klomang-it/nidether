@@ -11,8 +11,8 @@ mod u3072;
 use crate::u3072::U3072;
 use core::error::Error;
 use core::fmt::Display;
-use kaspa_hashes::{Hash, Hasher, HasherBase, MuHashElementHash, MuHashFinalizeHash};
-use kaspa_math::Uint3072;
+use nidether_hashes::{Hash, Hasher, HasherBase, MuHashElementHash, MuHashFinalizeHash};
+use nidether_math::Uint3072;
 use rand_chacha::ChaCha20Rng;
 use rand_chacha::rand_core::{RngCore, SeedableRng};
 use serde::{Deserialize, Serialize};
@@ -184,7 +184,7 @@ mod tests {
     use crate::OverflowError;
     use crate::{EMPTY_MUHASH, MuHash, U3072};
     use alloc::vec::Vec;
-    use kaspa_hashes::Hash;
+    use nidether_hashes::Hash;
     use rand::{Rng, SeedableRng};
     use rand_chacha::ChaCha8Rng;
 

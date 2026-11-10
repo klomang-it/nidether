@@ -4,14 +4,14 @@ use crate::{
 };
 
 use feerate_key::FeerateTransactionKey;
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     block::TemplateTransactionSelector,
     config::constants::consensus::{DEFAULT_GAS_PER_LANE_LIMIT, DEFAULT_LANES_PER_BLOCK_LIMIT},
     mass::BlockLaneLimits,
     subnets::SubnetworkId,
     tx::{Transaction, TransactionId},
 };
-use kaspa_core::trace;
+use nidether_core::trace;
 use rand::{Rng, distributions::Uniform, prelude::Distribution};
 use search_tree::SearchTree;
 use selectors::{MutatingTreeSelector, SequenceSelector, SequenceSelectorInput, TakeAllSelector};
@@ -241,7 +241,7 @@ impl Frontier {
     ///     5. Q. Why not just use u64 weights?
     ///        A. The current weight calculation is `feerate^alpha` with `alpha=3`. Using u64 would mean that the feerate space
     ///           is limited to a range of size `(2^64)^(1/3) = ~2^21 = ~2M`. Already with current usages, the feerate can vary
-    ///           from `~1/50` (2000 sompi for a transaction with 100K storage mass), to `5M` (100 KAS fee for a transaction with
+    ///           from `~1/50` (2000 senther for a transaction with 100K storage mass), to `5M` (100 KAS fee for a transaction with
     ///           2000 mass = 100·100_000_000/2000), resulting in a range of size 250M (`5M/(1/50)`).
     ///           By using floating point arithmetics we gain the adjustment of the probability space to the accuracy level required for
     ///           current samples. And if the space is highly biased, the repeated elimination of top items and the prefix weight computation
@@ -462,13 +462,13 @@ mod tests {
     use crate::mempool::config::{Config, DEFAULT_MAXIMUM_TRANSACTION_COUNT};
     use feerate_key::tests::build_feerate_key;
     use itertools::Itertools;
-    use kaspa_consensus_core::{
+    use nidether_consensus_core::{
         config::params::{DEVNET_PARAMS, MAINNET_PARAMS, SIMNET_PARAMS, TESTNET_PARAMS},
         mass::BlockMassLimits,
         subnets::SubnetworkId,
         tx::{Transaction, TransactionInput, TransactionOutpoint},
     };
-    use kaspa_hashes::{HasherBase, TransactionID};
+    use nidether_hashes::{HasherBase, TransactionID};
     use rand::{SeedableRng, rngs::StdRng, thread_rng};
     use std::collections::HashMap;
     use std::sync::Arc;

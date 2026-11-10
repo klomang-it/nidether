@@ -8,11 +8,11 @@ use zerocopy::{
 };
 
 use itertools::Itertools;
-use kaspa_consensus_core::tx::{ScriptPublicKey, ScriptPublicKeyVersion, ScriptPublicKeys, ScriptVec, TransactionOutpoint};
-use kaspa_core::debug;
-use kaspa_database::prelude::{CachePolicy, CachedDbAccess, DB, DirectDbWriter, StoreResult};
-use kaspa_database::registry::DatabaseStorePrefixes;
-use kaspa_hashes::Hash;
+use nidether_consensus_core::tx::{ScriptPublicKey, ScriptPublicKeyVersion, ScriptPublicKeys, ScriptVec, TransactionOutpoint};
+use nidether_core::debug;
+use nidether_database::prelude::{CachePolicy, CachedDbAccess, DB, DirectDbWriter, StoreResult};
+use nidether_database::registry::DatabaseStorePrefixes;
+use nidether_hashes::Hash;
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::fmt::Display;
@@ -236,7 +236,7 @@ impl DbUtxoSetByScriptPublicKeyStore {
 }
 
 impl UtxoSetByScriptPublicKeyStoreReader for DbUtxoSetByScriptPublicKeyStore {
-    // compared to go-kaspad this gets transaction outpoints from multiple script public keys at once.
+    // compared to go-nidetherd this gets transaction outpoints from multiple script public keys at once.
     fn get_utxos_from_script_public_keys(&self, script_public_keys: ScriptPublicKeys) -> StoreResult<UtxoSetByScriptPublicKey> {
         let script_count = script_public_keys.len();
         let mut utxos_by_script_public_keys = UtxoSetByScriptPublicKey::new();
@@ -457,7 +457,7 @@ impl UtxoSetByScriptPublicKeyStore for DbUtxoSetByScriptPublicKeyStore {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kaspa_database::{create_temp_db, prelude::ConnBuilder};
+    use nidether_database::{create_temp_db, prelude::ConnBuilder};
 
     fn create_outpoint(word: u64, index: u32) -> TransactionOutpoint {
         TransactionOutpoint::new(Hash::from_u64_word(word), index)

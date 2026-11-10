@@ -1,6 +1,6 @@
 //!
 //! Tools for interfacing wallet accounts with PSKBs.
-//! (Partial Signed Kaspa Transaction Bundles).
+//! (Partial Signed Nidether Transaction Bundles).
 //!
 
 pub use crate::error::Error;
@@ -8,21 +8,21 @@ use crate::imports::*;
 use crate::tx::PaymentOutput;
 use crate::tx::PaymentOutputs;
 use futures::stream;
-use kaspa_bip32::{DerivationPath, KeyFingerprint, PrivateKey};
-use kaspa_consensus_client::UtxoEntry as ClientUTXO;
-use kaspa_consensus_core::hashing::sighash::{SigHashReusedValuesUnsync, calc_schnorr_signature_hash};
-use kaspa_consensus_core::tx::VerifiableTransaction;
-use kaspa_consensus_core::tx::{ComputeCommit, TransactionInput, UtxoEntry};
-use kaspa_txscript::extract_script_pub_key_address;
-use kaspa_txscript::opcodes::codes::OpData65;
-use kaspa_txscript::script_builder::ScriptBuilder;
-use kaspa_wallet_core::tx::{Generator, GeneratorSettings, PaymentDestination, PendingTransaction};
-pub use kaspa_wallet_pskt::bundle::Bundle;
-use kaspa_wallet_pskt::bundle::{script_sig_to_address, unlock_utxo_outputs_as_batch_transaction_pskb};
-use kaspa_wallet_pskt::prelude::KeySource;
-use kaspa_wallet_pskt::prelude::lock_script_sig_templating_bytes;
-use kaspa_wallet_pskt::prelude::{Finalizer, Inner, SignInputOk, Signature, Signer};
-pub use kaspa_wallet_pskt::pskt::{Creator, PSKT};
+use nidether_bip32::{DerivationPath, KeyFingerprint, PrivateKey};
+use nidether_consensus_client::UtxoEntry as ClientUTXO;
+use nidether_consensus_core::hashing::sighash::{SigHashReusedValuesUnsync, calc_schnorr_signature_hash};
+use nidether_consensus_core::tx::VerifiableTransaction;
+use nidether_consensus_core::tx::{ComputeCommit, TransactionInput, UtxoEntry};
+use nidether_txscript::extract_script_pub_key_address;
+use nidether_txscript::opcodes::codes::OpData65;
+use nidether_txscript::script_builder::ScriptBuilder;
+use nidether_wallet_core::tx::{Generator, GeneratorSettings, PaymentDestination, PendingTransaction};
+pub use nidether_wallet_pskt::bundle::Bundle;
+use nidether_wallet_pskt::bundle::{script_sig_to_address, unlock_utxo_outputs_as_batch_transaction_pskb};
+use nidether_wallet_pskt::prelude::KeySource;
+use nidether_wallet_pskt::prelude::lock_script_sig_templating_bytes;
+use nidether_wallet_pskt::prelude::{Finalizer, Inner, SignInputOk, Signature, Signer};
+pub use nidether_wallet_pskt::pskt::{Creator, PSKT};
 use secp256k1::schnorr;
 use secp256k1::{Message, PublicKey};
 use std::iter;
@@ -348,7 +348,7 @@ pub fn pskt_to_pending_transaction(
         },
         Err(e) => return Err(Error::PendingTransactionFromPSKTError(e.to_string())),
     };
-    let output: &Vec<kaspa_consensus_core::tx::TransactionOutput> = &signed_tx.outputs;
+    let output: &Vec<nidether_consensus_core::tx::TransactionOutput> = &signed_tx.outputs;
     if output.is_empty() {
         return Err(Error::Custom("0 outputs pskt is not supported".to_string()));
         // todo support 0 outputs
@@ -413,7 +413,7 @@ pub fn pskt_to_pending_transaction(
         1,
         0,
         0,
-        kaspa_wallet_core::tx::DataKind::Final,
+        nidether_wallet_core::tx::DataKind::Final,
     )?;
 
     Ok(pending_tx)
@@ -423,7 +423,7 @@ pub fn pskt_to_pending_transaction(
 // different parameters sets.
 pub enum CommitRevealBatchKind {
     Manual { hop_payment: PaymentDestination, destination_payment: PaymentDestination },
-    Parameterized { address: Address, commit_amount_sompi: u64 },
+    Parameterized { address: Address, commit_amount_senther: u64 },
 }
 
 struct BundleCommitRevealConfig {
@@ -437,7 +437,7 @@ struct BundleCommitRevealConfig {
 // Create signed atomic commit reveal PSKB.
 pub async fn commit_reveal_batch_bundle(
     batch_config: CommitRevealBatchKind,
-    reveal_fee_sompi: u64,
+    reveal_fee_senther: u64,
     script_sig: Vec<u8>,
     payload: Option<Vec<u8>>,
     fee_rate: Option<f64>,
@@ -473,18 +473,18 @@ pub async fn commit_reveal_batch_bundle(
                 payment_outputs,
             }
         }
-        CommitRevealBatchKind::Parameterized { address, commit_amount_sompi } => {
+        CommitRevealBatchKind::Parameterized { address, commit_amount_senther } => {
             let redeem_script = lock_script_sig_templating_bytes(script_sig.to_vec(), Some(&address.payload))
                 .map_err(|_| Error::RevealRedeemScriptTemplateError)?;
 
             let lock_address = script_sig_to_address(&redeem_script, network_id.into())?;
 
-            let amt_reveal: u64 = commit_amount_sompi - reveal_fee_sompi;
+            let amt_reveal: u64 = commit_amount_senther - reveal_fee_senther;
 
             BundleCommitRevealConfig {
                 address_commit: lock_address.clone(),
                 addresses_reveal: vec![address.clone()],
-                commit_destination: PaymentDestination::from(PaymentOutput::new(lock_address, commit_amount_sompi)),
+                commit_destination: PaymentDestination::from(PaymentOutput::new(lock_address, commit_amount_senther)),
                 redeem_script,
                 payment_outputs: PaymentOutputs { outputs: vec![PaymentOutput::new(address.clone(), amt_reveal)] },
             }

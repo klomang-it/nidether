@@ -1,6 +1,6 @@
-use kaspa_core::warn;
-use kaspa_p2p_lib::{Router, common::ProtocolError};
-use kaspa_utils::any::type_name_short;
+use nidether_core::warn;
+use nidether_p2p_lib::{Router, common::ProtocolError};
+use nidether_utils::any::type_name_short;
 use std::sync::Arc;
 
 #[async_trait::async_trait]

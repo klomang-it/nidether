@@ -7,7 +7,7 @@ use workflow_serializer::prelude::*;
 #[serde(rename_all = "camelCase")]
 pub enum RpcAcceptingBlock {
     /// Identifies the particular accepting block to query.
-    Hash(#[serde(with = "kaspa_utils::serde_bytes_fixed_ref")] RpcHash),
+    Hash(#[serde(with = "nidether_utils::serde_bytes_fixed_ref")] RpcHash),
     /// The exact DAA score of the accepting block in the node's current virtual selected-parent chain.
     /// A reorg can change a transaction's accepting block and invalidate a previously observed score.
     DaaScore(u64),
@@ -45,7 +45,7 @@ impl Deserializer for RpcAcceptingBlock {
 mod tests {
     use super::*;
     use crate::{GetTransactionsByAcceptingBlockRequest, GetTransactionsByAcceptingBlockResponse, RpcOptionalTransaction};
-    use kaspa_consensus_core::{
+    use nidether_consensus_core::{
         subnets::SUBNETWORK_ID_NATIVE,
         tx::{
             CovenantBinding, ScriptPublicKey, SignableTransaction, Transaction, TransactionInput, TransactionOutpoint,

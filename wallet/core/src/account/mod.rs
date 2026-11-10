@@ -7,9 +7,9 @@ pub mod descriptor;
 pub mod kind;
 pub mod pskb;
 pub mod variants;
-use kaspa_hashes::Hash;
-use kaspa_wallet_pskt::bundle::Bundle;
 pub use kind::*;
+use nidether_hashes::Hash;
+use nidether_wallet_pskt::bundle::Bundle;
 use pskb::{
     PSKBSigner, PSKTGenerator, bundle_from_pskt_generator, bundle_to_finalizer_stream, commit_reveal_batch_bundle,
     pskb_signer_for_address, pskt_to_pending_transaction,
@@ -26,10 +26,10 @@ use crate::tx::PaymentOutput;
 use crate::tx::{Fees, Generator, GeneratorSettings, GeneratorSummary, PaymentDestination, PendingTransaction, Signer};
 use crate::utxo::UtxoContextBinding;
 use crate::utxo::balance::{AtomicBalance, BalanceStrings};
-use kaspa_bip32::{ChildNumber, ExtendedPrivateKey, PrivateKey};
-use kaspa_consensus_client::UtxoEntry;
-use kaspa_consensus_client::UtxoEntryReference;
-use kaspa_wallet_keys::derivation::gen0::WalletDerivationManagerV0;
+use nidether_bip32::{ChildNumber, ExtendedPrivateKey, PrivateKey};
+use nidether_consensus_client::UtxoEntry;
+use nidether_consensus_client::UtxoEntryReference;
+use nidether_wallet_keys::derivation::gen0::WalletDerivationManagerV0;
 use workflow_core::abortable::Abortable;
 
 /// Notification callback type used by [`Account::sweep`] and [`Account::send`].
@@ -307,7 +307,7 @@ pub trait Account: AnySync + Send + Sync + 'static {
         fee_rate: Option<f64>,
         abortable: &Abortable,
         notifier: Option<GenerationNotifier>,
-    ) -> Result<(GeneratorSummary, Vec<kaspa_hashes::Hash>)> {
+    ) -> Result<(GeneratorSummary, Vec<nidether_hashes::Hash>)> {
         let keydata = self.prv_key_data(wallet_secret).await?;
         let signer = Arc::new(Signer::new(self.clone().as_dyn_arc(), keydata, payment_secret));
         let settings = GeneratorSettings::try_new_with_account(
@@ -340,18 +340,18 @@ pub trait Account: AnySync + Send + Sync + 'static {
         self: Arc<Self>,
         destination: PaymentDestination,
         fee_rate: Option<f64>,
-        priority_fee_sompi: Fees,
+        priority_fee_senther: Fees,
         payload: Option<Vec<u8>>,
         wallet_secret: Secret,
         payment_secret: Option<Secret>,
         abortable: &Abortable,
         notifier: Option<GenerationNotifier>,
-    ) -> Result<(GeneratorSummary, Vec<kaspa_hashes::Hash>)> {
+    ) -> Result<(GeneratorSummary, Vec<nidether_hashes::Hash>)> {
         let keydata = self.prv_key_data(wallet_secret).await?;
         let signer = Arc::new(Signer::new(self.clone().as_dyn_arc(), keydata, payment_secret));
 
         let settings =
-            GeneratorSettings::try_new_with_account(self.clone().as_dyn_arc(), destination, fee_rate, priority_fee_sompi, payload)?;
+            GeneratorSettings::try_new_with_account(self.clone().as_dyn_arc(), destination, fee_rate, priority_fee_senther, payload)?;
 
         let generator = Generator::try_new(settings, Some(signer), Some(abortable))?;
 
@@ -378,13 +378,13 @@ pub trait Account: AnySync + Send + Sync + 'static {
         wallet_secret: Secret,
         payment_secret: Option<Secret>,
         fee_rate: Option<f64>,
-        reveal_fee_sompi: u64,
+        reveal_fee_senther: u64,
         payload: Option<Vec<u8>>,
         abortable: &Abortable,
     ) -> Result<Bundle, Error> {
         commit_reveal_batch_bundle(
             pskb::CommitRevealBatchKind::Manual { hop_payment: start_destination, destination_payment: end_destination },
-            reveal_fee_sompi,
+            reveal_fee_senther,
             script_sig,
             payload,
             fee_rate,
@@ -402,15 +402,15 @@ pub trait Account: AnySync + Send + Sync + 'static {
         script_sig: Vec<u8>,
         wallet_secret: Secret,
         payment_secret: Option<Secret>,
-        commit_amount_sompi: u64,
+        commit_amount_senther: u64,
         fee_rate: Option<f64>,
-        reveal_fee_sompi: u64,
+        reveal_fee_senther: u64,
         payload: Option<Vec<u8>>,
         abortable: &Abortable,
     ) -> Result<Bundle, Error> {
         commit_reveal_batch_bundle(
-            pskb::CommitRevealBatchKind::Parameterized { address, commit_amount_sompi },
-            reveal_fee_sompi,
+            pskb::CommitRevealBatchKind::Parameterized { address, commit_amount_senther },
+            reveal_fee_senther,
             script_sig,
             payload,
             fee_rate,
@@ -426,14 +426,14 @@ pub trait Account: AnySync + Send + Sync + 'static {
         self: Arc<Self>,
         destination: PaymentDestination,
         fee_rate: Option<f64>,
-        priority_fee_sompi: Fees,
+        priority_fee_senther: Fees,
         payload: Option<Vec<u8>>,
         wallet_secret: Secret,
         payment_secret: Option<Secret>,
         abortable: &Abortable,
     ) -> Result<Bundle, Error> {
         let settings =
-            GeneratorSettings::try_new_with_account(self.clone().as_dyn_arc(), destination, fee_rate, priority_fee_sompi, payload)?;
+            GeneratorSettings::try_new_with_account(self.clone().as_dyn_arc(), destination, fee_rate, priority_fee_senther, payload)?;
         let keydata = self.prv_key_data(wallet_secret).await?;
         let signer = Arc::new(PSKBSigner::new(self.clone().as_dyn_arc(), keydata, payment_secret));
         let generator = Generator::try_new(settings, None, Some(abortable))?;
@@ -494,8 +494,8 @@ pub trait Account: AnySync + Send + Sync + 'static {
         Ok(ids)
     }
 
-    async fn get_utxos(self: Arc<Self>, addresses: Option<Vec<Address>>, min_amount_sompi: Option<u64>) -> Result<Vec<UtxoEntry>> {
-        let utxos = self.utxo_context().get_utxos(addresses, min_amount_sompi).await?;
+    async fn get_utxos(self: Arc<Self>, addresses: Option<Vec<Address>>, min_amount_senther: Option<u64>) -> Result<Vec<UtxoEntry>> {
+        let utxos = self.utxo_context().get_utxos(addresses, min_amount_senther).await?;
         Ok(utxos)
     }
 
@@ -503,15 +503,15 @@ pub trait Account: AnySync + Send + Sync + 'static {
     async fn transfer(
         self: Arc<Self>,
         destination_account_id: AccountId,
-        transfer_amount_sompi: u64,
+        transfer_amount_senther: u64,
         fee_rate: Option<f64>,
-        priority_fee_sompi: Fees,
+        priority_fee_senther: Fees,
         wallet_secret: Secret,
         payment_secret: Option<Secret>,
         abortable: &Abortable,
         notifier: Option<GenerationNotifier>,
         guard: &WalletGuard,
-    ) -> Result<(GeneratorSummary, Vec<kaspa_hashes::Hash>)> {
+    ) -> Result<(GeneratorSummary, Vec<nidether_hashes::Hash>)> {
         let keydata = self.prv_key_data(wallet_secret).await?;
         let signer = Arc::new(Signer::new(self.clone().as_dyn_arc(), keydata, payment_secret));
 
@@ -522,14 +522,14 @@ pub trait Account: AnySync + Send + Sync + 'static {
             .ok_or_else(|| Error::AccountNotFound(destination_account_id))?;
 
         let destination_address = destination_account.receive_address()?;
-        let final_transaction_destination = PaymentDestination::from(PaymentOutput::new(destination_address, transfer_amount_sompi));
+        let final_transaction_destination = PaymentDestination::from(PaymentOutput::new(destination_address, transfer_amount_senther));
         let final_transaction_payload = None;
 
         let settings = GeneratorSettings::try_new_with_account(
             self.clone().as_dyn_arc(),
             final_transaction_destination,
             fee_rate,
-            priority_fee_sompi,
+            priority_fee_senther,
             final_transaction_payload,
         )?
         .utxo_context_transfer(destination_account.utxo_context());
@@ -555,11 +555,12 @@ pub trait Account: AnySync + Send + Sync + 'static {
         self: Arc<Self>,
         destination: PaymentDestination,
         fee_rate: Option<f64>,
-        priority_fee_sompi: Fees,
+        priority_fee_senther: Fees,
         payload: Option<Vec<u8>>,
         abortable: &Abortable,
     ) -> Result<GeneratorSummary> {
-        let settings = GeneratorSettings::try_new_with_account(self.as_dyn_arc(), destination, fee_rate, priority_fee_sompi, payload)?;
+        let settings =
+            GeneratorSettings::try_new_with_account(self.as_dyn_arc(), destination, fee_rate, priority_fee_senther, payload)?;
 
         let generator = Generator::try_new(settings, None, Some(abortable))?;
 
@@ -881,12 +882,12 @@ mod tests {
     use super::ExtendedPrivateKey;
     use super::create_private_keys;
     use crate::imports::LEGACY_ACCOUNT_KIND;
-    use kaspa_addresses::Address;
-    use kaspa_addresses::Prefix;
-    use kaspa_bip32::PrivateKey;
-    use kaspa_bip32::SecretKeyExt;
-    use kaspa_bip32::secp256k1::SecretKey;
-    use kaspa_wallet_keys::derivation::gen0::PubkeyDerivationManagerV0;
+    use nidether_addresses::Address;
+    use nidether_addresses::Prefix;
+    use nidether_bip32::PrivateKey;
+    use nidether_bip32::SecretKeyExt;
+    use nidether_bip32::secp256k1::SecretKey;
+    use nidether_wallet_keys::derivation::gen0::PubkeyDerivationManagerV0;
     use std::str::FromStr;
 
     fn gen0_receive_addresses() -> Vec<&'static str> {

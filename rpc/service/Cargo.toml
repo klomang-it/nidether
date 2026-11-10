@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-rpc-service"
-description = "Kaspa RPC service"
+name = "nidether-rpc-service"
+description = "Nidether RPC service"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -10,26 +10,26 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-kaspa-addresses.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-consensus-notify.workspace = true
-kaspa-consensusmanager.workspace = true
-kaspa-core.workspace = true
-kaspa-hashes.workspace = true
-kaspa-index-core.workspace = true
-kaspa-math = { workspace = true, features = ["std"] }
-kaspa-mining.workspace = true
-kaspa-notify.workspace = true
-kaspa-p2p-flows.workspace = true
-kaspa-p2p-lib.workspace = true
-kaspa-p2p-mining.workspace = true
-kaspa-perf-monitor.workspace = true
-kaspa-rpc-core.workspace = true
-kaspa-system-info.workspace = true
-kaspa-txscript.workspace = true
-kaspa-utils = { workspace = true, features = ["expiring-cache", "triggers"] }
-kaspa-utils-tower.workspace = true
-kaspa-utxoindex.workspace = true
+nidether-addresses.workspace = true
+nidether-consensus-core.workspace = true
+nidether-consensus-notify.workspace = true
+nidether-consensusmanager.workspace = true
+nidether-core.workspace = true
+nidether-hashes.workspace = true
+nidether-index-core.workspace = true
+nidether-math = { workspace = true, features = ["std"] }
+nidether-mining.workspace = true
+nidether-notify.workspace = true
+nidether-p2p-flows.workspace = true
+nidether-p2p-lib.workspace = true
+nidether-p2p-mining.workspace = true
+nidether-perf-monitor.workspace = true
+nidether-rpc-core.workspace = true
+nidether-system-info.workspace = true
+nidether-txscript.workspace = true
+nidether-utils = { workspace = true, features = ["expiring-cache", "triggers"] }
+nidether-utils-tower.workspace = true
+nidether-utxoindex.workspace = true
 
 async-trait.workspace = true
 log.workspace = true

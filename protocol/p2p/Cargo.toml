@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-p2p-lib"
-description = "Kaspa p2p library"
+name = "nidether-p2p-lib"
+description = "Nidether p2p library"
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -13,21 +13,21 @@ repository.workspace = true
 path = "./src/lib.rs"
 
 [[bin]]
-name = "kaspa_p2p_client"
+name = "nidether_p2p_client"
 path = "./src/bin/client.rs"
 
 [[bin]]
-name = "kaspa_p2p_server"
+name = "nidether_p2p_server"
 path = "./src/bin/server.rs"
 
 [dependencies]
-kaspa-core.workspace = true
-kaspa-consensus-core.workspace = true
-kaspa-mining-errors.workspace = true
-kaspa-hashes.workspace = true
-kaspa-math = { workspace = true, features = ["std"] }
-kaspa-utils = { workspace = true, features = ["peer-id"] }
-kaspa-utils-tower.workspace = true
+nidether-core.workspace = true
+nidether-consensus-core.workspace = true
+nidether-mining-errors.workspace = true
+nidether-hashes.workspace = true
+nidether-math = { workspace = true, features = ["std"] }
+nidether-utils = { workspace = true, features = ["peer-id"] }
+nidether-utils-tower.workspace = true
 
 borsh.workspace = true
 ctrlc.workspace = true

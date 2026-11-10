@@ -1,12 +1,12 @@
 use std::sync::Arc;
 
-use kaspa_consensus_core::BlockHasher;
-use kaspa_database::prelude::CachePolicy;
-use kaspa_database::prelude::DB;
-use kaspa_database::prelude::StoreError;
-use kaspa_database::prelude::{BatchDbWriter, CachedDbAccess, DirectDbWriter};
-use kaspa_database::registry::DatabaseStorePrefixes;
-use kaspa_hashes::Hash;
+use nidether_consensus_core::BlockHasher;
+use nidether_database::prelude::CachePolicy;
+use nidether_database::prelude::DB;
+use nidether_database::prelude::StoreError;
+use nidether_database::prelude::{BatchDbWriter, CachedDbAccess, DirectDbWriter};
+use nidether_database::registry::DatabaseStorePrefixes;
+use nidether_hashes::Hash;
 use rocksdb::WriteBatch;
 
 pub trait PruningSamplesStoreReader {

@@ -1,7 +1,7 @@
 use crate::pb as protowire;
-use kaspa_consensus_core::header::CompressedParents;
-use kaspa_consensus_core::{BlueWorkType, header::Header};
-use kaspa_hashes::Hash;
+use nidether_consensus_core::header::CompressedParents;
+use nidether_consensus_core::{BlueWorkType, header::Header};
+use nidether_hashes::Hash;
 
 use super::error::ConversionError;
 use super::option::TryIntoOptionEx;
@@ -77,7 +77,7 @@ impl TryFrom<protowire::BlockHeader> for Header {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kaspa_consensus_core::errors::header::CompressedParentsError;
+    use nidether_consensus_core::errors::header::CompressedParentsError;
 
     #[test]
     fn compressed_parents_wire_roundtrip() {

@@ -1,16 +1,16 @@
 use std::{collections::HashSet, ops::RangeInclusive, sync::Arc};
 
-use kaspa_consensus_core::{
+use nidether_consensus_core::{
     BlockHashSet,
     tx::{ScriptPublicKey, ScriptPublicKeys, TransactionOutpoint},
 };
-use kaspa_core::trace;
-use kaspa_database::{
+use nidether_core::trace;
+use nidether_database::{
     prelude::{CachePolicy, DB, StoreResult},
     registry::DatabaseStorePrefixes,
 };
-use kaspa_hashes::Hash;
-use kaspa_index_core::indexed_utxos::{
+use nidether_hashes::Hash;
+use nidether_index_core::indexed_utxos::{
     BalanceByScriptPublicKey, CovenantUtxoChanges, CovenantUtxoPageCursor, OrderedCovenantUtxoEntriesPage, OrderedUtxoEntriesPage,
     UtxoPageCursor,
 };
@@ -67,19 +67,19 @@ impl Store {
         // whether the UTXO index DB has already been populated.
         let tips_exist = match self.utxoindex_tips_store.get() {
             Ok(_) => true,
-            Err(kaspa_database::prelude::StoreError::KeyNotFound(_)) => false,
+            Err(nidether_database::prelude::StoreError::KeyNotFound(_)) => false,
             Err(err) => return Err(UtxoIndexError::StoreAccessError(err)),
         };
 
         let supply_exists = match self.circulating_supply_store.get() {
             Ok(_) => true,
-            Err(kaspa_database::prelude::StoreError::KeyNotFound(_)) => false,
+            Err(nidether_database::prelude::StoreError::KeyNotFound(_)) => false,
             Err(err) => return Err(UtxoIndexError::StoreAccessError(err)),
         };
 
         match self.db_version_store.get() {
             Ok(meta) => Ok(meta.version != UTXOINDEX_DB_VERSION),
-            Err(kaspa_database::prelude::StoreError::KeyNotFound(_)) => Ok(tips_exist || supply_exists),
+            Err(nidether_database::prelude::StoreError::KeyNotFound(_)) => Ok(tips_exist || supply_exists),
             Err(err) => Err(UtxoIndexError::StoreAccessError(err)),
         }
     }
@@ -87,7 +87,7 @@ impl Store {
     pub fn ensure_db_version_current(&mut self) -> UtxoIndexResult<()> {
         match self.db_version_store.get() {
             Ok(meta) if meta.version == UTXOINDEX_DB_VERSION => Ok(()),
-            Ok(_) | Err(kaspa_database::prelude::StoreError::KeyNotFound(_)) => {
+            Ok(_) | Err(nidether_database::prelude::StoreError::KeyNotFound(_)) => {
                 self.db_version_store.set(UtxoIndexDbMetaData { version: UTXOINDEX_DB_VERSION })?;
                 Ok(())
             }
@@ -263,8 +263,8 @@ impl Store {
 mod tests {
     use super::*;
     use crate::core::model::{CompactUtxoEntry, CovenantUtxoChanges, UtxoEntryKeySuffixRecord};
-    use kaspa_consensus_core::tx::{ScriptPublicKey, TransactionOutpoint};
-    use kaspa_database::{create_temp_db, prelude::ConnBuilder};
+    use nidether_consensus_core::tx::{ScriptPublicKey, TransactionOutpoint};
+    use nidether_database::{create_temp_db, prelude::ConnBuilder};
 
     fn covenant_changes(id: Hash, rows: Vec<(ScriptPublicKey, u64, TransactionOutpoint)>, removed: bool) -> CovenantUtxoChanges {
         let mut changes = CovenantUtxoChanges::new();

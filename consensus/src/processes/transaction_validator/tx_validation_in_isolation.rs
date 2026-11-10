@@ -2,11 +2,11 @@ use super::{
     TransactionValidator,
     errors::{TxResult, TxRuleError},
 };
-use crate::constants::{MAX_SOMPI, TX_VERSION_TOCCATA};
-use kaspa_consensus_core::subnets::{
+use crate::constants::{MAX_SENTHER, TX_VERSION_TOCCATA};
+use nidether_consensus_core::subnets::{
     CoinbaseSubnetwork, NativeSubnetwork, SUBNETWORK_NAMESPACE_LEN, SUBNETWORK_ZERO_TAIL_LEN, Subnetwork,
 };
-use kaspa_consensus_core::tx::Transaction;
+use nidether_consensus_core::tx::Transaction;
 use std::collections::HashSet;
 
 impl TransactionValidator {
@@ -14,7 +14,7 @@ impl TransactionValidator {
     /// context -- header or utxo. **Note** that any check performed here should be moved to
     /// header contextual validation if it becomes HF activation dependent. This is bcs we rely
     /// on checks here to be truly independent and avoid calling it multiple times wherever possible
-    /// (e.g., BBT relies on mempool in isolation checks even though virtual daa score might have changed)   
+    /// (e.g., BBT relies on mempool in isolation checks even though virtual daa score might have changed)
     pub fn validate_tx_in_isolation(&self, tx: &Transaction) -> TxResult<()> {
         self.check_transaction_inputs_in_isolation(tx)?;
         self.check_transaction_outputs_in_isolation(tx)?;
@@ -151,7 +151,7 @@ fn check_transaction_output_value_ranges(tx: &Transaction) -> TxResult<()> {
             return Err(TxRuleError::TxOutZero(i));
         }
 
-        if output.value > MAX_SOMPI {
+        if output.value > MAX_SENTHER {
             return Err(TxRuleError::TxOutTooHigh(i));
         }
 
@@ -161,7 +161,7 @@ fn check_transaction_output_value_ranges(tx: &Transaction) -> TxResult<()> {
             return Err(TxRuleError::OutputsValueOverflow);
         }
 
-        if total > MAX_SOMPI {
+        if total > MAX_SENTHER {
             return Err(TxRuleError::TotalTxOutTooHigh);
         }
     }
@@ -216,7 +216,7 @@ fn check_tx_version_specific_fields(tx: &Transaction) -> TxResult<()> {
 
 #[cfg(test)]
 mod tests {
-    use kaspa_consensus_core::{
+    use nidether_consensus_core::{
         constants::{TX_VERSION, TX_VERSION_TOCCATA},
         subnets::{SUBNETWORK_ID_COINBASE, SUBNETWORK_ID_NATIVE, SubnetworkId},
         tx::{
@@ -224,7 +224,7 @@ mod tests {
             scriptvec,
         },
     };
-    use kaspa_core::assert_match;
+    use nidether_core::assert_match;
 
     use crate::{
         params::MAINNET_PARAMS,
@@ -388,8 +388,8 @@ mod tests {
 
     #[test]
     fn check_transaction_subnetwork_shape() {
-        use kaspa_consensus_core::subnets::{SUBNETWORK_ID_SIZE, SUBNETWORK_NAMESPACE_LEN, SUBNETWORK_ZERO_TAIL_LEN, SubnetworkId};
-        use kaspa_consensus_core::tx::TransactionOutpoint;
+        use nidether_consensus_core::subnets::{SUBNETWORK_ID_SIZE, SUBNETWORK_NAMESPACE_LEN, SUBNETWORK_ZERO_TAIL_LEN, SubnetworkId};
+        use nidether_consensus_core::tx::TransactionOutpoint;
 
         fn sid(namespace: [u8; SUBNETWORK_NAMESPACE_LEN], tail: [u8; SUBNETWORK_ZERO_TAIL_LEN]) -> SubnetworkId {
             let mut bytes = [0u8; SUBNETWORK_ID_SIZE];

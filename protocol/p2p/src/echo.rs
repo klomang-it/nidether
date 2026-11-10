@@ -1,11 +1,11 @@
 use crate::{
-    IncomingRoute, KaspadMessagePayloadType, Router,
+    IncomingRoute, NidetherdMessagePayloadType, Router,
     common::ProtocolError,
     core::adaptor::ConnectionInitializer,
-    handshake::KaspadHandshake,
+    handshake::NidetherdHandshake,
     pb::{self, VersionMessage},
 };
-use kaspa_core::{debug, time::unix_now, trace, warn};
+use nidether_core::{debug, time::unix_now, trace, warn};
 use std::sync::Arc;
 use tonic::async_trait;
 use uuid::Uuid;
@@ -21,49 +21,49 @@ impl EchoFlow {
         // Subscribe to messages
         trace!("EchoFlow, subscribe to all p2p messages");
         let receiver = router.subscribe(vec![
-            KaspadMessagePayloadType::Addresses,
-            KaspadMessagePayloadType::Block,
-            KaspadMessagePayloadType::Transaction,
-            KaspadMessagePayloadType::BlockLocator,
-            KaspadMessagePayloadType::RequestAddresses,
-            KaspadMessagePayloadType::RequestRelayBlocks,
-            KaspadMessagePayloadType::RequestTransactions,
-            KaspadMessagePayloadType::IbdBlock,
-            KaspadMessagePayloadType::InvRelayBlock,
-            KaspadMessagePayloadType::InvTransactions,
-            KaspadMessagePayloadType::Ping,
-            KaspadMessagePayloadType::Pong,
-            // KaspadMessagePayloadType::Verack,
-            // KaspadMessagePayloadType::Version,
-            // KaspadMessagePayloadType::Ready,
-            KaspadMessagePayloadType::TransactionNotFound,
-            KaspadMessagePayloadType::Reject,
-            KaspadMessagePayloadType::PruningPointUtxoSetChunk,
-            KaspadMessagePayloadType::RequestIbdBlocks,
-            KaspadMessagePayloadType::UnexpectedPruningPoint,
-            KaspadMessagePayloadType::IbdBlockLocator,
-            KaspadMessagePayloadType::IbdBlockLocatorHighestHash,
-            KaspadMessagePayloadType::RequestNextPruningPointUtxoSetChunk,
-            KaspadMessagePayloadType::DonePruningPointUtxoSetChunks,
-            KaspadMessagePayloadType::IbdBlockLocatorHighestHashNotFound,
-            KaspadMessagePayloadType::BlockWithTrustedData,
-            KaspadMessagePayloadType::DoneBlocksWithTrustedData,
-            KaspadMessagePayloadType::RequestPruningPointAndItsAnticone,
-            KaspadMessagePayloadType::BlockHeaders,
-            KaspadMessagePayloadType::RequestNextHeaders,
-            KaspadMessagePayloadType::DoneHeaders,
-            KaspadMessagePayloadType::RequestPruningPointUtxoSet,
-            KaspadMessagePayloadType::RequestHeaders,
-            KaspadMessagePayloadType::RequestBlockLocator,
-            KaspadMessagePayloadType::PruningPoints,
-            KaspadMessagePayloadType::RequestPruningPointProof,
-            KaspadMessagePayloadType::PruningPointProof,
-            KaspadMessagePayloadType::BlockWithTrustedDataV4,
-            KaspadMessagePayloadType::TrustedData,
-            KaspadMessagePayloadType::RequestIbdChainBlockLocator,
-            KaspadMessagePayloadType::IbdChainBlockLocator,
-            KaspadMessagePayloadType::RequestAntipast,
-            KaspadMessagePayloadType::RequestNextPruningPointAndItsAnticoneBlocks,
+            NidetherdMessagePayloadType::Addresses,
+            NidetherdMessagePayloadType::Block,
+            NidetherdMessagePayloadType::Transaction,
+            NidetherdMessagePayloadType::BlockLocator,
+            NidetherdMessagePayloadType::RequestAddresses,
+            NidetherdMessagePayloadType::RequestRelayBlocks,
+            NidetherdMessagePayloadType::RequestTransactions,
+            NidetherdMessagePayloadType::IbdBlock,
+            NidetherdMessagePayloadType::InvRelayBlock,
+            NidetherdMessagePayloadType::InvTransactions,
+            NidetherdMessagePayloadType::Ping,
+            NidetherdMessagePayloadType::Pong,
+            // NidetherdMessagePayloadType::Verack,
+            // NidetherdMessagePayloadType::Version,
+            // NidetherdMessagePayloadType::Ready,
+            NidetherdMessagePayloadType::TransactionNotFound,
+            NidetherdMessagePayloadType::Reject,
+            NidetherdMessagePayloadType::PruningPointUtxoSetChunk,
+            NidetherdMessagePayloadType::RequestIbdBlocks,
+            NidetherdMessagePayloadType::UnexpectedPruningPoint,
+            NidetherdMessagePayloadType::IbdBlockLocator,
+            NidetherdMessagePayloadType::IbdBlockLocatorHighestHash,
+            NidetherdMessagePayloadType::RequestNextPruningPointUtxoSetChunk,
+            NidetherdMessagePayloadType::DonePruningPointUtxoSetChunks,
+            NidetherdMessagePayloadType::IbdBlockLocatorHighestHashNotFound,
+            NidetherdMessagePayloadType::BlockWithTrustedData,
+            NidetherdMessagePayloadType::DoneBlocksWithTrustedData,
+            NidetherdMessagePayloadType::RequestPruningPointAndItsAnticone,
+            NidetherdMessagePayloadType::BlockHeaders,
+            NidetherdMessagePayloadType::RequestNextHeaders,
+            NidetherdMessagePayloadType::DoneHeaders,
+            NidetherdMessagePayloadType::RequestPruningPointUtxoSet,
+            NidetherdMessagePayloadType::RequestHeaders,
+            NidetherdMessagePayloadType::RequestBlockLocator,
+            NidetherdMessagePayloadType::PruningPoints,
+            NidetherdMessagePayloadType::RequestPruningPointProof,
+            NidetherdMessagePayloadType::PruningPointProof,
+            NidetherdMessagePayloadType::BlockWithTrustedDataV4,
+            NidetherdMessagePayloadType::TrustedData,
+            NidetherdMessagePayloadType::RequestIbdChainBlockLocator,
+            NidetherdMessagePayloadType::IbdChainBlockLocator,
+            NidetherdMessagePayloadType::RequestAntipast,
+            NidetherdMessagePayloadType::RequestNextPruningPointAndItsAnticoneBlocks,
         ]);
         let mut echo_flow = EchoFlow { router, receiver };
         debug!("EchoFlow, start app-layer receiving loop");
@@ -79,7 +79,7 @@ impl EchoFlow {
         });
     }
 
-    async fn call(&self, msg: pb::KaspadMessage) -> bool {
+    async fn call(&self, msg: pb::NidetherdMessage) -> bool {
         // echo
         trace!("EchoFlow, got message:{:?}", msg);
         self.router.enqueue(msg).await.is_ok()
@@ -100,7 +100,7 @@ fn build_dummy_version_message() -> VersionMessage {
         user_agent: String::new(),
         disable_relay_tx: false,
         subnetwork_id: None,
-        network: "kaspa-mainnet".to_string(),
+        network: "nidether-mainnet".to_string(),
     }
 }
 
@@ -118,7 +118,7 @@ impl ConnectionInitializer for EchoFlowInitializer {
         //
 
         // Build the handshake object and subscribe to handshake messages
-        let mut handshake = KaspadHandshake::new(&router);
+        let mut handshake = NidetherdHandshake::new(&router);
 
         // We start the router receive loop only after we registered to handshake routes
         router.start();
@@ -149,12 +149,12 @@ mod tests {
 
     use super::*;
     use crate::{Adaptor, Hub};
-    use kaspa_core::debug;
-    use kaspa_utils::networking::NetAddress;
+    use nidether_core::debug;
+    use nidether_utils::networking::NetAddress;
 
     #[tokio::test]
     async fn test_handshake() {
-        kaspa_core::log::try_init_logger("debug");
+        nidether_core::log::try_init_logger("debug");
 
         let address1 = NetAddress::from_str("[::1]:50053").unwrap();
         let adaptor1 = Adaptor::bidirectional(address1, Hub::new(), Arc::new(EchoFlowInitializer::new()), Default::default()).unwrap();

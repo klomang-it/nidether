@@ -8,8 +8,8 @@ use crate::imports::*;
 use crate::result::Result;
 use crate::tx::{Fees, PaymentDestination};
 use crate::utxo::{UtxoContext, UtxoEntryReference, UtxoIterator};
-use kaspa_addresses::Address;
-use kaspa_consensus_core::tx::ComputeCommit;
+use nidether_addresses::Address;
+use nidether_consensus_core::tx::ComputeCommit;
 use workflow_core::channel::Multiplexer;
 
 pub struct GeneratorSettings {

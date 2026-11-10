@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-wrpc-vcc-v2"
-description = "Kaspa VCCV2 example"
+name = "nidether-wrpc-vcc-v2"
+description = "Nidether VCCV2 example"
 publish = false
 rust-version.workspace = true
 version.workspace = true
@@ -12,10 +12,10 @@ repository.workspace = true
 
 [dependencies]
 futures.workspace = true
-kaspa-rpc-core.workspace = true
-kaspa-wrpc-client.workspace = true
-kaspa-addresses.workspace = true
-kaspa-consensus-core.workspace = true
+nidether-rpc-core.workspace = true
+nidether-wrpc-client.workspace = true
+nidether-addresses.workspace = true
+nidether-consensus-core.workspace = true
 tokio.workspace = true
 
 

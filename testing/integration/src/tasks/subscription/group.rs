@@ -10,9 +10,9 @@ use crate::{
 };
 use async_trait::async_trait;
 use itertools::{Itertools, chain};
-use kaspa_addresses::Address;
-use kaspa_notify::scope::Scope;
-use kaspa_utils::triggers::SingleTrigger;
+use nidether_addresses::Address;
+use nidether_notify::scope::Scope;
+use nidether_utils::triggers::SingleTrigger;
 use std::sync::Arc;
 use tokio::task::JoinHandle;
 

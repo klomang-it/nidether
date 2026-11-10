@@ -1,6 +1,6 @@
-use kaspa_wallet_core::account::BIP32_ACCOUNT_KIND;
-use kaspa_wallet_core::account::LEGACY_ACCOUNT_KIND;
-use kaspa_wallet_core::account::MULTISIG_ACCOUNT_KIND;
+use nidether_wallet_core::account::BIP32_ACCOUNT_KIND;
+use nidether_wallet_core::account::LEGACY_ACCOUNT_KIND;
+use nidether_wallet_core::account::MULTISIG_ACCOUNT_KIND;
 
 use crate::imports::*;
 use crate::wizards;
@@ -11,7 +11,7 @@ pub struct Account;
 
 impl Account {
     async fn main(self: Arc<Self>, ctx: &Arc<dyn Context>, mut argv: Vec<String>, _cmd: &str) -> Result<()> {
-        let ctx = ctx.clone().downcast_arc::<KaspaCli>()?;
+        let ctx = ctx.clone().downcast_arc::<NidetherCli>()?;
         let wallet = ctx.wallet();
 
         if !wallet.is_open() {
@@ -122,7 +122,7 @@ impl Account {
                                             tprintln!(
                                                 ctx_,
                                                 "Scan detected {} KAS at index {}; transfer txid: {}",
-                                                sompi_to_kaspa_string(balance),
+                                                senther_to_nidether_string(balance),
                                                 processed,
                                                 txid
                                             );
@@ -131,7 +131,7 @@ impl Account {
                                                 ctx_,
                                                 "Scanned {} derivations, found {} KAS",
                                                 processed,
-                                                sompi_to_kaspa_string(balance)
+                                                senther_to_nidether_string(balance)
                                             );
                                         } else {
                                             tprintln!(ctx_, "Please wait... scanning for account UTXOs...");
@@ -247,7 +247,7 @@ impl Account {
         Ok(())
     }
 
-    async fn display_help(self: Arc<Self>, ctx: Arc<KaspaCli>, _argv: Vec<String>) -> Result<()> {
+    async fn display_help(self: Arc<Self>, ctx: Arc<NidetherCli>, _argv: Vec<String>) -> Result<()> {
         ctx.term().help(
             &[
                 ("create [<type>] [<name>]", "Create a new account (types: 'bip32' (default), 'legacy', 'multisig')"),
@@ -272,7 +272,7 @@ impl Account {
 
     async fn derivation_scan(
         self: &Arc<Self>,
-        ctx: &Arc<KaspaCli>,
+        ctx: &Arc<NidetherCli>,
         start: usize,
         count: usize,
         window: usize,
@@ -303,12 +303,12 @@ impl Account {
                         tprintln!(
                             ctx_,
                             "Scan detected {} KAS at index {}; transfer txid: {}",
-                            sompi_to_kaspa_string(balance),
+                            senther_to_nidether_string(balance),
                             processed,
                             txid
                         );
                     } else {
-                        tprintln!(ctx_, "Scanned {} derivations, found {} KAS", processed, sompi_to_kaspa_string(balance));
+                        tprintln!(ctx_, "Scanned {} derivations, found {} KAS", processed, senther_to_nidether_string(balance));
                     }
                 })),
             )

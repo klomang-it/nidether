@@ -52,17 +52,17 @@ const TS_BALANCE: &'static str = r#"
  */
 export interface IBalance {
     /**
-     * Total amount of Kaspa (in SOMPI) available for 
+     * Total amount of Nidether (in SENTHER) available for
      * spending.
      */
     mature: bigint;
     /**
-     * Total amount of Kaspa (in SOMPI) that has been 
+     * Total amount of Nidether (in SENTHER) that has been
      * received and is pending confirmation.
      */
     pending: bigint;
     /**
-     * Total amount of Kaspa (in SOMPI) currently 
+     * Total amount of Nidether (in SENTHER) currently
      * being sent as a part of the outgoing transaction
      * but has not yet been accepted by the network.
      */
@@ -72,19 +72,19 @@ export interface IBalance {
      */
     matureUtxoCount: number;
     /**
-     * Number of UTXOs that have been received and 
+     * Number of UTXOs that have been received and
      * are pending confirmation.
      */
     pendingUtxoCount: number;
     /**
-     * Number of UTXOs currently in stasis (coinbase 
+     * Number of UTXOs currently in stasis (coinbase
      * transactions received as a result of mining).
-     * Unlike regular user transactions, coinbase 
+     * Unlike regular user transactions, coinbase
      * transactions go through `stasis->pending->mature`
      * stages. Client applications should ignore `stasis`
      * stages and should process transactions only when
-     * they have reached the `pending` stage. However, 
-     * `stasis` information can be used for informative 
+     * they have reached the `pending` stage. However,
+     * `stasis` information can be used for informative
      * purposes to indicate that coinbase transactions
      * have arrived.
      */
@@ -188,10 +188,10 @@ pub struct BalanceStrings {
 
 impl From<(Option<&Balance>, &NetworkType, Option<usize>)> for BalanceStrings {
     fn from((balance, network_type, padding): (Option<&Balance>, &NetworkType, Option<usize>)) -> Self {
-        let suffix = utils::kaspa_suffix(network_type);
+        let suffix = utils::nidether_suffix(network_type);
         if let Some(balance) = balance {
-            let mut mature = utils::sompi_to_kaspa_string(balance.mature);
-            let mut pending = if balance.pending > 0 { Some(utils::sompi_to_kaspa_string(balance.pending)) } else { None };
+            let mut mature = utils::senther_to_nidether_string(balance.mature);
+            let mut pending = if balance.pending > 0 { Some(utils::senther_to_nidether_string(balance.pending)) } else { None };
             if let Some(padding) = padding {
                 mature = mature.pad_to_width(padding);
                 pending = pending.map(|pending| pending.pad_to_width(padding));

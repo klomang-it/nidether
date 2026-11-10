@@ -1,6 +1,6 @@
 [package]
-name = "kaspa-muhash"
-description = "Kaspa Muhash library"
+name = "nidether-muhash"
+description = "Nidether Muhash library"
 categories = ["no-std"]
 rust-version.workspace = true
 version.workspace = true
@@ -13,15 +13,15 @@ repository.workspace = true
 [features]
 default = ["std"]
 std = [
-    "kaspa-hashes/std",
-    "kaspa-math/std",
+    "nidether-hashes/std",
+    "nidether-math/std",
     "rand_chacha/std",
     "serde/std",
 ]
 
 [dependencies]
-kaspa-hashes.workspace = true
-kaspa-math.workspace = true
+nidether-hashes.workspace = true
+nidether-math.workspace = true
 rand_chacha.workspace = true
 serde.workspace = true
 

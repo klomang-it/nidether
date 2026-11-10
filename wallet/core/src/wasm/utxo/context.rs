@@ -4,17 +4,17 @@ use crate::utxo as native;
 use crate::utxo::{UtxoContextBinding, UtxoContextId};
 use crate::wasm::utxo::UtxoProcessor;
 use crate::wasm::{Balance, BalanceStrings};
-use kaspa_addresses::AddressOrStringArrayT;
-use kaspa_consensus_client::UtxoEntryReferenceArrayT;
-use kaspa_hashes::Hash;
-use kaspa_wallet_macros::declare_typescript_wasm_interface as declare;
+use nidether_addresses::AddressOrStringArrayT;
+use nidether_consensus_client::UtxoEntryReferenceArrayT;
+use nidether_hashes::Hash;
+use nidether_wallet_macros::declare_typescript_wasm_interface as declare;
 
 declare! {
     IUtxoContextArgs,
     r#"
     /**
      * UtxoContext constructor arguments.
-     * 
+     *
      * @see {@link UtxoProcessor}, {@link UtxoContext}, {@link RpcClient}
      * @category Wallet SDK
      */
@@ -27,7 +27,7 @@ declare! {
          * Optional id for the UtxoContext.
          * **The id must be a valid 32-byte hex string.**
          * You can use {@link sha256FromBinary} or {@link sha256FromText} to generate a valid id.
-         * 
+         *
          * If not provided, a random id will be generated.
          * The IDs are deterministic, based on the order UtxoContexts are created.
          */
@@ -38,7 +38,7 @@ declare! {
 
 ///
 /// UtxoContext is a class that provides a way to track addresses activity
-/// on the Kaspa network.  When an address is registered with UtxoContext
+/// on the Nidether network.  When an address is registered with UtxoContext
 /// it aggregates all UTXO entries for that address and emits events when
 /// any activity against these addresses occurs.
 ///
@@ -142,7 +142,7 @@ impl UtxoContext {
 
     /// Clear the UtxoContext.  Unregister all addresses and clear all UTXO entries.
     /// IMPORTANT: This function must be manually called when disconnecting or re-connecting to the node
-    /// (followed by address re-registration).  
+    /// (followed by address re-registration).
     pub async fn clear(&self) -> Result<()> {
         self.inner().clear().await
     }
