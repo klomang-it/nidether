@@ -1,7 +1,7 @@
 use crate::imports::*;
 
 #[derive(Default, Handler)]
-#[help("Select network type (mainnet|testnet)")]
+#[help("Select network type (mainnet|testnet-10|testnet-11|devnet|simnet)")]
 pub struct Network;
 
 impl Network {

@@ -62,6 +62,10 @@ impl TryFrom<CpuMinerConfig> for Vec<String> {
                 argv.push("--testnet");
                 argv.push("--port=16210");
             }
+            NetworkType::Devnet => {
+                argv.push("--devnet");
+                argv.push("--port=16610");
+            }
             _ => {
                 return Err(Error::Custom("network type is not suported by the CPU miner".to_string()));
             }
