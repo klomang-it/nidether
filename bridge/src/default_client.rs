@@ -324,14 +324,14 @@ fn process_canxium_address(address: &str) -> String {
 
 /// Clean and validate wallet address
 fn clean_wallet(input: &str) -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
-    // Try to decode as Nidether address (supports kaspa:, kaspatest:, nidetherdev:)
+    // Try to decode as Nidether address (supports nidether:, nidethertest:, nidetherdev:)
     if Address::try_from(input).is_ok() {
         return Ok(input.to_string());
     }
 
-    // Try with kaspa: prefix if no recognized prefix
-    if !input.starts_with("kaspa:") && !input.starts_with("kaspatest:") && !input.starts_with("nidetherdev:") {
-        return clean_wallet(&format!("kaspa:{}", input));
+    // Try with nidether: prefix if no recognized prefix
+    if !input.starts_with("nidether:") && !input.starts_with("nidethertest:") && !input.starts_with("nidetherdev:") {
+        return clean_wallet(&format!("nidether:{}", input));
     }
 
     // Try regex match

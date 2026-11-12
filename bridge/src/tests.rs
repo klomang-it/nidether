@@ -1206,7 +1206,7 @@ mod integration {
         use nidether_stratum_bridge::InternalCpuMinerConfig;
         let miner_config = InternalCpuMinerConfig {
             enabled: false, // Don't actually mine in test
-            mining_address: "kaspatest:test".to_string(),
+            mining_address: "nidethertest:test".to_string(),
             threads: 1,
             throttle: None,
             template_poll_interval: Duration::from_millis(250),
@@ -1782,7 +1782,7 @@ mod comprehensive_tests {
         let handler = ShareHandler::new("test-instance".to_string());
         let ctx = create_test_context_sync();
         *ctx.worker_name.lock() = "worker1".to_string();
-        *ctx.wallet_addr.lock() = "kaspatest:test".to_string();
+        *ctx.wallet_addr.lock() = "nidethertest:test".to_string();
 
         let stats = handler.get_create_stats(&ctx);
         assert_eq!(*stats.worker_name.lock(), "worker1");
@@ -1804,7 +1804,7 @@ mod comprehensive_tests {
         let stats_before_wallet = handler.get_create_stats(&ctx);
         assert_eq!(*stats_before_wallet.worker_name.lock(), "ks0");
 
-        let wallet = "kaspa:qr8example123456789012345678901234567890123456789012345678901234567890".to_string();
+        let wallet = "nidether:qr8example123456789012345678901234567890123456789012345678901234567890".to_string();
         *ctx.wallet_addr.lock() = wallet.clone();
 
         // Reusing the same in-memory stats entry must still sync prom start time for the wallet.
@@ -1839,7 +1839,7 @@ mod comprehensive_tests {
         let handler = ShareHandler::new("test-instance".to_string());
         let ctx = create_test_context_sync();
         *ctx.worker_name.lock() = "worker1".to_string();
-        *ctx.wallet_addr.lock() = "kaspatest:test".to_string();
+        *ctx.wallet_addr.lock() = "nidethertest:test".to_string();
         handler.get_create_stats(&ctx);
 
         // Set initial difficulty
@@ -1893,7 +1893,7 @@ mod comprehensive_tests {
         let handler = ShareHandler::new("test-instance".to_string());
         let ctx = create_test_context_sync();
         *ctx.worker_name.lock() = "worker1".to_string();
-        *ctx.wallet_addr.lock() = "kaspatest:test".to_string();
+        *ctx.wallet_addr.lock() = "nidethertest:test".to_string();
         handler.get_create_stats(&ctx);
 
         // Set initial difficulty
@@ -2041,7 +2041,7 @@ mod comprehensive_tests {
 
         let config = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 4,
             throttle: Some(Duration::from_millis(10)),
             template_poll_interval: Duration::from_millis(250),
@@ -2049,7 +2049,7 @@ mod comprehensive_tests {
 
         assert!(config.enabled);
         assert_eq!(config.threads, 4);
-        assert_eq!(config.mining_address, "kaspatest:test123456789012345678901234567890123456789012345678901234567890");
+        assert_eq!(config.mining_address, "nidethertest:test123456789012345678901234567890123456789012345678901234567890");
         assert!(config.throttle.is_some());
         assert_eq!(config.template_poll_interval, Duration::from_millis(250));
     }
@@ -2076,7 +2076,7 @@ mod comprehensive_tests {
 
         let config_valid = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 1,
             throttle: None,
             template_poll_interval: Duration::from_millis(250),
@@ -2122,7 +2122,7 @@ mod comprehensive_tests {
 
         let config_zero_threads = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 0, // Should be clamped to 1
             throttle: None,
             template_poll_interval: Duration::from_millis(250),
@@ -2145,7 +2145,7 @@ mod comprehensive_tests {
 
         let config_disabled = InternalCpuMinerConfig {
             enabled: false,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 4,
             throttle: None,
             template_poll_interval: Duration::from_millis(250),
@@ -2169,7 +2169,7 @@ mod comprehensive_tests {
         // For this test, we'll just verify the disabled path doesn't require a real API
         let config = InternalCpuMinerConfig {
             enabled: false,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 1,
             throttle: None,
             template_poll_interval: Duration::from_millis(250),
@@ -2194,7 +2194,7 @@ mod comprehensive_tests {
         // Test with throttle enabled
         let config_with_throttle = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 1,
             throttle: Some(Duration::from_millis(1)), // 1ms sleep per hash
             template_poll_interval: Duration::from_millis(250),
@@ -2206,7 +2206,7 @@ mod comprehensive_tests {
         // Test without throttle (maximum CPU usage)
         let config_no_throttle = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 1,
             throttle: None, // No sleep between hashes
             template_poll_interval: Duration::from_millis(250),
@@ -2227,7 +2227,7 @@ mod comprehensive_tests {
         // Fast polling (more frequent template updates)
         let config_fast = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 1,
             throttle: None,
             template_poll_interval: Duration::from_millis(100), // Poll every 100ms
@@ -2238,7 +2238,7 @@ mod comprehensive_tests {
         // Slow polling (less frequent template updates, less API load)
         let config_slow = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 1,
             throttle: None,
             template_poll_interval: Duration::from_millis(1000), // Poll every 1 second
@@ -2302,7 +2302,7 @@ mod comprehensive_tests {
         // Create a valid config
         let config = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 2,
             throttle: Some(Duration::from_millis(1)),
             template_poll_interval: Duration::from_millis(500),
@@ -2461,7 +2461,7 @@ mod comprehensive_tests {
         // Example 1: Single-threaded, throttled (low CPU usage)
         let config_low_cpu = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 1,
             throttle: Some(Duration::from_millis(10)),           // 10ms sleep per hash
             template_poll_interval: Duration::from_millis(1000), // Poll every second
@@ -2473,7 +2473,7 @@ mod comprehensive_tests {
         // Example 2: Multi-threaded, no throttle (maximum CPU usage)
         let config_max_cpu = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 8,                                         // Use all CPU cores
             throttle: None,                                     // No throttling
             template_poll_interval: Duration::from_millis(100), // Frequent template updates
@@ -2485,7 +2485,7 @@ mod comprehensive_tests {
         // Example 3: Balanced configuration
         let config_balanced = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 4,
             throttle: Some(Duration::from_millis(1)),           // Light throttling
             template_poll_interval: Duration::from_millis(250), // Default polling
@@ -2505,7 +2505,7 @@ mod comprehensive_tests {
         use nidether_stratum_bridge::InternalCpuMinerConfig;
         let _config = InternalCpuMinerConfig {
             enabled: true,
-            mining_address: "kaspatest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
+            mining_address: "nidethertest:test123456789012345678901234567890123456789012345678901234567890".to_string(),
             threads: 1,
             throttle: None,
             template_poll_interval: std::time::Duration::from_millis(250),
@@ -2535,35 +2535,35 @@ mod comprehensive_tests {
 
     #[tokio::test]
     async fn test_wallet_address_cleaning_with_prefix() {
-        // Test: Wallet addresses with kaspa:/kaspatest:/nidetherdev: prefixes
+        // Test: Wallet addresses with nidether:/nidethertest:/nidetherdev: prefixes
         // These should be accepted as-is
         let ctx = create_test_context().await;
         // Note: State is already created in create_test_context, no need to create another
 
-        // Test kaspa: prefix
+        // Test nidether: prefix
         let event1 = JsonRpcEvent::new(
             Some("1".to_string()),
             "mining.authorize",
-            vec![json!("kaspa:qr8example123456789012345678901234567890123456789012345678901234567890")],
+            vec![json!("nidether:qr8example123456789012345678901234567890123456789012345678901234567890")],
         );
         // Verify event was created with proper prefix before calling handle_authorize
         assert_eq!(event1.params.len(), 1);
         let addr1 = event1.params[0].as_str().unwrap();
-        assert!(addr1.starts_with("kaspa:"), "Address should have kaspa: prefix");
+        assert!(addr1.starts_with("nidether:"), "Address should have nidether: prefix");
         let _result1: Result<(), _> = handle_authorize(ctx.clone(), event1, None, None).await;
         // Note: This will fail with invalid address, but we're testing the cleaning logic
         // In real scenario, valid addresses would work
 
-        // Test kaspatest: prefix
+        // Test nidethertest: prefix
         let ctx2 = create_test_context().await;
         let event2 = JsonRpcEvent::new(
             Some("2".to_string()),
             "mining.authorize",
-            vec![json!("kaspatest:qr8example123456789012345678901234567890123456789012345678901234567890")],
+            vec![json!("nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890")],
         );
         assert_eq!(event2.params.len(), 1);
         let addr2 = event2.params[0].as_str().unwrap();
-        assert!(addr2.starts_with("kaspatest:"), "Address should have kaspatest: prefix");
+        assert!(addr2.starts_with("nidethertest:"), "Address should have nidethertest: prefix");
         let _result2: Result<(), _> = handle_authorize(ctx2.clone(), event2, None, None).await;
 
         // Test nidetherdev: prefix
@@ -2581,7 +2581,7 @@ mod comprehensive_tests {
 
     #[tokio::test]
     async fn test_wallet_address_cleaning_without_prefix() {
-        // Test: Wallet addresses without prefix should get kaspa: prefix added
+        // Test: Wallet addresses without prefix should get nidether: prefix added
         let ctx = create_test_context().await;
         let event = JsonRpcEvent::new(
             Some("1".to_string()),
@@ -2591,9 +2591,9 @@ mod comprehensive_tests {
         // Verify event was created with address without prefix (before calling handle_authorize)
         assert_eq!(event.params.len(), 1);
         let addr_param = event.params[0].as_str().unwrap();
-        assert!(!addr_param.starts_with("kaspa:"), "Test address should not have prefix initially");
+        assert!(!addr_param.starts_with("nidether:"), "Test address should not have prefix initially");
 
-        // handle_authorize will call clean_wallet which should add kaspa: prefix
+        // handle_authorize will call clean_wallet which should add nidether: prefix
         let _result: Result<(), _> = handle_authorize(ctx.clone(), event, None, None).await;
         // Note: Actual validation requires valid address format
     }
@@ -2622,7 +2622,7 @@ mod comprehensive_tests {
         let event = JsonRpcEvent::new(
             Some("1".to_string()),
             "mining.authorize",
-            vec![json!("  kaspa:qr8example123456789012345678901234567890123456789012345678901234567890  ")],
+            vec![json!("  nidether:qr8example123456789012345678901234567890123456789012345678901234567890  ")],
         );
         // Verify event was created with whitespace (before calling handle_authorize)
         assert_eq!(event.params.len(), 1);
@@ -2655,7 +2655,7 @@ mod comprehensive_tests {
             Some("1".to_string()),
             "mining.submit",
             vec![
-                json!("kaspatest:qr8example123456789012345678901234567890123456789012345678901234567890.worker1"),
+                json!("nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890.worker1"),
                 json!("1"),
                 json!("0000"),     // extranonce2
                 json!("00000000"), // ntime
@@ -2679,7 +2679,7 @@ mod comprehensive_tests {
             Some("1".to_string()),
             "mining.submit",
             vec![
-                json!("kaspatest:qr8example123456789012345678901234567890123456789012345678901234567890.worker1"),
+                json!("nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890.worker1"),
                 json!("1"),
                 json!("00000000"), // nonce
             ],
@@ -2720,7 +2720,7 @@ mod comprehensive_tests {
         let handler = ShareHandler::new("test-instance".to_string());
         let ctx = create_test_context_sync();
         *ctx.worker_name.lock() = "worker1".to_string();
-        *ctx.wallet_addr.lock() = "kaspatest:test".to_string();
+        *ctx.wallet_addr.lock() = "nidethertest:test".to_string();
         handler.get_create_stats(&ctx);
 
         // Test minimum difficulty (1.0)
@@ -2746,7 +2746,7 @@ mod comprehensive_tests {
         let handler = ShareHandler::new("test-instance".to_string());
         let ctx = create_test_context_sync();
         *ctx.worker_name.lock() = "worker1".to_string();
-        *ctx.wallet_addr.lock() = "kaspatest:test".to_string();
+        *ctx.wallet_addr.lock() = "nidethertest:test".to_string();
         handler.get_create_stats(&ctx);
 
         // Set initial difficulty
@@ -2987,7 +2987,7 @@ mod comprehensive_tests {
         let ctx = create_test_context_sync();
 
         // Set wallet and worker
-        *ctx.wallet_addr.lock() = "kaspatest:qr8example123456789012345678901234567890123456789012345678901234567890".to_string();
+        *ctx.wallet_addr.lock() = "nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890".to_string();
         *ctx.worker_name.lock() = "worker1".to_string();
         *ctx.remote_app.lock() = "BzMiner".to_string();
 
@@ -2995,7 +2995,7 @@ mod comprehensive_tests {
         assert_eq!(summary.remote_addr, "127.0.0.1", "Summary should contain remote address");
         assert_eq!(summary.remote_port, 12345, "Summary should contain remote port");
         assert_eq!(
-            summary.wallet_addr, "kaspatest:qr8example123456789012345678901234567890123456789012345678901234567890",
+            summary.wallet_addr, "nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890",
             "Summary should contain wallet address"
         );
         assert_eq!(summary.worker_name, "worker1", "Summary should contain worker name");

@@ -35,7 +35,7 @@ interface IGeneratorSettingsObject {
     /**
      * Final transaction outputs (do not supply change transaction).
      *
-     * Typical usage: { address: "kaspa:...", amount: 1000n }
+     * Typical usage: { address: "nidether:...", amount: 1000n }
      */
     outputs: PaymentOutput | IPaymentOutput[];
 
@@ -133,10 +133,10 @@ extern "C" {
 ///
 /// let generator = new Generator({
 ///     utxoEntries : [...],
-///     changeAddress : "kaspa:...",
+///     changeAddress : "nidether:...",
 ///     outputs : [
-///         { amount : kaspaToSenther(10.0), address: "kaspa:..."},
-///         { amount : kaspaToSenther(20.0), address: "kaspa:..."},
+///         { amount : kaspaToSenther(10.0), address: "nidether:..."},
+///         { amount : kaspaToSenther(20.0), address: "nidether:..."},
 ///         ...
 ///     ],
 ///     priorityFee : 1000n,

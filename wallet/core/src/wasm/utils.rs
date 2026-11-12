@@ -18,7 +18,7 @@ extern "C" {
 /// can be used to parse user input.
 /// @category Wallet SDK
 #[wasm_bindgen(js_name = "kaspaToSenther")]
-pub fn nidether_to_senther(kaspa: String) -> Option<BigInt> {
+pub fn nidether_to_senther(nidether: String) -> Option<BigInt> {
     crate::utils::try_nidether_str_to_senther(kaspa).ok().flatten().map(Into::into)
 }
 

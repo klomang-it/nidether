@@ -18,7 +18,7 @@ const TS_PAYMENT_OUTPUTS: &'static str = r#"
 export interface IPaymentOutput {
     /**
      * Destination address. The address prefix must match the network
-     * you are transacting on (e.g. `kaspa:` for mainnet, `kaspatest:` for testnet, etc).
+     * you are transacting on (e.g. `nidether:` for mainnet, `nidethertest:` for testnet, etc).
      */
     address: Address | string;
     /**
@@ -232,7 +232,7 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn test_payment_output_try_cast_from_plain_object_with_covenant() {
-        let address = Address::try_from("kaspatest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5juktjt7ju").unwrap();
+        let address = Address::try_from("nidethertest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5juktjt7ju").unwrap();
         let amount = 1234;
         let covenant_id = Hash::from_bytes([0xab; 32]);
 
@@ -256,7 +256,7 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn test_payment_outputs_try_cast_from_single_and_array_objects() {
-        let address = Address::try_from("kaspatest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5juktjt7ju").unwrap();
+        let address = Address::try_from("nidethertest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5juktjt7ju").unwrap();
 
         let output = Object::new();
         output.set("address", &JsValue::from_str(&address.to_string())).unwrap();

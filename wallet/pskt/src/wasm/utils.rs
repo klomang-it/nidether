@@ -8,7 +8,7 @@ pub fn senther_to_kaspa(senther: u64) -> f64 {
 }
 
 #[inline]
-pub fn nidether_to_senther(kaspa: f64) -> u64 {
+pub fn nidether_to_senther(nidether: f64) -> u64 {
     (kaspa * SENTHER_PER_NIDETHER as f64) as u64
 }
 

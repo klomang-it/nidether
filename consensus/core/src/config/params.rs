@@ -582,26 +582,9 @@ impl From<NetworkId> for Params {
 }
 
 pub const MAINNET_PARAMS: Params = Params {
-    dns_seeders: &[
-        // This DNS seeder is run by Denis Mashkevich
-        "mainnet-dnsseed-1.kaspanet.org",
-        // This DNS seeder is run by Denis Mashkevich
-        "mainnet-dnsseed-2.kaspanet.org",
-        // This DNS seeder is run by Georges Künzli
-        "seeder1.nidetherd.net",
-        // This DNS seeder is run by Georges Künzli
-        "seeder2.nidetherd.net",
-        // This DNS seeder is run by Georges Künzli
-        "seeder3.nidetherd.net",
-        // This DNS seeder is run by Georges Künzli
-        "seeder4.nidetherd.net",
-        // This DNS seeder is run by Tim
-        "nidetherdns.kaspacalc.net",
-        // This DNS seeder is run by supertypo
-        "n-mainnet.kaspa.ws",
-        // This DNS seeder is run by -gerri-
-        "dnsseeder-nidether-mainnet.x-con.at",
-    ],
+    // Deliberately empty until independently operated Nidether seeders are deployed.
+    // Nodes must use --add-peers for bootstrap and must never query Kaspa DNS infrastructure.
+    dns_seeders: &[],
     net: NetworkId::new(NetworkType::Mainnet),
     genesis: GENESIS,
     timestamp_deviation_tolerance: TIMESTAMP_DEVIATION_TOLERANCE,
@@ -651,14 +634,8 @@ pub const MAINNET_PARAMS: Params = Params {
 };
 
 pub const TESTNET_PARAMS: Params = Params {
-    dns_seeders: &[
-        // This DNS seeder is run by Tiram
-        "seeder1-tn.nidetherd.net",
-        // This DNS seeder is run by -gerri-
-        "dnsseeder-nidether-testnet.x-con.at",
-        // This DNS seeder is run by supertypo
-        "n-testnet-10.kaspa.ws",
-    ],
+    // Testnet bootstrap is explicit until independently operated Nidether seeders exist.
+    dns_seeders: &[],
     net: NetworkId::with_suffix(NetworkType::Testnet, 10),
     genesis: TESTNET_GENESIS,
     timestamp_deviation_tolerance: TIMESTAMP_DEVIATION_TOLERANCE,
