@@ -77,7 +77,7 @@ mod test {
         };
         let import_secret = Secret::new(vec![]);
 
-        let acc = wallet.import_kaspawallet_golang_single_v1(&import_secret, &wallet_secret, file).await.unwrap();
+        let acc = wallet.import_nidetherwallet_golang_single_v1(&import_secret, &wallet_secret, file).await.unwrap();
         assert_eq!(
             acc.receive_address().unwrap(),
             Address::try_from("nidether:qpuvlauc6a5syze9g70dnxzzvykhkuatsjrx87mxqccqh7kf9kcss8pz6th0g").unwrap(), // taken from golang impl
@@ -128,7 +128,7 @@ mod test {
         };
         let import_secret = Secret::new(vec![]);
 
-        let acc = wallet.import_kaspawallet_golang_multisig_v1(&import_secret, &wallet_secret, file).await.unwrap();
+        let acc = wallet.import_nidetherwallet_golang_multisig_v1(&import_secret, &wallet_secret, file).await.unwrap();
         assert_eq!(
             acc.receive_address().unwrap(),
             Address::try_from("nidether:pqvgkyjeuxmd8k70egrrzpdz5rqj0acmr6y94mwsltxfp6nc50742qjh8r25p").unwrap(), // taken from golang impl

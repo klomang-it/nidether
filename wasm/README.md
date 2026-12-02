@@ -1,7 +1,7 @@
 
 ## WASM32 bindings for Rusty Nidether SDK
 
-[<img alt="github" src="https://img.shields.io/badge/github-kaspanet/rusty--nidether-8da0cb?style=for-the-badge&labelColor=555555&color=8da0cb&logo=github" height="20">](https://github.com/kaspanet/rusty-kaspa/tree/master/wasm)
+[<img alt="github" src="https://img.shields.io/badge/github-nidethernet/rusty--nidether-8da0cb?style=for-the-badge&labelColor=555555&color=8da0cb&logo=github" height="20">](https://github.com/nidethernet/rusty-nidether/tree/master/wasm)
 [<img alt="crates.io" src="https://img.shields.io/crates/v/nidether-wasm.svg?maxAge=2592000&style=for-the-badge&color=fc8d62&logo=rust" height="20">](https://crates.io/crates/nidether-wasm)
 [<img alt="docs.rs" src="https://img.shields.io/badge/docs.rs-nidether--wasm-56c2a5?maxAge=2592000&style=for-the-badge&logo=docs.rs" height="20">](https://docs.rs/nidether-wasm)
 <img alt="license" src="https://img.shields.io/crates/l/nidether-wasm.svg?maxAge=2592000&color=6ac&style=for-the-badge&logoColor=fff" height="20">
@@ -11,9 +11,9 @@ codebase within JavaScript and TypeScript environments such as Node.js and Web B
 
 ## Documentation
 
-- [**integrating with Nidether** guide](https://kaspa.aspectron.org/)
+- [**integrating with Nidether** guide](https://nidether.aspectron.org/)
 - [**Rust** documentation](https://docs.rs/nidether-wasm/latest/nidether_wasm/index.html)
-- [**TypeScript** documentation](https://kaspa.aspectron.org/docs/)
+- [**TypeScript** documentation](https://nidether.aspectron.org/docs/)
 
 Please note that while WASM directly binds JavaScript and Rust resources, their names on JavaScript side
 are different from their name in Rust as they conform to the 'camelCase' convention in JavaScript and
@@ -43,9 +43,9 @@ For NodeJS, the SDK is built as a single package containing all features.
 
 The following is a brief overview of the SDK folder structure (as available in the release):
 
-- `web/kaspa` - **full** Rusty Nidether WASM32 SDK bindings for use in web browsers.
+- `web/nidether` - **full** Rusty Nidether WASM32 SDK bindings for use in web browsers.
 - `web/nidether-rpc` - only the RPC bindings for use in web browsers (reduced WASM binary size).
-- `nodejs/kaspa` - **full** Rusty Nidether WASM32 SDK bindings for use with NodeJS.
+- `nodejs/nidether` - **full** Rusty Nidether WASM32 SDK bindings for use with NodeJS.
 - `docs` - Rusty Nidether WASM32 SDK documentation.
 - `examples` folders contain examples for NodeJS and web browsers.
 - `examples/data` - folder used by examples for configuration and wallet data storage.
@@ -59,13 +59,13 @@ If you are using JavaScript and Visual Studio Code, it is highly recommended you
 the `jsconfig.json` configuration file as is done in the SDK examples. This file allows
 Visual Studio to provide TypeScript-like code completion, type checking and documentation.
 
-Included documentation in the release can be accessed by loading the `docs/kaspa/index.html`
+Included documentation in the release can be accessed by loading the `docs/nidether/index.html`
 file in a web browser.
 
 ## Building from Source
 
 To build the WASM32 SDK from source, you need to have the Rust environment installed. To do that,
-follow instructions in the [Rusty Nidether README](https://github.com/kaspanet/rusty-kaspa).
+follow instructions in the [Rusty Nidether README](https://github.com/nidethernet/rusty-nidether).
 
 Once you have Rust installed, you can build the WASM32 SDK as follows:
 
@@ -80,7 +80,7 @@ Please note that to build from source, you need to have TypeDoc installed global
 
 **IMPORTANT:** To view web examples, you need to serve them from a local web server and
 serve them from the root of the SDK folder (`nidether-wasm32-sdk` if using a redistributable or
-`rusty-kaspa/wasm` if building from source). This is because examples use relative paths.
+`rusty-nidether/wasm` if building from source). This is because examples use relative paths.
 WASM32 currently can not be loaded using the `file://` protocol.
 
 You can use any web server of your choice. If you don't have one, you can run one as follows:
@@ -123,7 +123,7 @@ There are multiple ways to use RPC:
 - Use `RpcClient` class that handles the connectivity automatically and provides RPC interfaces in a form of async function calls.
 
 **NODEJS:** To use WASM RPC client in the Node.js environment, you need to introduce a W3C WebSocket object
-before loading the WASM32 library. The compatible WebSocket library is [WebSocket](https://www.npmjs.com/package/websocket) and is included in the `kaspa` NPM package. `kaspa` package is a wrapper around `nidether-wasm` that imports and installs this WebSocket shim in the `globalThis` object and then re-exports `nidether-wasm` exports.
+before loading the WASM32 library. The compatible WebSocket library is [WebSocket](https://www.npmjs.com/package/websocket) and is included in the `nidether` NPM package. `nidether` package is a wrapper around `nidether-wasm` that imports and installs this WebSocket shim in the `globalThis` object and then re-exports `nidether-wasm` exports.
 
 
 ## Loading in a Web App
@@ -132,10 +132,10 @@ before loading the WASM32 library. The compatible WebSocket library is [WebSocke
 <html>
     <head>
         <script type="module">
-            import * as kaspa from './kaspa/nidether-wasm.js';
+            import * as nidether from './nidether/nidether-wasm.js';
             (async () => {
-                await kaspa.default('./kaspa/nidether-wasm_bg.wasm');
-                console.log(kaspa.version());
+                await nidether.default('./nidether/nidether-wasm_bg.wasm');
+                console.log(nidether.version());
                 // ...
             })();
         </script>
@@ -149,7 +149,7 @@ before loading the WASM32 library. The compatible WebSocket library is [WebSocke
 ```javascript
 //
 // W3C WebSocket module shim
-// this is provided by NPM `kaspa` module and is only needed
+// this is provided by NPM `nidether` module and is only needed
 // if you are building WASM libraries for NodeJS from source
 //
 // @ts-ignore
@@ -160,7 +160,7 @@ let {
     RpcClient,
     Encoding,
     initConsolePanicHook
-} = require('./kaspa');
+} = require('./nidether');
 
 // enabling console panic hooks allows WASM to print panic details to console
 // initConsolePanicHook();
@@ -188,7 +188,7 @@ const rpc = new RpcClient({
 })();
 ```
 
-For more details, please follow the [**integrating with Nidether**](https://kaspa.aspectron.org/) guide.
+For more details, please follow the [**integrating with Nidether**](https://nidether.aspectron.org/) guide.
 
 ## Creating Documentation
 

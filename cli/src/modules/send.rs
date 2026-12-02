@@ -42,7 +42,7 @@ impl Send {
             .await?;
 
         tprintln!(ctx, "Send - {summary}");
-        tprintln!(ctx, "\nSending {} KAS to {address}, tx ids:", senther_to_nidether_string(amount_senther));
+        tprintln!(ctx, "\nSending {} NID to {address}, tx ids:", senther_to_nidether_string(amount_senther));
         // tprintln!(ctx, "{}\n", ids.into_iter().map(|a| a.to_string()).collect::<Vec<_>>().join("\n"));
 
         Ok(())

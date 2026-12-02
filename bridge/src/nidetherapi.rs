@@ -186,7 +186,7 @@ impl NidetherApi {
                 Err(e) => {
                     let backoff = Duration::from_millis(backoff_ms);
                     warn!(
-                        "failed to connect to kaspa node at {} (attempt {}): {}, retrying in {:.2}s",
+                        "failed to connect to nidether node at {} (attempt {}): {}, retrying in {:.2}s",
                         grpc_address,
                         attempt,
                         e,
@@ -302,7 +302,7 @@ impl NidetherApi {
             let dag_response = match self.client.get_block_dag_info_call(None, GetBlockDagInfoRequest {}).await {
                 Ok(r) => r,
                 Err(e) => {
-                    warn!("failed to get network hashrate from kaspa, prom stats will be out of date: {}", e);
+                    warn!("failed to get network hashrate from nidether, prom stats will be out of date: {}", e);
                     continue;
                 }
             };
@@ -327,7 +327,7 @@ impl NidetherApi {
             {
                 Ok(r) => r,
                 Err(e) => {
-                    warn!("failed to get network hashrate from kaspa, prom stats will be out of date: {}", e);
+                    warn!("failed to get network hashrate from nidether, prom stats will be out of date: {}", e);
                     continue;
                 }
             };

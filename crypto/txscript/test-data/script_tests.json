@@ -3602,7 +3602,7 @@
     "OpCat errors when result exceeds MAX_SCRIPT_ELEMENT_SIZE_POST_TOCCATA. Uses 11 DUP CAT pairs: a 489-byte element is doubled 11 times, so CAT attempts 1001472 bytes."
   ],
   [
-    "'kaspa' 1 4",
+    "'nidether' 1 4",
     "SUBSTR 'asp' EQUAL",
     "",
     "OK",

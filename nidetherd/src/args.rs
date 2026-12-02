@@ -222,7 +222,7 @@ pub fn cli() -> Command {
 
     #[allow(clippy::let_and_return)]
     let cmd = Command::new("nidetherd")
-        .about(format!("{} (rusty-kaspa) v{}", env!("CARGO_PKG_DESCRIPTION"), version()))
+        .about(format!("{} (rusty-nidether) v{}", env!("CARGO_PKG_DESCRIPTION"), version()))
         .version(env!("CARGO_PKG_VERSION"))
         .arg(arg!(-C --configfile <CONFIG_FILE> "Path of config file.").env("NIDETHERD_CONFIGFILE"))
         .arg(arg!(-b --appdir <DATA_DIR> "Directory to store data.").env("NIDETHERD_APPDIR"))
@@ -682,7 +682,7 @@ mod tests {
                                             individual subsystems -- Use show to list available subsystems (default:
                                             info)
       --upnp                                Use UPnP to map our listening port outside of NAT
-      --minrelaytxfee=                      The minimum transaction fee in KAS/kB to be considered a non-zero fee.
+      --minrelaytxfee=                      The minimum transaction fee in NID/kB to be considered a non-zero fee.
                                             (default: 1e-05)
       --maxorphantx=                        Max number of orphan transactions to keep in memory (default: 100)
       --blockmaxmass=                       Maximum transaction mass to be used when creating a block (default:

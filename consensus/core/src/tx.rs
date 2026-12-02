@@ -1280,7 +1280,7 @@ version = 1
     //
     //     let obj = Object::new();
     //     obj.set("version", &JsValue::from_str("PubKey")).unwrap();
-    //     obj.set("prefix", &JsValue::from_str("kaspa")).unwrap();
+    //     obj.set("prefix", &JsValue::from_str("nidether")).unwrap();
     //     obj.set("payload", &JsValue::from_str("qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxjsgzthw5j")).unwrap();
     //
     //     assert_eq!(JsValue::from_str("object"), obj.js_typeof());

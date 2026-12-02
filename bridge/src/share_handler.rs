@@ -1727,7 +1727,7 @@ fn format_hashrate(ghs: f64) -> String {
     }
 }
 
-// Trait for kaspa API operations
+// Trait for nidether API operations
 #[async_trait::async_trait]
 pub trait NidetherApiTrait: Send + Sync {
     async fn get_block_template(

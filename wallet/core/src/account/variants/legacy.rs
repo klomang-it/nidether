@@ -1,5 +1,5 @@
 //!
-//! Legacy (KDX, kaspanet.io Web Wallet) account implementation
+//! Legacy (KDX, nidethernet.io Web Wallet) account implementation
 //!
 
 use crate::account::{AsLegacyAccount, Inner};
@@ -20,7 +20,7 @@ impl Factory for Ctor {
     }
 
     fn description(&self) -> String {
-        "Nidether Legacy Account (KDX, kaspanet.io Web Wallet)".to_string()
+        "Nidether Legacy Account (KDX, nidethernet.io Web Wallet)".to_string()
     }
 
     async fn try_load(

@@ -1,6 +1,6 @@
 globalThis.WebSocket = require('websocket').w3cwebsocket; // W3C WebSocket module shim
 
-const kaspa = require('../kaspa/nidether_wasm');
+const nidether = require('../nidether/nidether_wasm');
 const { parseArgs, guardRpcIsSynced } = require("../utils");
 const {
     RpcClient, UtxoSet, Address, Encoding, UtxoOrdering,
@@ -15,8 +15,8 @@ const {
     minimumTransactionFee,
     adjustTransactionForFee,
     Sequence,
-} = kaspa;
-kaspa.init_console_panic_hook();
+} = nidether;
+nidether.init_console_panic_hook();
 
 (async () => {
     const {
@@ -104,10 +104,10 @@ kaspa.init_console_panic_hook();
     console.log("utxoEntries:", utxoEntries.items);
 
     // let outputs = [
-    //     new kaspa.TransactionOutput(300n, new kaspa.ScriptPublicKey(0, keypair3.publicKey)),
+    //     new nidether.TransactionOutput(300n, new nidether.ScriptPublicKey(0, keypair3.publicKey)),
     //     {
     //         value: 300n,
-    //         scriptPublicKey : new kaspa.ScriptPublicKey(0, keypair3.publicKey)
+    //         scriptPublicKey : new nidether.ScriptPublicKey(0, keypair3.publicKey)
     //     },
     // ];
 

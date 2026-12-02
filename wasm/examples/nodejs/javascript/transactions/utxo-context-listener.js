@@ -9,10 +9,10 @@ const {
     Resolver,
     UtxoProcessor,
     UtxoContext,
-    kaspaToSenther,
+    nidetherToSenther,
     createTransactions,
     initConsolePanicHook
-} = require('../../../../nodejs/kaspa');
+} = require('../../../../nodejs/nidether');
 
 initConsolePanicHook();
 

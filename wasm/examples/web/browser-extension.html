@@ -5,11 +5,11 @@
         <script type="module">
             import { log, stringify, currentNetwork } from './resources/utils.js';
 
-            import * as kaspa from '../../web/kaspa/kaspa.js';
-            let { Resolver, RpcClient, Encoding, kaspaToSenther } = kaspa;
+            import * as nidether from '../../web/nidether/nidether.js';
+            let { Resolver, RpcClient, Encoding, nidetherToSenther } = nidether;
 
             (async () => {
-                await kaspa.default('../../web/kaspa/nidether_bg.wasm');
+                await nidether.default('../../web/nidether/nidether_bg.wasm');
 
                 let networkId = currentNetwork();
                 log(`Connecting to Nidether network...`);
@@ -84,7 +84,7 @@
 
                     // let input = document.getElementById("amount");
                     // let amount = input.value;
-                    // //let senther = kaspaToSenther(amount);
+                    // //let senther = nidetherToSenther(amount);
                     // // TODO ... request payment
                     // input.value = "";
                     // Nidether.send({address: "xxxx", amount:13.4});

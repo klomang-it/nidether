@@ -5,11 +5,11 @@
         <script type="module">
             import { log, stringify, currentNetwork } from './resources/utils.js';
 
-            import * as kaspa from '../../web/nidether-rpc/kaspa.js';
-            let { Resolver, RpcClient, Encoding } = kaspa;
+            import * as nidether from '../../web/nidether-rpc/nidether.js';
+            let { Resolver, RpcClient, Encoding } = nidether;
 
             (async () => {
-                await kaspa.default('../../web/nidether-rpc/nidether_bg.wasm');
+                await nidether.default('../../web/nidether-rpc/nidether_bg.wasm');
 
                 let networkId = currentNetwork();
                 log(`Connecting to Nidether network...`);

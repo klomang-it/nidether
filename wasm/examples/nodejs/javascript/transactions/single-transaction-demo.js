@@ -9,7 +9,7 @@ const {
     signTransaction,
     initConsolePanicHook,
     Resolver,
-} = require('../../../../nodejs/kaspa');
+} = require('../../../../nodejs/nidether');
 
 initConsolePanicHook();
 
@@ -29,7 +29,7 @@ const { networkId, encoding } = require("../utils").parseArgs();
 
     // An address such as nidether:qr0lr4ml9fn3chekrqmjdkergxl93l4wrk3dankcgvjq776s9wn9ju6nftpam
     const address = keypair.toAddress(networkId);
-    console.info(`Full kaspa address: ${address}`);
+    console.info(`Full nidether address: ${address}`);
     console.info(address);
 
     const rpc = new RpcClient({
@@ -55,7 +55,7 @@ const { networkId, encoding } = require("../utils").parseArgs();
         console.info(utxos);
 
         if (utxos.length === 0) {
-            console.info('Send some kaspa to', address, 'before proceeding with the demo');
+            console.info('Send some nidether to', address, 'before proceeding with the demo');
             return;
         }
 

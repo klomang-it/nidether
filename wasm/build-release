@@ -19,26 +19,26 @@ mkdir -p release/nidether-wasm32-sdk/docs
 # wasm-pack build --target web --out-name nidether-rpc --out-dir web/nidether-rpc --features wasm32-sdk $@
 # popd
 
-wasm-pack build --weak-refs --target web --out-name kaspa --out-dir web/nidether-keygen --features wasm32-keygen $@
-wasm-pack build --weak-refs --dev --target web --out-name kaspa --out-dir web/nidether-keygen-dev --features wasm32-keygen $@
+wasm-pack build --weak-refs --target web --out-name nidether --out-dir web/nidether-keygen --features wasm32-keygen $@
+wasm-pack build --weak-refs --dev --target web --out-name nidether --out-dir web/nidether-keygen-dev --features wasm32-keygen $@
 
-wasm-pack build --weak-refs --target web --out-name kaspa --out-dir web/nidether-rpc --features wasm32-rpc $@
-wasm-pack build --weak-refs --dev --target web --out-name kaspa --out-dir web/nidether-rpc-dev --features wasm32-rpc $@
+wasm-pack build --weak-refs --target web --out-name nidether --out-dir web/nidether-rpc --features wasm32-rpc $@
+wasm-pack build --weak-refs --dev --target web --out-name nidether --out-dir web/nidether-rpc-dev --features wasm32-rpc $@
 
-wasm-pack build --weak-refs --target web --out-name kaspa --out-dir web/nidether-core --features wasm32-core $@
-wasm-pack build --weak-refs --dev --target web --out-name kaspa --out-dir web/nidether-core-dev --features wasm32-core $@
+wasm-pack build --weak-refs --target web --out-name nidether --out-dir web/nidether-core --features wasm32-core $@
+wasm-pack build --weak-refs --dev --target web --out-name nidether --out-dir web/nidether-core-dev --features wasm32-core $@
 
-wasm-pack build --weak-refs --target web --out-name kaspa --out-dir web/kaspa --features wasm32-sdk $@
-wasm-pack build --weak-refs --dev --target web --out-name kaspa --out-dir web/nidether-dev --features wasm32-sdk $@
+wasm-pack build --weak-refs --target web --out-name nidether --out-dir web/nidether --features wasm32-sdk $@
+wasm-pack build --weak-refs --dev --target web --out-name nidether --out-dir web/nidether-dev --features wasm32-sdk $@
 
-wasm-pack build --weak-refs --target nodejs --out-name kaspa --out-dir nodejs/kaspa --features wasm32-sdk $@
-wasm-pack build --weak-refs --dev --target nodejs --out-name kaspa --out-dir nodejs/nidether-dev --features wasm32-sdk $@
+wasm-pack build --weak-refs --target nodejs --out-name nidether --out-dir nodejs/nidether --features wasm32-sdk $@
+wasm-pack build --weak-refs --dev --target nodejs --out-name nidether --out-dir nodejs/nidether-dev --features wasm32-sdk $@
 
-# wasm-pack build --target web --dev --out-name kaspa --out-dir build/docs/kaspa --features wasm32-sdk $@
+# wasm-pack build --target web --dev --out-name nidether --out-dir build/docs/nidether --features wasm32-sdk $@
 typedoc --name "Nidether WASM32 SDK - Key Generation" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out docs/nidether-keygen ./build/docs/nidether-keygen.ts
 typedoc --name "Nidether WASM32 SDK - RPC" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out docs/nidether-rpc ./build/docs/nidether-rpc.ts
 typedoc --name "Nidether WASM32 SDK - Core" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out docs/nidether-core ./build/docs/nidether-core.ts
-typedoc --name "Nidether WASM32 SDK" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out docs/kaspa ./build/docs/kaspa.ts
+typedoc --name "Nidether WASM32 SDK" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out docs/nidether ./build/docs/nidether.ts
 
 # cp -r ../rpc/wrpc/wasm/web/nidether-rpc release/nidether-wasm32-sdk/web/nidether-rpc
 cp -r web/nidether-keygen release/nidether-wasm32-sdk/web/nidether-keygen
@@ -50,16 +50,16 @@ cp -r web/nidether-rpc-dev release/nidether-wasm32-sdk/web/nidether-rpc-dev
 cp -r web/nidether-core release/nidether-wasm32-sdk/web/nidether-core
 cp -r web/nidether-core-dev release/nidether-wasm32-sdk/web/nidether-core-dev
 
-cp -r web/kaspa release/nidether-wasm32-sdk/web/kaspa
+cp -r web/nidether release/nidether-wasm32-sdk/web/nidether
 cp -r web/nidether-dev release/nidether-wasm32-sdk/web/nidether-dev
 
-cp -r nodejs/kaspa release/nidether-wasm32-sdk/nodejs/kaspa
+cp -r nodejs/nidether release/nidether-wasm32-sdk/nodejs/nidether
 cp -r nodejs/nidether-dev release/nidether-wasm32-sdk/nodejs/nidether-dev
 
 cp -r docs/nidether-keygen release/nidether-wasm32-sdk/docs/nidether-keygen
 cp -r docs/nidether-rpc release/nidether-wasm32-sdk/docs/nidether-rpc
 cp -r docs/nidether-core release/nidether-wasm32-sdk/docs/nidether-core
-cp -r docs/kaspa release/nidether-wasm32-sdk/docs/kaspa
+cp -r docs/nidether release/nidether-wasm32-sdk/docs/nidether
 
 mkdir -p release/nidether-wasm32-sdk/examples/data
 cp -r examples/data/.gitignore release/nidether-wasm32-sdk/examples/data/.gitignore

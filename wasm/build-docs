@@ -14,7 +14,7 @@ elif [ "$1" == "--core" ]; then
     typedoc --name "Nidether WASM32 SDK - Core" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out ./docs/nidether-core ./build/docs/nidether-core.ts
 elif [ "$1" == "--sdk" ]; then
     echo "building full"
-    typedoc --name "Nidether WASM32 SDK" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out ./docs/kaspa ./build/docs/kaspa.ts
+    typedoc --name "Nidether WASM32 SDK" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out ./docs/nidether ./build/docs/nidether.ts
 else
     echo "building keygen"
     typedoc --name "Nidether WASM32 SDK - Key Generation" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out ./docs/nidether-keygen ./build/docs/nidether-keygen.ts
@@ -23,6 +23,6 @@ else
     echo "building core"
     typedoc --name "Nidether WASM32 SDK - Core" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out ./docs/nidether-core ./build/docs/nidether-core.ts
     echo "building full"
-    typedoc --name "Nidether WASM32 SDK" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out ./docs/kaspa ./build/docs/kaspa.ts
+    typedoc --name "Nidether WASM32 SDK" --sourceLinkExternal --readme ./README.md --options ./build/docs/ --out ./docs/nidether ./build/docs/nidether.ts
 
 fi

@@ -1,9 +1,9 @@
-const kaspa = require('../../../../nodejs/kaspa');
+const nidether = require('../../../../nodejs/nidether');
 const {
     Mnemonic,
-} = kaspa;
+} = nidether;
 
-kaspa.initConsolePanicHook();
+nidether.initConsolePanicHook();
 
 (async () => {
 

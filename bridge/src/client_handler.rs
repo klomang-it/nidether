@@ -560,7 +560,7 @@ impl ClientHandler {
                     Err(e) => {
                         if e.to_string().contains("Could not decode address") {
                             record_worker_error(&instance_id, &wallet_addr, crate::errors::ErrorShortCode::InvalidAddressFmt.as_str());
-                            error!("failed fetching new block template from kaspa, malformed address: {}", e);
+                            error!("failed fetching new block template from nidether, malformed address: {}", e);
                             client_clone.disconnect();
                         } else {
                             record_worker_error(&instance_id, &wallet_addr, crate::errors::ErrorShortCode::FailedBlockFetch.as_str());
@@ -786,7 +786,7 @@ impl ClientHandler {
                             crate::prom::record_balances(&instance_id, &balances);
                         }
                         Err(e) => {
-                            warn!("failed to get balances from kaspa, prom stats will be out of date: {}", e);
+                            warn!("failed to get balances from nidether, prom stats will be out of date: {}", e);
                         }
                     }
                 });

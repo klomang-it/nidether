@@ -76,7 +76,7 @@ rust-version = "1.95.0"
 version = "2.1.0"
 authors = ["Nidether developers"]
 license = "ISC"
-repository = "https://github.com/kaspanet/rusty-kaspa"
+repository = "https://github.com/nidethernet/rusty-nidether"
 edition = "2024"
 include = [
     "src/**/*.rs",

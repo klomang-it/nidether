@@ -1719,7 +1719,7 @@ mod test {
             .unwrap()
             .add_op(OpBlake2b)
             .unwrap()
-            .add_data(b"kaspa")
+            .add_data(b"nidether")
             .unwrap()
             .add_op(OpEqualVerify)
             .unwrap()

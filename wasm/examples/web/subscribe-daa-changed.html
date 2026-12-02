@@ -6,12 +6,12 @@
             import { log, logToId, randomId, stringify, currentNetwork, disconnectHandler } from './resources/utils.js';
 
             // import WASM32 SDK
-            import * as kaspa from '../../web/nidether-rpc/kaspa.js';
-            let { Resolver, RpcClient, Encoding } = kaspa;
+            import * as nidether from '../../web/nidether-rpc/nidether.js';
+            let { Resolver, RpcClient, Encoding } = nidether;
 
             (async () => {
                 // load WASM32 SDK binaries
-                await kaspa.default('../../web/nidether-rpc/nidether_bg.wasm');
+                await nidether.default('../../web/nidether-rpc/nidether_bg.wasm');
 
                 // try {
 

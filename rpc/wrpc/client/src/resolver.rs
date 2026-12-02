@@ -141,7 +141,7 @@ impl Resolver {
             }
         });
 
-        format!("{url}/v{CURRENT_VERSION}/kaspa/{network_id}/{tls}/wrpc/{encoding}")
+        format!("{url}/v{CURRENT_VERSION}/nidether/{network_id}/{tls}/wrpc/{encoding}")
     }
 
     // query a single resolver service

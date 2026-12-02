@@ -66,8 +66,8 @@ targets = ["wasm32-unknown-unknown"]
 
 [package.metadata.emanate.wasm]
 targets = [
-    { target = "nodejs", out-dir = "nodejs/kaspa" },
-    { target = "web", out-dir = "web/kaspa" },
+    { target = "nodejs", out-dir = "nodejs/nidether" },
+    { target = "web", out-dir = "web/nidether" },
 ]
 folder = "setup"
 

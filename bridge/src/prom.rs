@@ -858,7 +858,7 @@ pub fn record_worker_error(instance_id: &str, wallet: &str, error: &str) {
 pub fn record_balances(instance_id: &str, balances: &[(String, u64)]) {
     if let Some(gauge) = BALANCE_GAUGE.get() {
         for (address, balance) in balances {
-            // Convert from senther to KAS (divide by 100000000)
+            // Convert from senther to NID (divide by 100000000)
             let balance_kas = *balance as f64 / 100_000_000.0;
             gauge.with_label_values(&[instance_id, address]).set(balance_kas);
         }

@@ -1360,7 +1360,7 @@ impl Wallet {
     //     Ok(Box::pin(stream))
     // }
 
-    pub async fn import_kaspawallet_golang_single_v1<T: AsRef<[u8]>>(
+    pub async fn import_nidetherwallet_golang_single_v1<T: AsRef<[u8]>>(
         self: &Arc<Wallet>,
         import_secret: &Secret,
         wallet_secret: &Secret,
@@ -1382,7 +1382,7 @@ impl Wallet {
         self.import_with_mnemonic(wallet_secret, None, mnemonic, BIP32_ACCOUNT_KIND.into()).await
     }
 
-    pub async fn import_kaspawallet_golang_single_v0<T: AsRef<[u8]>>(
+    pub async fn import_nidetherwallet_golang_single_v0<T: AsRef<[u8]>>(
         self: &Arc<Wallet>,
         import_secret: &Secret,
         wallet_secret: &Secret,
@@ -1403,7 +1403,7 @@ impl Wallet {
         self.import_with_mnemonic(wallet_secret, None, mnemonic, BIP32_ACCOUNT_KIND.into()).await
     }
 
-    pub async fn import_kaspawallet_golang_multisig_v0<T: AsRef<[u8]>>(
+    pub async fn import_nidetherwallet_golang_multisig_v0<T: AsRef<[u8]>>(
         self: &Arc<Wallet>,
         import_secret: &Secret,
         wallet_secret: &Secret,
@@ -1444,7 +1444,7 @@ impl Wallet {
         self.import_multisig_with_mnemonic(wallet_secret, mnemonics_and_secrets, file.required_signatures, additional_pub_keys).await
     }
 
-    pub async fn import_kaspawallet_golang_multisig_v1<T: AsRef<[u8]>>(
+    pub async fn import_nidetherwallet_golang_multisig_v1<T: AsRef<[u8]>>(
         self: &Arc<Wallet>,
         import_secret: &Secret,
         wallet_secret: &Secret,

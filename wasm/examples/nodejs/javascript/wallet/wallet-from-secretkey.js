@@ -4,14 +4,14 @@ globalThis.WebSocket = require('websocket').w3cwebsocket; // W3C WebSocket modul
 
 const path = require('path');
 const fs = require('fs');
-const kaspa = require('../../../../nodejs/nidether-dev');
+const nidether = require('../../../../nodejs/nidether-dev');
 const {
     Wallet, setDefaultStorageFolder,
     AccountKind, Mnemonic, Resolver,
-    kaspaToSenther,
+    nidetherToSenther,
     sentherToNidetherString,
     Address
-} = kaspa;
+} = nidether;
 
 let storageFolder = path.join(__dirname, '../../../data/wallets').normalize();
 if (!fs.existsSync(storageFolder)) {
@@ -254,16 +254,16 @@ setDefaultStorageFolder(storageFolder);
         // });
         // console.log("sweepResult", sweepResult)
 
-        // Send kaspa to address
+        // Send nidether to address
         let sendResult = await wallet.accountsSend({
             walletSecret,
             // @ts-ignore
             accountId: firstAccount.accountId,
-            priorityFeeSenther: kaspaToSenther("0.001"),
+            priorityFeeSenther: nidetherToSenther("0.001"),
             destination:[{
                 // @ts-ignore
                 address: firstAccount.changeAddress,
-                amount: kaspaToSenther("1.567")
+                amount: nidetherToSenther("1.567")
             }]
         });
         console.log("sendResult", sendResult);
@@ -271,12 +271,12 @@ setDefaultStorageFolder(storageFolder);
         // @ts-ignore
         log_transactions(firstAccount.accountId)
 
-        // Transfer kaspa between accounts
+        // Transfer nidether between accounts
         let transferResult = await wallet.accountsTransfer({
             walletSecret,
             sourceAccountId: firstAccount.accountId,
             destinationAccountId: firstAccount.accountId,
-            transferAmountSenther: kaspaToSenther("2.456"),
+            transferAmountSenther: nidetherToSenther("2.456"),
         });
         console.log("transferResult", transferResult);
 

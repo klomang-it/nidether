@@ -215,7 +215,7 @@ async fn main() -> Result<(), anyhow::Error> {
         // Default: warn level, but allow info from the bridge. In inprocess mode we also
         // enable info-level logs from the embedded node (which uses the `log` crate).
         if node_mode == NodeMode::Inprocess {
-            EnvFilter::new("warn,nidether_stratum_bridge=info,kaspa=info,nidetherd=info,nidetherd_lib=info,log=info")
+            EnvFilter::new("warn,nidether_stratum_bridge=info,nidether=info,nidetherd=info,nidetherd_lib=info,log=info")
         } else {
             EnvFilter::new("warn,nidether_stratum_bridge=info")
         }
@@ -283,7 +283,7 @@ async fn main() -> Result<(), anyhow::Error> {
         health_check::spawn_health_check_server(health_port);
     }
 
-    // Create shared kaspa API client (all instances use the same node)
+    // Create shared nidether API client (all instances use the same node)
     let nidether_api =
         NidetherApi::new(config.global.nidetherd_address.clone(), config.global.coinbase_tag_suffix.clone(), shutdown_rx.clone())
             .await

@@ -617,7 +617,7 @@ fn test_generator_storage_mass_does_not_increase_base_fee() -> Result<()> {
 }
 
 #[test]
-fn test_generator_compound_200k_10kas_transactions() -> Result<()> {
+fn test_generator_compound_200k_10nid_transactions() -> Result<()> {
     generator(
         test_network_id(),
         &[10.0; 200_000],
@@ -635,7 +635,7 @@ fn test_generator_compound_200k_10kas_transactions() -> Result<()> {
 }
 
 #[test]
-fn test_generator_fee_rate_compound_200k_10kas_transactions() -> Result<()> {
+fn test_generator_fee_rate_compound_200k_10nid_transactions() -> Result<()> {
     generator(
         test_network_id(),
         &[10.0; 200_000],
@@ -657,8 +657,8 @@ fn test_generator_compound_100k_random_transactions() -> Result<()> {
     let mut rng = StdRng::seed_from_u64(0);
     let inputs: Vec<f64> = (0..100_000).map(|_| rng.gen_range(0.001..10.0)).collect();
     let total = inputs.iter().sum::<f64>();
-    // The generated tree uses roughly 225 block-equivalents, so 150 KAS leaves
-    // enough room at the 0.5 KAS/block relay floor.
+    // The generated tree uses roughly 225 block-equivalents, so 150 NID leaves
+    // enough room at the 0.5 NID/block relay floor.
     let outputs = [(output_address, Nidether(total - 150.0))];
     generator(test_network_id(), &inputs, &[], None, Fees::sender(Nidether(5.0)), outputs.as_slice())
         .unwrap()

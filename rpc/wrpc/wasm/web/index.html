@@ -1,10 +1,10 @@
 <html>
     <head>
         <script type="module">
-            import * as kaspa from './nidether-rpc/nidether-rpc.js';
+            import * as nidether from './nidether-rpc/nidether-rpc.js';
             (async () => {
-                await kaspa.default('./nidether-rpc/nidether-rpc_bg.wasm');
-                console.log(kaspa.version());
+                await nidether.default('./nidether-rpc/nidether-rpc_bg.wasm');
+                console.log(nidether.version());
             })();
         </script>
     </head>

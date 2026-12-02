@@ -1,7 +1,7 @@
 [package]
 name = "nidether-cli"
 description = "Nidether CLI"
-keywords = ["kaspa", "wallet", "cli", "rpc"]
+keywords = ["nidether", "wallet", "cli", "rpc"]
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true

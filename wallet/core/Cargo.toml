@@ -1,7 +1,7 @@
 [package]
 name = "nidether-wallet-core"
 description = "Nidether wallet library"
-keywords = ["kaspa", "wallet"]
+keywords = ["nidether", "wallet"]
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true

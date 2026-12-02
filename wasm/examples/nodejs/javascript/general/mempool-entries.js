@@ -1,10 +1,10 @@
 // @ts-ignore
 globalThis.WebSocket = require("websocket").w3cwebsocket; // W3C WebSocket module shim
 
-const kaspa = require("../../../../nodejs/kaspa");
-const { RpcClient, Encoding } = kaspa;
+const nidether = require("../../../../nodejs/nidether");
+const { RpcClient, Encoding } = nidether;
 
-kaspa.initConsolePanicHook();
+nidether.initConsolePanicHook();
 
 (async () => {
   const rpc = new RpcClient({

@@ -32,7 +32,7 @@ We reiterate that only the included miner should be used to maintain a level pla
 First, we set-up a node:
 1. Clone the `tn12` branch of the `nidetherd` repository:
 ```
-git clone --branch tn12 https://github.com/kaspanet/rusty-kaspa.git
+git clone --branch tn12 https://github.com/nidethernet/rusty-nidether.git
 ```
 2. Start the ``nidetherd`` client with ``utxoindex`` enabled:
 
@@ -59,7 +59,7 @@ If you want to transmit transactions, first create a Rothschild wallet
 
 Like nidetherd, the Rothschild window should remain open and undisturbed.
 
-For mining, grab `nidether-miner` from within the latest [Release](https://github.com/kaspanet/cpuminer/releases) and run it with the following flags (**this is currently the only miner that supports testnet-12**):
+For mining, grab `nidether-miner` from within the latest [Release](https://github.com/nidethernet/cpuminer/releases) and run it with the following flags (**this is currently the only miner that supports testnet-12**):
     ```
     nidether-miner --testnet --mining-address <address> -p 16210 -t 1
     ```

@@ -1,13 +1,13 @@
 <html>
     <head>
         <script type="module">
-            import * as kaspa from './kaspa/nidether_wasm.js';
-            let {PublicKeyGenerator, createAddress, NetworkType, Mnemonic, XPrv} = kaspa;
+            import * as nidether from './nidether/nidether_wasm.js';
+            let {PublicKeyGenerator, createAddress, NetworkType, Mnemonic, XPrv} = nidether;
             window.XPublicKey = PublicKeyGenerator;
             (async () => {
-                const wasm = await kaspa.default('./kaspa/nidether_wasm_bg.wasm');
-                console.log("kaspa", kaspa);
-                console.log("version", kaspa.version());
+                const wasm = await nidether.default('./nidether/nidether_wasm_bg.wasm');
+                console.log("nidether", nidether);
+                console.log("version", nidether.version());
                 tests();
             })();
 

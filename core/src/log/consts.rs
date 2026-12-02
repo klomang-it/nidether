@@ -1,6 +1,6 @@
 pub const DEFAULT_LOGGER_ENV: &str = "RUST_LOG";
 
-pub const LOG_FILE_NAME: &str = "rusty-kaspa.log";
+pub const LOG_FILE_NAME: &str = "rusty-nidether.log";
 pub const ERR_LOG_FILE_NAME: &str = "rusty-nidether_err.log";
 
 pub const LOG_ARCHIVE_SUFFIX: &str = ".{}.gz";

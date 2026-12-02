@@ -44,11 +44,11 @@
 //! and browser environments via the WASM32 SDK.
 //!
 //! WASM32 SDK documentation is available at:
-//! <https://kaspa.aspectron.org/docs/>
+//! <https://nidether.aspectron.org/docs/>
 //!
 //! For NodeJS JavaScript and TypeScript environments, there are two
 //! available NPM modules:
-//! - <https://www.npmjs.com/package/kaspa>
+//! - <https://www.npmjs.com/package/nidether>
 //! - <https://www.npmjs.com/package/nidether-wasm>
 //!
 //! NOTE: for security reasons (to mitigate potential upstream vendor
@@ -61,15 +61,15 @@
 //! The `nidether-wasm` module is a pure WASM32 module that includes
 //! the entire wallet framework, but does not support RPC due to an absence
 //! of a native WebSocket in NodeJs environment, while
-//! the `kaspa` module includes `websocket` module dependency simulating
+//! the `nidether` module includes `websocket` module dependency simulating
 //! the W3C WebSocket and thus supports RPC.
 //!
 //! JavaScript examples for using this framework can be found at:
-//! <https://github.com/kaspanet/rusty-kaspa/tree/master/wasm/nodejs>
+//! <https://github.com/nidethernet/rusty-nidether/tree/master/wasm/nodejs>
 //!
 //! For pre-built browser-compatible WASM32 redistributables of this
 //! framework please see the releases section of the Rusty Nidether
-//! repository at <https://github.com/kaspanet/rusty-kaspa/releases>.
+//! repository at <https://github.com/nidethernet/rusty-nidether/releases>.
 //!
 
 extern crate alloc;

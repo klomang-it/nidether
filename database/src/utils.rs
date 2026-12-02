@@ -43,12 +43,12 @@ impl Drop for DbLifetime {
 
 pub fn get_nidether_tempdir() -> TempDir {
     let global_tempdir = std::env::temp_dir();
-    let nidether_tempdir = global_tempdir.join("rusty-kaspa");
+    let nidether_tempdir = global_tempdir.join("rusty-nidether");
     std::fs::create_dir_all(nidether_tempdir.as_path()).unwrap();
     tempfile::tempdir_in(nidether_tempdir.as_path()).unwrap()
 }
 
-/// Creates a DB within a temp directory under `<OS SPECIFIC TEMP DIR>/rusty-kaspa`
+/// Creates a DB within a temp directory under `<OS SPECIFIC TEMP DIR>/rusty-nidether`
 /// Callers must keep the `TempDbLifetime` guard for as long as they wish the DB to exist.
 #[macro_export]
 macro_rules! create_temp_db {

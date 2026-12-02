@@ -5,13 +5,13 @@
         <script type="module">
             import { log, stringify, currentNetwork } from './resources/utils.js';
 
-            import * as kaspa from '../../web/nidether-core/kaspa.js';
-            let { Resolver, RpcClient, Encoding, UtxoProcessor, UtxoContext } = kaspa;
+            import * as nidether from '../../web/nidether-core/nidether.js';
+            let { Resolver, RpcClient, Encoding, UtxoProcessor, UtxoContext } = nidether;
 
             window.monitor = {};
 
             (async () => {
-                await kaspa.default('../../web/nidether-core/nidether_bg.wasm');
+                await nidether.default('../../web/nidether-core/nidether_bg.wasm');
 
                 let network = currentNetwork();
                 log(`Connecting to Nidether network...`);

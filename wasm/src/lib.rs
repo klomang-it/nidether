@@ -1,7 +1,7 @@
 /*!
 # Rusty Nidether WASM32 bindings
 
-[<img alt="github" src="https://img.shields.io/badge/github-kaspanet/rusty--nidether-8da0cb?style=for-the-badge&labelColor=555555&color=8da0cb&logo=github" height="20">](https://github.com/kaspanet/rusty-kaspa/tree/master/wasm)
+[<img alt="github" src="https://img.shields.io/badge/github-nidethernet/rusty--nidether-8da0cb?style=for-the-badge&labelColor=555555&color=8da0cb&logo=github" height="20">](https://github.com/nidethernet/rusty-nidether/tree/master/wasm)
 [<img alt="crates.io" src="https://img.shields.io/crates/v/nidether-wasm.svg?maxAge=2592000&style=for-the-badge&color=fc8d62&logo=rust" height="20">](https://crates.io/crates/nidether-wasm)
 [<img alt="docs.rs" src="https://img.shields.io/badge/docs.rs-nidether--wasm-56c2a5?maxAge=2592000&style=for-the-badge&logo=docs.rs" height="20">](https://docs.rs/nidether-wasm)
 <img alt="license" src="https://img.shields.io/crates/l/nidether-wasm.svg?maxAge=2592000&color=6ac&style=for-the-badge&logoColor=fff" height="20">
@@ -13,9 +13,9 @@ codebase within JavaScript environments such as Node.js and Web Browsers.
 
 ## Documentation
 
-- [**Integrating with Nidether** guide](https://kaspa.aspectron.org/)
+- [**Integrating with Nidether** guide](https://nidether.aspectron.org/)
 - [Rust SDK documentation (**Rustdoc**)](https://docs.rs/nidether-wasm/)
-- [TypeScript documentation (**JSDoc**)](https://kaspa.aspectron.org/docs/)
+- [TypeScript documentation (**JSDoc**)](https://nidether.aspectron.org/docs/)
 
 Please note that while WASM directly binds JavaScript and Rust resources, their names on JavaScript side
 are different from their name in Rust as they conform to the 'camelCase' convention in JavaScript and
@@ -35,13 +35,13 @@ The APIs are currently separated into the following groups (this will be expande
 For JavaScript / TypeScript environments, there are two
 available NPM modules:
 
-- <https://www.npmjs.com/package/kaspa>
+- <https://www.npmjs.com/package/nidether>
 - <https://www.npmjs.com/package/nidether-wasm>
 
 The `nidether-wasm` module is a pure WASM32 module that includes
 the entire wallet framework, but does not support RPC due to an absence
 of a native WebSocket in NodeJs environment, while
-the `kaspa` module includes `websocket` package dependency simulating
+the `nidether` module includes `websocket` package dependency simulating
 the W3C WebSocket and due to this supports RPC.
 
 NOTE: for security reasons it is always recommended to build WASM SDK from source or
@@ -72,17 +72,17 @@ unaffected.
 ## Examples
 
 JavaScript examples for using this framework can be found at:
-<https://github.com/kaspanet/rusty-kaspa/tree/master/wasm/nodejs>
+<https://github.com/nidethernet/rusty-nidether/tree/master/wasm/nodejs>
 
 ## WASM32 Binaries
 
 For pre-built browser-compatible WASM32 redistributables of this
 framework please see the releases section of the Rusty Nidether
-repository at <https://github.com/kaspanet/rusty-kaspa/releases>.
+repository at <https://github.com/nidethernet/rusty-nidether/releases>.
 
 ## Development Builds
 
-The latest development builds from <https://kaspa.aspectron.org/nightly/downloads/>.
+The latest development builds from <https://nidether.aspectron.org/nightly/downloads/>.
 Development builds typically contain fixes and improvements that are not yet available in
 stable releases. Additional information can be found at
 <https://aspectron.org/en/projects/nidether-wasm.html>.
@@ -113,9 +113,9 @@ globalThis.WebSocket = require('websocket').w3cwebsocket;
 <html>
     <head>
         <script type="module">
-            import * as nidether_wasm from './kaspa/nidether-wasm.js';
+            import * as nidether_wasm from './nidether/nidether-wasm.js';
             (async () => {
-                const kaspa = await nidether_wasm.default('./kaspa/nidether-wasm_bg.wasm');
+                const nidether = await nidether_wasm.default('./nidether/nidether-wasm_bg.wasm');
                 // ...
             })();
         </script>
@@ -128,7 +128,7 @@ globalThis.WebSocket = require('websocket').w3cwebsocket;
 
 ```javascript
 // W3C WebSocket module shim
-// this is provided by NPM `kaspa` module and is only needed
+// this is provided by NPM `nidether` module and is only needed
 // if you are building WASM libraries for NodeJS from source
 // globalThis.WebSocket = require('websocket').w3cwebsocket;
 
@@ -160,7 +160,7 @@ const rpc = new RpcClient({
 })();
 ```
 
-For more details, please follow the [**Integrating with Nidether**](https://kaspa.aspectron.org/) guide.
+For more details, please follow the [**Integrating with Nidether**](https://nidether.aspectron.org/) guide.
 
 */
 

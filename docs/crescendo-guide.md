@@ -1,6 +1,6 @@
 # Nidether Crescendo Hardfork Node Setup Guide
 
-Nidether is about to take a significant leap with the **Crescendo Hardfork**, as detailed in [KIP14](https://github.com/kaspanet/kips/blob/master/kip-0014.md), transitioning from 1 to 10 blocks per second. The hardfork is scheduled to activate on mainnet at DAA Score `110,165,000` which is roughly `2025-05-05 1500 UTC`.
+Nidether is about to take a significant leap with the **Crescendo Hardfork**, as detailed in [KIP14](https://github.com/nidethernet/kips/blob/master/kip-0014.md), transitioning from 1 to 10 blocks per second. The hardfork is scheduled to activate on mainnet at DAA Score `110,165,000` which is roughly `2025-05-05 1500 UTC`.
 
 ## Recommended Hardware Specifications
 
@@ -23,7 +23,7 @@ If you are a pool operator, it is _strongly recommended_ that you pick specs tha
 ## Running Your Node
 
 1. **Obtain Nidether v1.0.0 binaries**
-    Download and extract the official [1.0.0 release](https://github.com/kaspanet/rusty-kaspa/releases/tag/v1.0.0), or build from the `master` branch by following the instructions in the project README.
+    Download and extract the official [1.0.0 release](https://github.com/nidethernet/rusty-nidether/releases/tag/v1.0.0), or build from the `master` branch by following the instructions in the project README.
 
 2. **Launch the Node**
     ```
@@ -62,11 +62,11 @@ Ensure your pool/stratum is updated to preserve this field in the transactions b
 
 #### Updating GRPC proto
 
-Make sure that you get the updated `message.proto` and `rpc.proto` from the rusty-kaspa repo at https://github.com/kaspanet/rusty-kaspa/tree/master/rpc/grpc/core/proto
+Make sure that you get the updated `message.proto` and `rpc.proto` from the rusty-nidether repo at https://github.com/nidethernet/rusty-nidether/tree/master/rpc/grpc/core/proto
 
 #### Using the golang Nidetherd repo as an SDK
 
-If you use the golang Nidetherd repo as an SDK, a new tag [v0.12.20](https://github.com/kaspanet/nidetherd/releases/tag/v0.12.20) has been made which contains the changes you would need to get your pool/stratum updated. Update your dependency on the old repo to that tag.
+If you use the golang Nidetherd repo as an SDK, a new tag [v0.12.20](https://github.com/nidethernet/nidetherd/releases/tag/v0.12.20) has been made which contains the changes you would need to get your pool/stratum updated. Update your dependency on the old repo to that tag.
 
 ### What happens if I don't update my pool/stratum?
 

@@ -11,7 +11,7 @@ use std::sync::{Arc, LazyLock};
 static BIG_JOB_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r".*(BzMiner|IceRiverMiner).*").unwrap());
 
 /// Regex for matching wallet addresses
-static WALLET_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"kaspa(test|dev)?:([a-z0-9]{61}|[a-z0-9]{63})").unwrap());
+static WALLET_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"nidether(test|dev)?:([a-z0-9]{61}|[a-z0-9]{63})").unwrap());
 
 /// Default logger configuration
 pub fn default_logger() {
@@ -339,7 +339,7 @@ fn clean_wallet(input: &str) -> Result<String, Box<dyn std::error::Error + Send 
         return Ok(captures.as_str().to_string());
     }
 
-    Err("unable to coerce wallet to valid kaspa address".into())
+    Err("unable to coerce wallet to valid nidether address".into())
 }
 
 /// Send extranonce to client

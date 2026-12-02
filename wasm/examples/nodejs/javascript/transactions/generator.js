@@ -6,9 +6,9 @@ const {
     PrivateKey,
     RpcClient,
     Generator,
-    kaspaToSenther,
+    nidetherToSenther,
     initConsolePanicHook
-} = require('../../../../nodejs/kaspa');
+} = require('../../../../nodejs/nidether');
 
 initConsolePanicHook();
 
@@ -74,15 +74,15 @@ const { encoding, networkId, address : destinationAddress } = require("../utils"
         // transaction according to the supplied outputs.
         let generator = new Generator({
             entries,
-            outputs: [{address, amount : kaspaToSenther(0.2)}],
+            outputs: [{address, amount : nidetherToSenther(0.2)}],
             // priorityFee: 1000n,
-            priorityFee: kaspaToSenther(0.0001),
+            priorityFee: nidetherToSenther(0.0001),
             changeAddress: sourceAddress,
         });
 
         // transaction generator creates a
         // sequence of transactions
-        // for a requested amount of KAS.
+        // for a requested amount of NID.
         // sign and submit these transactions
         let pending;
         while (pending = await generator.next()) {

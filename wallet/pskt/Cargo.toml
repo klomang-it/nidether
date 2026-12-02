@@ -1,6 +1,6 @@
 [package]
 name = "nidether-wallet-pskt"
-keywords = ["kaspa", "wallet", "pskt", "psbt", "bip-370"]
+keywords = ["nidether", "wallet", "pskt", "psbt", "bip-370"]
 description = "Partially Signed Nidether Transaction"
 categories = ["cryptography::cryptocurrencies"]
 rust-version.workspace = true

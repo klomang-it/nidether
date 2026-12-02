@@ -166,7 +166,7 @@ nidether-cli getinfo
 journalctl -u nidetherd -f
 
 # Check disk usage
-du -sh ~/.kaspa/nidether-mainnet/datadir/
+du -sh ~/.nidether/nidether-mainnet/datadir/
 ```
 
 ### Performance Metrics
@@ -194,7 +194,7 @@ version: '3.8'
 
 services:
   nidetherd-archive:
-    image: kaspanet/nidetherd:latest
+    image: nidethernet/nidetherd:latest
     container_name: nidetherd-archive
     restart: unless-stopped
     command:
@@ -240,7 +240,7 @@ docker run -d \
   -p 16111:16111 \
   -p 17110:17110 \
   -p 18110:18110 \
-  kaspanet/nidetherd:latest \
+  nidethernet/nidetherd:latest \
     --archival \
     --rocksdb-preset=hdd \
     --ram-scale=1.0 \
@@ -261,8 +261,8 @@ After=network.target
 
 [Service]
 Type=simple
-User=kaspa
-Group=kaspa
+User=nidether
+Group=nidether
 ExecStart=/usr/local/bin/nidetherd \
   --archival \
   --rocksdb-preset=hdd \

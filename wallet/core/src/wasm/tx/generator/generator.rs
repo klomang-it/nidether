@@ -22,7 +22,7 @@ const TS_GENERATOR_SETTINGS_OBJECT: &'static str = r#"
  * transactions as a source for the "final" transaction.
  *
  * @see
- *      {@link kaspaToSenther},
+ *      {@link nidetherToSenther},
  *      {@link Generator},
  *      {@link PendingTransaction},
  *      {@link UtxoContext},
@@ -135,8 +135,8 @@ extern "C" {
 ///     utxoEntries : [...],
 ///     changeAddress : "nidether:...",
 ///     outputs : [
-///         { amount : kaspaToSenther(10.0), address: "nidether:..."},
-///         { amount : kaspaToSenther(20.0), address: "nidether:..."},
+///         { amount : nidetherToSenther(10.0), address: "nidether:..."},
+///         { amount : nidetherToSenther(20.0), address: "nidether:..."},
 ///         ...
 ///     ],
 ///     priorityFee : 1000n,

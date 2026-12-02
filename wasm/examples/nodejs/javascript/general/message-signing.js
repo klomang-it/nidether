@@ -1,12 +1,12 @@
-let kaspa = require('../../../../nodejs/kaspa');
+let nidether = require('../../../../nodejs/nidether');
 let {
     PrivateKey,
     PublicKey,
     signMessage,
     verifyMessage,
-} = kaspa;
+} = nidether;
 
-kaspa.initConsolePanicHook();
+nidether.initConsolePanicHook();
 
 let message = 'Hello Nidether!';
 let privkey = 'b7e151628aed2a6abf7158809cf4f3c762e7160f38b4da56a784d9045190cfef';

@@ -137,7 +137,7 @@ impl UtxoPlurality for TransactionOutput {
 pub struct UtxoCell {
     /// The plurality (number of "storage units") for this UTXO
     pub plurality: u64,
-    /// The amount of KAS (in senthers) locked in this UTXO
+    /// The amount of NID (in senthers) locked in this UTXO
     pub amount: u64,
 }
 
@@ -703,7 +703,7 @@ mod tests {
                 storage_mass_parameter: 10_u64.pow(12),
             },
             PluralityTestCase {
-                name: "1:3; output index=1, plurality=2; kas units",
+                name: "1:3; output index=1, plurality=2; nid units",
                 inputs_tx1: &[1000 * SENTHER_PER_NIDETHER],
                 outputs_tx1: &[200 * SENTHER_PER_NIDETHER, 200 * SENTHER_PER_NIDETHER, 200 * SENTHER_PER_NIDETHER],
                 inputs_tx2: &[1000 * SENTHER_PER_NIDETHER],
@@ -714,7 +714,7 @@ mod tests {
                 storage_mass_parameter: 10_u64.pow(12),
             },
             PluralityTestCase {
-                name: "1:2; output index=0, plurality=2; kas units",
+                name: "1:2; output index=0, plurality=2; nid units",
                 inputs_tx1: &[1000 * SENTHER_PER_NIDETHER],
                 outputs_tx1: &[200 * SENTHER_PER_NIDETHER, 200 * SENTHER_PER_NIDETHER],
                 inputs_tx2: &[1000 * SENTHER_PER_NIDETHER],
@@ -725,7 +725,7 @@ mod tests {
                 storage_mass_parameter: 10_u64.pow(12),
             },
             PluralityTestCase {
-                name: "2:2; output index=0, plurality=2; kas units",
+                name: "2:2; output index=0, plurality=2; nid units",
                 inputs_tx1: &[350 * SENTHER_PER_NIDETHER, 500 * SENTHER_PER_NIDETHER],
                 outputs_tx1: &[200 * SENTHER_PER_NIDETHER, 200 * SENTHER_PER_NIDETHER],
                 inputs_tx2: &[350 * SENTHER_PER_NIDETHER, 500 * SENTHER_PER_NIDETHER],
@@ -736,7 +736,7 @@ mod tests {
                 storage_mass_parameter: 10_u64.pow(12),
             },
             PluralityTestCase {
-                name: "4:6; output index=0, plurality=3; kas units",
+                name: "4:6; output index=0, plurality=3; nid units",
                 inputs_tx1: &[
                     350 * SENTHER_PER_NIDETHER,
                     500 * SENTHER_PER_NIDETHER,

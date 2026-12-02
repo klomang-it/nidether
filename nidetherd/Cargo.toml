@@ -1,7 +1,7 @@
 [package]
 name = "nidetherd"
 description = "Nidether full node daemon"
-keywords = ["kaspa", "blockdag"]
+keywords = ["nidether", "blockdag"]
 rust-version.workspace = true
 version.workspace = true
 edition.workspace = true

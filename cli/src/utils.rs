@@ -15,7 +15,7 @@ pub fn try_parse_required_nonzero_nidether_as_senther_u64<S: ToString + Display>
         } else {
             let senther_amount = senther_amount as u64;
             if senther_amount == 0 {
-                Err(Error::custom("Supplied required kaspa amount must not be a zero: '{nidether_amount}'"))
+                Err(Error::custom("Supplied required nidether amount must not be a zero: '{nidether_amount}'"))
             } else {
                 Ok(senther_amount)
             }

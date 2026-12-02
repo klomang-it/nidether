@@ -3,19 +3,19 @@ enable = false
 address = "http://127.0.0.1:8888"
 
 [[group]]
-template = "https://*.kaspa.stream"
+template = "https://*.nidether.stream"
 nodes = ["eric","maxim","sean","troy"]
 
 [[group]]
-template = "https://*.kaspa.red"
+template = "https://*.nidether.red"
 nodes = ["john", "mike", "paul", "alex"]
 
 [[group]]
-template = "https://*.kaspa.green"
+template = "https://*.nidether.green"
 nodes = ["jake", "mark", "adam", "liam"]
 
 [[group]]
-template = "https://*.kaspa.blue"
+template = "https://*.nidether.blue"
 nodes = ["noah", "ryan", "jack", "luke"]
 
 # [[group]]

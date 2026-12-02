@@ -1,9 +1,9 @@
 <html>
     <head>
         <script type="module">
-            import * as kaspa from './nidether-wallet/nidether-wallet.js';
+            import * as nidether from './nidether-wallet/nidether-wallet.js';
             (async () => {
-                const wasm = await kaspa.default('./nidether-wallet/nidether-wallet_bg.wasm');
+                const wasm = await nidether.default('./nidether-wallet/nidether-wallet_bg.wasm');
                 await wasm.load_nidether_wallet_cli();
             })();
         </script>

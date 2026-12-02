@@ -22,7 +22,7 @@ pub const MAX_SCRIPT_PUBLIC_KEY_VERSION: u16 = 0;
 /// SentherPerNidether is the number of senther in one Nidether (1 NID).
 pub const SENTHER_PER_NIDETHER: u64 = 100_000_000;
 
-/// The parameter for scaling inverse KAS value to mass units (KIP-0009)
+/// The parameter for scaling inverse NID value to mass units (KIP-0009)
 pub const STORAGE_MASS_PARAMETER: u64 = SENTHER_PER_NIDETHER * 10_000;
 
 /// The parameter defining how much mass per byte to charge for when calculating

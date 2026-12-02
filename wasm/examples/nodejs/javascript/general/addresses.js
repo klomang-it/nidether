@@ -1,13 +1,13 @@
-let kaspa = require('../../../../nodejs/kaspa');
+let nidether = require('../../../../nodejs/nidether');
 let {
     PrivateKey,
     PublicKey,
     PublicKeyGenerator,
     createAddress,
     NetworkType,
-} = kaspa;
+} = nidether;
 
-kaspa.initConsolePanicHook();
+nidether.initConsolePanicHook();
 
 (async () => {
     /*** Common Use-cases ***/

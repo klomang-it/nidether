@@ -1,7 +1,7 @@
 // node get-transaction-by-accepting-block.js <accepting_block_hash_or_daa> <txid[,txid...]> [--rpc-url=URL] [--network-id=NETWORK]
 globalThis.WebSocket ??= require("websocket").w3cwebsocket;
 
-const { RpcClient, Encoding } = require("../../../../nodejs/kaspa");
+const { RpcClient, Encoding } = require("../../../../nodejs/nidether");
 const { values, positionals } = require("node:util").parseArgs({
   allowPositionals: true,
   options: {

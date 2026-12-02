@@ -145,12 +145,12 @@ And then launch nidetherd with:
 nidetherd --simnet
 ```
 
-and immedeiately close it. This will create the simnet datadir at `~/.rusty-kaspa/nidether-simnet`.
+and immedeiately close it. This will create the simnet datadir at `~/.rusty-nidether/nidether-simnet`.
 
 You can then override it with the simpa database by running:
 ```bash
-rm -rf ~/.rusty-kaspa/nidether-simnet/datadir/consensus/consensus-001/
-mv /path/to/simpa/database ~/.rusty-kaspa/nidether-simnet/datadir/consensus/consensus-001/
+rm -rf ~/.rusty-nidether/nidether-simnet/datadir/consensus/consensus-001/
+mv /path/to/simpa/database ~/.rusty-nidether/nidether-simnet/datadir/consensus/consensus-001/
 ```
 
 And finally launch nidetherd with:

@@ -27,7 +27,7 @@ README.md
 !docs/
 !docs/README.md
 
-# Configuration files (will use rusty-kaspa's instead)
+# Configuration files (will use rusty-nidether's instead)
 rustfmt.toml
 clippy.toml
 

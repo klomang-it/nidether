@@ -968,7 +968,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn generate_kaspatest_addresses() {
+    async fn generate_nidethertest_addresses() {
         let receive_addresses = [
             "nidethertest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5j2v47c934",
             "nidethertest:qz880h6s4fwyumlslklt4jjwm7y5lcqyy8v5jc88gsncpuza0y76x2v4hsaaa",

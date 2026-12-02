@@ -1,2 +1,2 @@
-const { version } = require('../../../nodejs/kaspa');
+const { version } = require('../../../nodejs/nidether');
 console.log("version:", version());

@@ -1,7 +1,7 @@
 const { PrivateKey, RpcClient, Opcodes,
     payToScriptHashScript, addressFromScriptPublicKey,
     createTransaction, signTransaction,
-    Encoding, ZkScriptBuilder } = require('./kaspa');
+    Encoding, ZkScriptBuilder } = require('./nidether');
 
 // Configuration
 const NETWORK_ID = 'devnet';

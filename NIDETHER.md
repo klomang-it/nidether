@@ -1,6 +1,6 @@
 # Nidether
 
-Nidether adalah fork eksperimental dari Rusty Kaspa. Parameter consensus yang diubah pada fork ini:
+Nidether adalah fork eksperimental dari Rusty Nidether. Parameter consensus yang diubah pada fork ini:
 
 - Unit koin: **NID** dengan 100.000.000 senther per NID.
 - Target teoritis total block subsidy: **28.300.000 NID**.
@@ -19,6 +19,6 @@ R0 + R0q + R0q² + ... = R0 / (1 - q) = 28.300.000 NID
 
 ## Genesis Nidether
 
-Nidether memakai genesis block baru untuk mainnet, testnet, simnet, dan devnet. Masing-masing profile memiliki timestamp dan nonce unik, payload bertanda Nidether, merkle root baru, serta hash header baru. Genesis baru ini tidak kompatibel dengan node Kaspa atau node fork lain yang memakai genesis dan jadwal reward berbeda.
+Nidether memakai genesis block baru untuk mainnet, testnet, simnet, dan devnet. Masing-masing profile memiliki timestamp dan nonce unik, payload bertanda Nidether, merkle root baru, serta hash header baru. Genesis baru ini tidak kompatibel dengan node Nidether atau node fork lain yang memakai genesis dan jadwal reward berbeda.
 
 UTXO commitment tetap merepresentasikan initial UTXO policy profile masing-masing; profile yang tidak memiliki initial UTXO memakai `EMPTY_MUHASH`. Setiap perubahan pada payload, timestamp, nonce, atau initial UTXO harus diikuti penghitungan ulang merkle root, UTXO commitment, dan hash genesis.

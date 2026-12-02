@@ -82,7 +82,7 @@ pub fn diff_to_target_alternative(diff: f64) -> BigUint {
 /// Stratum difficulty to target (IceRiver specific)
 /// Uses: target = (2^64 - 1) * 1000 / (stratum_diff * 1000)
 /// This is the calculation method expected by IceRiver ASICs
-pub fn stratum_difficulty_to_target_kaspa(stratum_diff: u64) -> BigUint {
+pub fn stratum_difficulty_to_target_nidether(stratum_diff: u64) -> BigUint {
     // Handle zero difficulty - return maximum target
     if stratum_diff == 0 {
         const NIDETHER_MAX_TARGET: u64 = 0xFFFFFFFFFFFFFFFF;
@@ -117,7 +117,7 @@ pub fn diff_to_target(diff: f64) -> BigUint {
     if use_stratum_alt {
         // Use stratum-specific calculation (takes u64, which is what ASICs receive)
         let diff_u64 = diff as u64;
-        let stratum_target = stratum_difficulty_to_target_kaspa(diff_u64);
+        let stratum_target = stratum_difficulty_to_target_nidether(diff_u64);
         let standard_target = diff_to_target_standard(diff);
 
         tracing::debug!(
