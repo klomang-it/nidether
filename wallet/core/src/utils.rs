@@ -31,46 +31,46 @@ pub fn try_nidether_str_to_senther_i64<S: Into<String>>(s: S) -> Result<Option<i
 }
 
 #[inline]
-pub fn senther_to_kaspa(senther: u64) -> f64 {
+pub fn senther_to_nidether(senther: u64) -> f64 {
     senther as f64 / SENTHER_PER_NIDETHER as f64
 }
 
 #[inline]
 pub fn nidether_to_senther(nidether: f64) -> u64 {
-    (kaspa * SENTHER_PER_NIDETHER as f64) as u64
+    (nidether * SENTHER_PER_NIDETHER as f64) as u64
 }
 
 #[inline]
 pub fn senther_to_nidether_string(senther: u64) -> String {
-    senther_to_kaspa(senther).separated_string()
+    senther_to_nidether(senther).separated_string()
 }
 
 #[inline]
 pub fn senther_to_nidether_string_with_trailing_zeroes(senther: u64) -> String {
-    separated_float!(format!("{:.8}", senther_to_kaspa(senther)))
+    separated_float!(format!("{:.8}", senther_to_nidether(senther)))
 }
 
 pub fn nidether_suffix(network_type: &NetworkType) -> &'static str {
     match network_type {
-        NetworkType::Mainnet => "KAS",
-        NetworkType::Testnet => "TKAS",
-        NetworkType::Simnet => "SKAS",
-        NetworkType::Devnet => "DKAS",
+        NetworkType::Mainnet => "NID",
+        NetworkType::Testnet => "TNID",
+        NetworkType::Simnet => "SNID",
+        NetworkType::Devnet => "DNID",
     }
 }
 
 #[inline]
 pub fn senther_to_nidether_string_with_suffix(senther: u64, network_type: &NetworkType) -> String {
-    let kas = senther_to_nidether_string(senther);
+    let nid = senther_to_nidether_string(senther);
     let suffix = nidether_suffix(network_type);
-    format!("{kas} {suffix}")
+    format!("{nid} {suffix}")
 }
 
 #[inline]
 pub fn senther_to_nidether_string_with_trailing_zeroes_and_suffix(senther: u64, network_type: &NetworkType) -> String {
-    let kas = senther_to_nidether_string_with_trailing_zeroes(senther);
+    let nid = senther_to_nidether_string_with_trailing_zeroes(senther);
     let suffix = nidether_suffix(network_type);
-    format!("{kas} {suffix}")
+    format!("{nid} {suffix}")
 }
 
 pub fn format_address_colors(address: &Address, range: Option<usize>) -> String {

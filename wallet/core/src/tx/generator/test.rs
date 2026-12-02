@@ -37,13 +37,13 @@ impl Debug for Nidether {
 
 impl From<Nidether> for Senther {
     fn from(nidether: Nidether) -> Self {
-        Senther(nidether_to_senther(kaspa.0))
+        Senther(nidether_to_senther(nidether.0))
     }
 }
 
 impl From<&Nidether> for Senther {
     fn from(nidether: &Nidether) -> Self {
-        Senther(nidether_to_senther(kaspa.0))
+        Senther(nidether_to_senther(nidether.0))
     }
 }
 
@@ -475,9 +475,9 @@ where
 
 pub(crate) fn change_address(network_type: NetworkType) -> Address {
     match network_type {
-        NetworkType::Mainnet => Address::try_from("nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxjsgzthw5j").unwrap(),
+        NetworkType::Mainnet => Address::try_from("nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxj6lp59p95").unwrap(),
         NetworkType::Testnet => {
-            Address::try_from("nidethertest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5juktjt7ju").unwrap()
+            Address::try_from("nidethertest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5j2v47c934").unwrap()
         }
         _ => unreachable!("network type not supported"),
     }
@@ -485,9 +485,9 @@ pub(crate) fn change_address(network_type: NetworkType) -> Address {
 
 pub(crate) fn output_address(network_type: NetworkType) -> Address {
     match network_type {
-        NetworkType::Mainnet => Address::try_from("nidether:qrd9efkvg3pg34sgp6ztwyv3r569qlc43wa5w8nfs302532dzj47knu04aftm").unwrap(),
+        NetworkType::Mainnet => Address::try_from("nidether:qrd9efkvg3pg34sgp6ztwyv3r569qlc43wa5w8nfs302532dzj47ketv20x6a").unwrap(),
         NetworkType::Testnet => {
-            Address::try_from("nidethertest:qqrewmx4gpuekvk8grenkvj2hp7xt0c35rxgq383f6gy223c4ud5s58ptm6er").unwrap()
+            Address::try_from("nidethertest:qqrewmx4gpuekvk8grenkvj2hp7xt0c35rxgq383f6gy223c4ud5szal8gp62").unwrap()
         }
         _ => unreachable!("network type not supported"),
     }

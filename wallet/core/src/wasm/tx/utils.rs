@@ -172,7 +172,7 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn test_create_transaction_js_supports_v1_compute_commit_and_covenant_output() {
-        let address = Address::try_from("nidethertest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5juktjt7ju").unwrap();
+        let address = Address::try_from("nidethertest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5j2v47c934").unwrap();
         let utxo = UtxoEntryReference::simulated_with_address(2_000, &address);
         let utxos = Array::new();
         utxos.push(&JsValue::from(utxo));

@@ -140,7 +140,7 @@ impl Pskb {
                             "{} locked UTXO{} found with total amount of {} KAS",
                             spend_utxos.len(),
                             if spend_utxos.len() == 1 { "" } else { "s" },
-                            senther_to_kaspa(total_locked_senther)
+                            senther_to_nidether(total_locked_senther)
                         );
 
                         // Sweep UTXO set.

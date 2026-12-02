@@ -125,7 +125,7 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn test_wasm_serde_constructor() {
-        let str = "nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxjsgzthw5j";
+        let str = "nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxj6lp59p95";
         let a = Address::constructor(str);
         let value = to_value(&a).unwrap();
 
@@ -136,7 +136,7 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn test_wasm_js_serde_object() {
-        let expected = Address::constructor("nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxjsgzthw5j");
+        let expected = Address::constructor("nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxj6lp59p95");
 
         let obj = Object::new();
         obj.set("version", &JsValue::from_str("PubKey")).unwrap();
@@ -152,7 +152,7 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn test_wasm_serde_object() {
-        let expected = Address::constructor("nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxjsgzthw5j");
+        let expected = Address::constructor("nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxj6lp59p95");
         let wasm_js_value: JsValue = to_value(&expected).unwrap();
 
         let actual = from_value(wasm_js_value).unwrap();

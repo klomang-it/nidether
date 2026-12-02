@@ -14,7 +14,7 @@ pub use crate::settings::WalletSettings;
 pub use crate::storage::{IdT, Interface, PrvKeyDataId, PrvKeyDataInfo, TransactionId, TransactionRecord, WalletDescriptor};
 pub use crate::tx::{Fees, PaymentDestination, PaymentOutput, PaymentOutputs};
 pub use crate::utils::{
-    nidether_suffix, nidether_to_senther, senther_to_kaspa, senther_to_nidether_string, senther_to_nidether_string_with_suffix,
+    nidether_suffix, nidether_to_senther, senther_to_nidether, senther_to_nidether_string, senther_to_nidether_string_with_suffix,
     try_nidether_str_to_senther, try_nidether_str_to_senther_i64,
 };
 pub use crate::utxo::balance::{Balance, BalanceStrings};

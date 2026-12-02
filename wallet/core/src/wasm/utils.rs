@@ -17,9 +17,9 @@ extern "C" {
 /// This function provides correct precision handling and
 /// can be used to parse user input.
 /// @category Wallet SDK
-#[wasm_bindgen(js_name = "kaspaToSenther")]
+#[wasm_bindgen(js_name = "nidetherToSenther")]
 pub fn nidether_to_senther(nidether: String) -> Option<BigInt> {
-    crate::utils::try_nidether_str_to_senther(kaspa).ok().flatten().map(Into::into)
+    crate::utils::try_nidether_str_to_senther(nidether).ok().flatten().map(Into::into)
 }
 
 ///
@@ -35,8 +35,8 @@ pub fn senther_to_nidether_string(senther: ISentherToNidether) -> Result<String>
 
 ///
 /// Format a Senther amount to a string representation of the amount in Nidether with a suffix
-/// based on the network type (e.g. `KAS` for mainnet, `TKAS` for testnet,
-/// `SKAS` for simnet, `DKAS` for devnet).
+/// based on the network type (e.g. `NID` for mainnet, `TNID` for testnet,
+/// `SNID` for simnet, `DNID` for devnet).
 ///
 /// @category Wallet SDK
 ///

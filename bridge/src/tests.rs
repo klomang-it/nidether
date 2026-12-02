@@ -1804,7 +1804,7 @@ mod comprehensive_tests {
         let stats_before_wallet = handler.get_create_stats(&ctx);
         assert_eq!(*stats_before_wallet.worker_name.lock(), "ks0");
 
-        let wallet = "nidether:qr8example123456789012345678901234567890123456789012345678901234567890".to_string();
+        let wallet = "nidether:qq29xnfgv9123456789012345678901234567890123456789012345678901234567890".to_string();
         *ctx.wallet_addr.lock() = wallet.clone();
 
         // Reusing the same in-memory stats entry must still sync prom start time for the wallet.
@@ -2544,7 +2544,7 @@ mod comprehensive_tests {
         let event1 = JsonRpcEvent::new(
             Some("1".to_string()),
             "mining.authorize",
-            vec![json!("nidether:qr8example123456789012345678901234567890123456789012345678901234567890")],
+            vec![json!("nidether:qq29xnfgv9123456789012345678901234567890123456789012345678901234567890")],
         );
         // Verify event was created with proper prefix before calling handle_authorize
         assert_eq!(event1.params.len(), 1);
@@ -2559,7 +2559,7 @@ mod comprehensive_tests {
         let event2 = JsonRpcEvent::new(
             Some("2".to_string()),
             "mining.authorize",
-            vec![json!("nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890")],
+            vec![json!("nidethertest:qqqfuqpqjc123456789012345678901234567890123456789012345678901234567890")],
         );
         assert_eq!(event2.params.len(), 1);
         let addr2 = event2.params[0].as_str().unwrap();
@@ -2571,7 +2571,7 @@ mod comprehensive_tests {
         let event3 = JsonRpcEvent::new(
             Some("3".to_string()),
             "mining.authorize",
-            vec![json!("nidetherdev:qr8example123456789012345678901234567890123456789012345678901234567890")],
+            vec![json!("nidetherdev:qqvtmk3s8p123456789012345678901234567890123456789012345678901234567890")],
         );
         assert_eq!(event3.params.len(), 1);
         let addr3 = event3.params[0].as_str().unwrap();
@@ -2622,7 +2622,7 @@ mod comprehensive_tests {
         let event = JsonRpcEvent::new(
             Some("1".to_string()),
             "mining.authorize",
-            vec![json!("  nidether:qr8example123456789012345678901234567890123456789012345678901234567890  ")],
+            vec![json!("  nidether:qq29xnfgv9123456789012345678901234567890123456789012345678901234567890  ")],
         );
         // Verify event was created with whitespace (before calling handle_authorize)
         assert_eq!(event.params.len(), 1);
@@ -2655,7 +2655,7 @@ mod comprehensive_tests {
             Some("1".to_string()),
             "mining.submit",
             vec![
-                json!("nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890.worker1"),
+                json!("nidethertest:qqqfuqpqjc123456789012345678901234567890123456789012345678901234567890.worker1"),
                 json!("1"),
                 json!("0000"),     // extranonce2
                 json!("00000000"), // ntime
@@ -2679,7 +2679,7 @@ mod comprehensive_tests {
             Some("1".to_string()),
             "mining.submit",
             vec![
-                json!("nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890.worker1"),
+                json!("nidethertest:qqqfuqpqjc123456789012345678901234567890123456789012345678901234567890.worker1"),
                 json!("1"),
                 json!("00000000"), // nonce
             ],
@@ -2987,7 +2987,7 @@ mod comprehensive_tests {
         let ctx = create_test_context_sync();
 
         // Set wallet and worker
-        *ctx.wallet_addr.lock() = "nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890".to_string();
+        *ctx.wallet_addr.lock() = "nidethertest:qqqfuqpqjc123456789012345678901234567890123456789012345678901234567890".to_string();
         *ctx.worker_name.lock() = "worker1".to_string();
         *ctx.remote_app.lock() = "BzMiner".to_string();
 
@@ -2995,7 +2995,7 @@ mod comprehensive_tests {
         assert_eq!(summary.remote_addr, "127.0.0.1", "Summary should contain remote address");
         assert_eq!(summary.remote_port, 12345, "Summary should contain remote port");
         assert_eq!(
-            summary.wallet_addr, "nidethertest:qr8example123456789012345678901234567890123456789012345678901234567890",
+            summary.wallet_addr, "nidethertest:qqqfuqpqjc123456789012345678901234567890123456789012345678901234567890",
             "Summary should contain wallet address"
         );
         assert_eq!(summary.worker_name, "worker1", "Summary should contain worker name");
