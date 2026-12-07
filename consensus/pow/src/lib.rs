@@ -23,6 +23,31 @@ pub struct State {
     pub(crate) hasher: PowHash,
 }
 
+/// Precomputed PoW state for a Stratum job.
+///
+/// Stratum workers receive the pre-PoW hash and timestamp rather than a full
+/// consensus header. This type reuses the exact PowHash, matrix generation,
+/// and heavy-hash path used by consensus validation.
+pub struct JobState {
+    matrix: Matrix,
+    hasher: PowHash,
+}
+
+impl JobState {
+    #[inline]
+    pub fn new(pre_pow_hash: nidether_hashes::Hash, timestamp: u64) -> Self {
+        Self { matrix: Matrix::generate(pre_pow_hash), hasher: PowHash::new(pre_pow_hash, timestamp) }
+    }
+
+    #[inline]
+    #[must_use]
+    pub fn calculate_pow(&self, nonce: u64) -> Uint256 {
+        let hash = self.hasher.clone().finalize_with_nonce(nonce);
+        let hash = self.matrix.heavy_hash(hash);
+        Uint256::from_le_bytes(hash.as_bytes())
+    }
+}
+
 impl State {
     #[inline]
     pub fn new(header: &Header) -> Self {

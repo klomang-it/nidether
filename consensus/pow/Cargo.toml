@@ -10,18 +10,25 @@ license.workspace = true
 repository.workspace = true
 
 [features]
-wasm32-sdk = []
+wasm32-sdk = [
+    "dep:js-sys",
+    "dep:nidether-consensus-client",
+    "dep:nidether-utils",
+    "dep:num",
+    "dep:wasm-bindgen",
+    "dep:workflow-wasm",
+]
 
 [dependencies]
-js-sys.workspace = true
+js-sys = { workspace = true, optional = true }
 nidether-consensus-core.workspace = true
-nidether-consensus-client.workspace = true
+nidether-consensus-client = { workspace = true, optional = true }
 nidether-hashes.workspace = true
 nidether-math = { workspace = true, features = ["std"] }
-nidether-utils.workspace = true
-wasm-bindgen.workspace = true
-workflow-wasm.workspace = true
-num.workspace = true
+nidether-utils = { workspace = true, optional = true }
+wasm-bindgen = { workspace = true, optional = true }
+workflow-wasm = { workspace = true, optional = true }
+num = { workspace = true, optional = true }
 
 [dev-dependencies]
 criterion.workspace = true
