@@ -26,41 +26,24 @@ pub use wallet::WalletStorage;
 
 use crate::error::Error;
 use crate::result::Result;
+use std::sync::OnceLock;
 use wasm_bindgen::prelude::*;
 use workflow_store::fs::create_dir_all_sync;
 
-static mut DEFAULT_STORAGE_FOLDER: Option<String> = None;
-static mut DEFAULT_WALLET_FILE: Option<String> = None;
-static mut DEFAULT_SETTINGS_FILE: Option<String> = None;
+static DEFAULT_STORAGE_FOLDER: OnceLock<String> = OnceLock::new();
+static DEFAULT_WALLET_FILE: OnceLock<String> = OnceLock::new();
+static DEFAULT_SETTINGS_FILE: OnceLock<String> = OnceLock::new();
 
 pub fn default_storage_folder() -> &'static str {
-    // SAFETY: This operation is initializing a static mut variable,
-    // however, the actual variable is accessible only through
-    // this function.
-    #[allow(static_mut_refs)]
-    unsafe {
-        DEFAULT_STORAGE_FOLDER.get_or_insert("~/.nidether".to_string()).as_str()
-    }
+    DEFAULT_STORAGE_FOLDER.get_or_init(|| "~/.nidether".to_string()).as_str()
 }
 
 pub fn default_wallet_file() -> &'static str {
-    // SAFETY: This operation is initializing a static mut variable,
-    // however, the actual variable is accessible only through
-    // this function.
-    #[allow(static_mut_refs)]
-    unsafe {
-        DEFAULT_WALLET_FILE.get_or_insert("nidether".to_string()).as_str()
-    }
+    DEFAULT_WALLET_FILE.get_or_init(|| "nidether".to_string()).as_str()
 }
 
 pub fn default_settings_file() -> &'static str {
-    // SAFETY: This operation is initializing a static mut variable,
-    // however, the actual variable is accessible only through
-    // this function.
-    #[allow(static_mut_refs)]
-    unsafe {
-        DEFAULT_SETTINGS_FILE.get_or_insert("nidether".to_string()).as_str()
-    }
+    DEFAULT_SETTINGS_FILE.get_or_init(|| "nidether".to_string()).as_str()
 }
 
 /// Set a custom storage folder for the wallet SDK
@@ -76,21 +59,9 @@ pub fn default_settings_file() -> &'static str {
 /// doesn't exist. This function will have no effect
 /// if invoked in the browser environment.
 ///
-/// # Safety
-///
-/// This function is unsafe because it is setting a static
-/// mut variable, meaning this function is not thread-safe.
-/// However the function must be used before any other
-/// wallet operations are performed. You must not change
-/// the default storage folder once the wallet has been
-/// initialized.
-///
-pub unsafe fn set_default_storage_folder(folder: String) -> Result<()> {
+pub fn set_default_storage_folder(folder: String) -> Result<()> {
     create_dir_all_sync(&folder).map_err(|err| Error::custom(format!("Failed to create storage folder: {err}")))?;
-    unsafe {
-        DEFAULT_STORAGE_FOLDER = Some(folder);
-    }
-    Ok(())
+    DEFAULT_STORAGE_FOLDER.set(folder).map_err(|_| Error::custom("Default storage folder is already initialized"))
 }
 
 /// Set a custom storage folder for the wallet SDK
@@ -111,10 +82,7 @@ pub unsafe fn set_default_storage_folder(folder: String) -> Result<()> {
 /// @category Wallet API
 #[wasm_bindgen(js_name = setDefaultStorageFolder, skip_jsdoc)]
 pub fn js_set_default_storage_folder(folder: String) -> Result<()> {
-    // SAFETY: This is unsafe because we are setting a static mut variable
-    // meaning this function is not thread-safe. However the function
-    // must be used before any other wallet operations are performed.
-    unsafe { set_default_storage_folder(folder) }
+    set_default_storage_folder(folder)
 }
 
 /// Set the name of the default wallet file name
@@ -126,16 +94,9 @@ pub fn js_set_default_storage_folder(folder: String) -> Result<()> {
 /// This function should be called before using any
 /// other wallet SDK functions.
 ///
-/// # Safety
-///
-/// This function is unsafe because it is setting a static
-/// mut variable, meaning this function is not thread-safe.
-///
-pub unsafe fn set_default_wallet_file(folder: String) -> Result<()> {
-    unsafe {
-        DEFAULT_WALLET_FILE = Some(folder);
-    }
-    Ok(())
+pub fn set_default_wallet_file(folder: String) -> Result<()> {
+    Storage::validate_filename(&folder)?;
+    DEFAULT_WALLET_FILE.set(folder).map_err(|_| Error::custom("Default wallet file is already initialized"))
 }
 
 /// Set the name of the default wallet file name
@@ -152,10 +113,5 @@ pub unsafe fn set_default_wallet_file(folder: String) -> Result<()> {
 /// @category Wallet API
 #[wasm_bindgen(js_name = setDefaultWalletFile)]
 pub fn js_set_default_wallet_file(folder: String) -> Result<()> {
-    // SAFETY: This is unsafe because we are setting a static mut variable
-    // meaning this function is not thread-safe.
-    unsafe {
-        DEFAULT_WALLET_FILE = Some(folder);
-    }
-    Ok(())
+    set_default_wallet_file(folder)
 }

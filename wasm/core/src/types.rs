@@ -2,7 +2,6 @@
 //! General-purpose types for WASM bindings
 //!
 
-use std::str;
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen(typescript_custom_section)]
@@ -41,7 +40,7 @@ impl From<&[u8]> for HexString {
     fn from(bytes: &[u8]) -> Self {
         let mut hex = vec![0u8; bytes.len() * 2];
         faster_hex::hex_encode(bytes, hex.as_mut_slice()).expect("The output is exactly twice the size of the input");
-        let result = unsafe { str::from_utf8_unchecked(&hex) };
+        let result = String::from_utf8(hex).expect("hex_encode always emits valid ASCII");
         JsValue::from(result).into()
     }
 }

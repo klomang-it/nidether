@@ -4,7 +4,7 @@
 
 use crate::imports::*;
 use crate::result::Result;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use workflow_core::runtime;
 use workflow_store::fs;
 
@@ -25,6 +25,21 @@ impl Storage {
 }
 
 impl Storage {
+    pub(crate) fn validate_filename(name: &str) -> Result<()> {
+        if name.is_empty() || name == "." || name == ".." || name.chars().any(|ch| ch == '/' || ch == '\\') {
+            return Err(crate::error::Error::InvalidFilename(name.to_string()));
+        }
+
+        let path = Path::new(name);
+        if path.is_absolute()
+            || path.components().count() != 1
+            || path.components().any(|component| matches!(component, Component::ParentDir | Component::RootDir | Component::Prefix(_)))
+        {
+            return Err(crate::error::Error::InvalidFilename(name.to_string()));
+        }
+        Ok(())
+    }
+
     pub fn default_wallet_store() -> Self {
         Self::try_new(&format!("{}.wallet", super::default_wallet_file())).unwrap()
     }
@@ -34,6 +49,7 @@ impl Storage {
     }
 
     pub fn try_new(name: &str) -> Result<Storage> {
+        Self::validate_filename(name)?;
         let filename = if runtime::is_web() {
             PathBuf::from(name)
         } else {
@@ -45,6 +61,7 @@ impl Storage {
     }
 
     pub fn try_new_with_folder(folder: &str, name: &str) -> Result<Storage> {
+        Self::validate_filename(name)?;
         let filename = if runtime::is_web() {
             PathBuf::from(name)
         } else {
@@ -56,7 +73,9 @@ impl Storage {
     }
 
     pub fn rename_sync(&mut self, filename: &str) -> Result<()> {
-        let target_filename = Path::new(filename).to_path_buf();
+        Self::validate_filename(filename)?;
+        let target_filename =
+            self.filename.parent().ok_or_else(|| crate::error::Error::InvalidFilename(filename.to_string()))?.join(filename);
         workflow_store::fs::rename_sync(self.filename(), &target_filename)?;
         self.filename = target_filename;
         Ok(())
@@ -104,5 +123,21 @@ impl Storage {
             }
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Storage;
+
+    #[test]
+    fn wallet_filename_must_be_one_relative_component() {
+        for invalid in ["", ".", "..", "../outside", "/tmp/outside", "C:\\outside", "nested/wallet", "nested\\wallet"] {
+            assert!(Storage::validate_filename(invalid).is_err(), "accepted unsafe filename: {invalid}");
+        }
+
+        for valid in ["nidether", "wallet-01", "wallet.with.dots"] {
+            assert!(Storage::validate_filename(valid).is_ok(), "rejected valid filename: {valid}");
+        }
     }
 }

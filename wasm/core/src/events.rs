@@ -29,8 +29,6 @@ impl Sink {
     }
 }
 
-unsafe impl Send for Sink {}
-
 impl Sink {
     pub fn try_from<T>(value: T) -> std::result::Result<Self, JsValue>
     where

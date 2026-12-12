@@ -76,7 +76,7 @@ rust-version = "1.95.0"
 version = "2.1.0"
 authors = ["Nidether developers"]
 license = "ISC"
-repository = "https://github.com/nidethernet/rusty-nidether"
+repository = "https://github.com/klomang-it/nidether"
 edition = "2024"
 include = [
     "src/**/*.rs",
@@ -321,7 +321,7 @@ risc0-zkvm-platform = "=2.2.2"
 # workflow-perf-monitor = { path = "../../../workflow-perf-monitor-rs" }
 workflow-perf-monitor = { package = "kaspa-workflow-perf-monitor", version = "0.0.3" }
 nw-sys = "0.1.6"
-rustls = { version = "0.23.18", default-features = false, features = ["ring"] }
+rustls = { version = "0.23.39", default-features = false, features = ["ring"] }
 
 # workflow dependencies
 workflow-core = { version = "0.19.0" }

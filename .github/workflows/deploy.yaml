@@ -6,6 +6,8 @@ on:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
     strategy:
       fail-fast: false
       matrix:
@@ -40,6 +42,13 @@ jobs:
             target/
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
 
+      - name: Validate release tag
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]]; then
+            echo "Release tag contains unsupported characters: $RELEASE_TAG" >&2
+            exit 1
+          fi
 
       - name: Build on Linux
         if: runner.os == 'Linux'
@@ -62,9 +71,9 @@ jobs:
           cp target/x86_64-unknown-linux-musl/release/rothschild bin/
           cp target/x86_64-unknown-linux-musl/release/nidether-wallet bin/
           cp target/x86_64-unknown-linux-musl/release/stratum-bridge bin/
-          archive="bin/rusty-nidether-${{ github.event.release.tag_name }}-linux-amd64.zip"
-          zip -r "${archive}" ./bin/*
-          echo "archive=${archive}" >> $GITHUB_ENV
+          archive="bin/nidether-${RELEASE_TAG}-linux-amd64.zip"
+          zip -r "$archive" ./bin/*
+          printf 'archive=%s\n' "$archive" >> "$GITHUB_ENV"
 
       - name: Build on Windows
         if: runner.os == 'Windows'
@@ -79,9 +88,10 @@ jobs:
           cp target/release/rothschild.exe bin/
           cp target/release/nidether-wallet.exe bin/
           cp target/release/stratum-bridge.exe bin/
-          archive="bin/rusty-nidether-${{ github.event.release.tag_name }}-win64.zip"
-          powershell "Compress-Archive bin/* \"${archive}\""
-          echo "archive=${archive}" >> $GITHUB_ENV
+          archive="bin/nidether-${RELEASE_TAG}-win64.zip"
+          export ARCHIVE="$archive"
+          powershell -NoProfile -Command 'Compress-Archive -Path bin/* -DestinationPath $env:ARCHIVE -Force'
+          printf 'archive=%s\n' "$archive" >> "$GITHUB_ENV"
 
       - name: Build on MacOS
         if: runner.os == 'macOS'
@@ -95,9 +105,9 @@ jobs:
           cp target/release/rothschild bin/
           cp target/release/nidether-wallet bin/
           cp target/release/stratum-bridge bin/
-          archive="bin/rusty-nidether-${{ github.event.release.tag_name }}-osx.zip"
-          zip -r "${archive}" ./bin/*
-          echo "archive=${archive}" >> $GITHUB_ENV
+          archive="bin/nidether-${RELEASE_TAG}-osx.zip"
+          zip -r "$archive" ./bin/*
+          printf 'archive=%s\n' "$archive" >> "$GITHUB_ENV"
 
       - name: Upload release asset
         uses: softprops/action-gh-release@v2
@@ -108,6 +118,8 @@ jobs:
 
   build-wasm:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
     name: Building WASM32 SDK
     steps:
       - name: Checkout sources
@@ -150,6 +162,14 @@ jobs:
       - name: Install wasm-pack
         run: cargo install wasm-pack
 
+      - name: Validate release tag
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]]; then
+            echo "Release tag contains unsupported characters: $RELEASE_TAG" >&2
+            exit 1
+          fi
+
       - name: Add wasm32 target
         run: rustup target add wasm32-unknown-unknown
 
@@ -177,9 +197,9 @@ jobs:
           cd wasm
           bash build-release
           cd release
-          zip -q -r nidether-wasm32-sdk-${{ github.event.release.tag_name }}.zip nidether-wasm32-sdk
-          archive="wasm/release/nidether-wasm32-sdk-${{ github.event.release.tag_name }}.zip"
-          echo "archive=${archive}" >> $GITHUB_ENV
+          zip -q -r "nidether-wasm32-sdk-${RELEASE_TAG}.zip" nidether-wasm32-sdk
+          archive="wasm/release/nidether-wasm32-sdk-${RELEASE_TAG}.zip"
+          printf 'archive=%s\n' "$archive" >> "$GITHUB_ENV"
 
       - name: Upload release asset
         uses: softprops/action-gh-release@v2

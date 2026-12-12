@@ -10,9 +10,6 @@ use std::sync::{Arc, LazyLock};
 /// Matches: BzMiner, IceRiverMiner (from client_handler.go bigJobRegex)
 static BIG_JOB_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r".*(BzMiner|IceRiverMiner).*").unwrap());
 
-/// Regex for matching wallet addresses
-static WALLET_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"nidether(test|dev)?:([a-z0-9]{61}|[a-z0-9]{63})").unwrap());
-
 /// Default logger configuration
 pub fn default_logger() {
     // Logger is configured via tracing-subscriber in main
@@ -324,22 +321,19 @@ fn process_canxium_address(address: &str) -> String {
 
 /// Clean and validate wallet address
 fn clean_wallet(input: &str) -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
-    // Try to decode as Nidether address (supports nidether:, nidethertest:, nidetherdev:)
-    if Address::try_from(input).is_ok() {
-        return Ok(input.to_string());
+    let input = input.trim();
+    if input.is_empty() {
+        return Err("wallet address is empty".into());
     }
 
-    // Try with nidether: prefix if no recognized prefix
-    if !input.starts_with("nidether:") && !input.starts_with("nidethertest:") && !input.starts_with("nidetherdev:") {
-        return clean_wallet(&format!("nidether:{}", input));
-    }
+    let candidate = if input.starts_with("nidether:") || input.starts_with("nidethertest:") || input.starts_with("nidetherdev:") {
+        input.to_string()
+    } else {
+        format!("nidether:{input}")
+    };
 
-    // Try regex match
-    if let Some(captures) = WALLET_REGEX.find(input) {
-        return Ok(captures.as_str().to_string());
-    }
-
-    Err("unable to coerce wallet to valid nidether address".into())
+    let address = Address::try_from(candidate.as_str()).map_err(|_| "unable to decode wallet as a Nidether address")?;
+    Ok(address.to_string())
 }
 
 /// Send extranonce to client

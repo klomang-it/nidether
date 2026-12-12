@@ -234,6 +234,13 @@ impl DuplicateSubmitGuard {
     }
 }
 
+fn canonical_submitted_address(identity: &str) -> Result<String, &'static str> {
+    let address = identity.split('.').next().unwrap_or_default().trim();
+    nidether_addresses::Address::try_from(address)
+        .map(|parsed| parsed.to_string())
+        .map_err(|_| "submitted payment address is malformed")
+}
+
 pub struct ShareHandler {
     #[allow(dead_code)]
     tip_blue_score: Arc<Mutex<u64>>,
@@ -346,28 +353,18 @@ impl ShareHandler {
         debug!("{} [SUBMIT] Params[1] (job_id): {:?}", prefix, event.params.get(1));
         debug!("{} [SUBMIT] Params[2] (nonce-ish): {:?}", prefix, event.params.get(2));
 
-        // Optionally validate params[0] (address.name) if present
-        // Some miners send it, others don't - we get address from authorize anyway
+        // Validate params[0] (address.name) when present. The block template and
+        // coinbase are created from the server-side authorized address; this
+        // identity is checked as an anti-confusion/replay guard, never used as
+        // the payout address.
         if let Some(Value::String(submitted_identity)) = event.params.first() {
             let wallet_addr = ctx.wallet_addr.lock().clone();
-            let _worker_name = ctx.worker_name.lock().clone();
-
-            // Extract address from submitted identity (format: "address.worker")
-            let parts: Vec<&str> = submitted_identity.split('.').collect();
-            let submitted_address = parts[0];
-
-            // Check if submitted address matches authorized address (case-insensitive, ignore prefix)
-            let submitted_clean = submitted_address.trim_start_matches("nidether:").trim_start_matches("nidethertest:");
-            let authorized_clean = wallet_addr.trim_start_matches("nidether:").trim_start_matches("nidethertest:");
-
-            if submitted_clean.to_lowercase() != authorized_clean.to_lowercase() {
-                debug!(
-                    "Submit params[0] address mismatch: submitted '{}' vs authorized '{}' (using authorized)",
-                    submitted_identity, wallet_addr
-                );
-            } else {
-                debug!("Submit params[0] matches authorized address: {}", submitted_identity);
+            let submitted = canonical_submitted_address(submitted_identity)?;
+            if submitted != wallet_addr {
+                warn!("{} [SUBMIT] payment address mismatch: submitted='{}' authorized='{}'", prefix, submitted, wallet_addr);
+                return Err("submitted payment address does not match authorized address".into());
             }
+            debug!("Submit params[0] matches authorized address: {}", submitted_identity);
         }
 
         // Parse job ID - can be either string or number
@@ -1792,5 +1789,15 @@ mod retention_tests {
 
         handler.get_create_stats(&ctx);
         assert_eq!(handler.stats.lock().len(), 1, "authorize/submit lifecycle may recreate stats");
+    }
+
+    #[test]
+    fn submitted_payment_identity_is_canonical_and_bound_to_network() {
+        let mainnet = "nidether:qpauqsvk7yf9unexwmxsnmg547mhyga37csh0kj53q6xxgl24ydxj6lp59p95";
+        let testnet = "nidethertest:qqz22l98sf8jun72rwh5rqe2tm8lhwtdxdmynrz4ypwak427qed5j2v47c934";
+        let canonical = canonical_submitted_address(&format!("{mainnet}.worker")).expect("known valid address");
+        assert_eq!(canonical, mainnet);
+        assert_eq!(canonical_submitted_address("not-an-address.worker"), Err("submitted payment address is malformed"));
+        assert_ne!(canonical, canonical_submitted_address(testnet).expect("known valid testnet address"));
     }
 }
